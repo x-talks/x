@@ -2,3 +2,12 @@ node_modules/
 test-results/
 playwright-report/
 .env
+
+# Hugo build output and lock
+public/
+.hugo_build.lock
+resources/_gen/
+
+# Tooling and OS
+.superpowers/
+.DS_Store
