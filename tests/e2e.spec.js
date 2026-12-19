@@ -13,9 +13,8 @@
  */
 
 const { test, expect, devices } = require('@playwright/test');
-const path = require('path');
 
-const PAGE_URL = `file://${path.resolve(__dirname, '../index.html')}`;
+const PAGE_URL = 'http://localhost:1313/x/';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -132,7 +131,7 @@ test.describe('Skip button — video fully stops', () => {
   test('skip button appears after clicking play', async ({ page }) => {
     await page.goto(PAGE_URL, { waitUntil: 'domcontentloaded' });
 
-    // Click play (video src will fail in file:// context but JS still runs)
+    // Click play (video playback may fail headless but JS still runs)
     await page.click('#play-icon');
 
     const skipVisible = await page.$eval('#skip-intro', el =>

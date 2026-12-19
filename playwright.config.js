@@ -8,6 +8,11 @@ module.exports = defineConfig({
   reporter: 'list',
   use: {
     headless: true,
-    // No baseURL — tests use file:// paths directly
+  },
+  webServer: {
+    command: 'hugo server -p 1313 --disableLiveReload --appendPort=false --baseURL http://localhost:1313/x/',
+    url: 'http://localhost:1313/x/',
+    reuseExistingServer: !process.env.CI,
+    timeout: 60000,
   },
 });
