@@ -35,7 +35,7 @@ test.describe('Rubric banner', () => {
     page.on('request', r => { if (r.url().endsWith('.webp') && r.url().includes('_hu_')) photos.push(r.url()); });
     await open(page, LANGS.de, { mode: 'tech' });
     await page.waitForLoadState('load');
-    expect(photos.filter(u => /solvay/.test(u))).toHaveLength(1);
+    await expect.poll(() => photos.filter(u => /solvay/.test(u)).length).toBe(1);
     expect(photos.filter(u => /athens/.test(u))).toHaveLength(0);
 
     await page.evaluate(() => switchMode('philosophy'));
