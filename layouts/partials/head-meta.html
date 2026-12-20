@@ -4,6 +4,7 @@
 {{- end -}}
 {{- $title := cond .IsHome .Site.Title (printf "%s — %s" .Title .Site.Title) -}}
 {{- $image := absURL "resource/image/og-card.jpg" -}}
+{{ with getenv "HUGO_BUILD" }}<meta name="build" content="{{ . }}">{{ end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{{ .Permalink }}">
