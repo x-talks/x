@@ -38,6 +38,33 @@ test.describe('Art mode toggle', () => {
   });
 });
 
+test.describe('Mode-aware nav', () => {
+  const links = { Blog: 'tech philosophy', Podcast: 'tech philosophy', YouTube: 'all', Sources: 'tech philosophy',
+                  Music: 'art', Lyrics: 'art', Dance: 'art' };
+
+  for (const mode of ['tech', 'philosophy', 'art']) {
+    test(`${mode} mode shows only its own nav links`, async ({ page }) => {
+      await openInMode(page, DE_URL, mode);
+      for (const [label, modes] of Object.entries(links)) {
+        const link = page.locator('#nav-list').getByText(label, { exact: true });
+        if (modes === 'all' || modes.split(' ').includes(mode)) await expect(link).toBeVisible();
+        else await expect(link).toBeHidden();
+      }
+      await expect(page.locator('#nav-list').getByText('About Me')).toBeVisible();
+      await expect(page.locator('#nav-list').getByText('All', { exact: true })).toBeVisible();
+    });
+  }
+
+  test('"All" in art mode does not bring back tech/philosophy sections', async ({ page }) => {
+    await openInMode(page, DE_URL, 'art');
+    await page.evaluate(() => showCategory('dance'));
+    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await page.evaluate(() => showCategory('all'));
+    for (const id of ['music', 'lyrics', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
+    for (const id of ['blog', 'podcast', 'youtube', 'references']) await expect(page.locator(`#${id}-section`)).toBeHidden();
+  });
+});
+
 test.describe('Art sections', () => {
   test('art mode shows Music, Lyrics, Dance and hides tech/philosophy sections', async ({ page }) => {
     await openInMode(page, DE_URL, 'art');
