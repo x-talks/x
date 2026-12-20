@@ -2,6 +2,8 @@
 title: "Ich habe dir verziehen"
 date: 2026-12-07
 mode: art
+original_lang: tr
+video: ah-be-gulum
 series: "Songtexte"
 artist: "mr.sgsz"
 tags: [lyrics, übersetzung]

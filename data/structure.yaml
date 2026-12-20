@@ -29,3 +29,8 @@ sections:
     partial: entry-dance.html
     rubrics: [art]
     subs: []
+
+# rubric banner photos (public domain), resized at build time from assets/images
+banners:
+  tech: solvay-1927.jpg
+  philosophy: school-of-athens.jpg
