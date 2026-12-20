@@ -1,0 +1,12 @@
+<div class="entry" data-mode="{{ .Params.mode }}">
+  <div class="entry-tag">{{ .Params.series }}</div>
+  <div class="entry-title">{{ .Title }}</div>
+  <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ with .Params.duration }} · {{ . }}{{ end }}
+  {{- with .Params.track }}{{ with site.GetPage (printf "music/%s" .) }} · <a class="entry-link" href="{{ .RelPermalink }}">♪ {{ i18n "track" }}: {{ .Title }}</a>{{ end }}{{ end }}</div>
+  {{ if .Params.youtube_id }}
+  <iframe class="entry-embed" src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_id }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="{{ .Title }}"></iframe>
+  {{ else if .Params.video_url }}
+  <video class="entry-embed" controls playsinline preload="none" src="{{ .Params.video_url }}"></video>
+  {{ end }}
+  <div class="entry-body">{{ .Content }}</div>
+</div>

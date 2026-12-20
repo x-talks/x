@@ -810,3 +810,12 @@ body.dark #lang-switcher a.active { color: #e8e8e8; border-bottom-color: #e8e8e8
 .mode-label { background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; letter-spacing: inherit; padding: 0 0 2px; }
 section h2 button { all: unset; display: block; width: 100%; cursor: pointer; box-sizing: border-box; }
 .mode-label:focus-visible, section h2 button:focus-visible, #lang-switcher a:focus-visible, #nav-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* ── Lyrics: translation + original ── */
+.lyrics-row { display: grid; grid-template-columns: 1fr; gap: 0 2.5rem; }
+.lyrics-original { display: none; color: #555; font-style: italic; }
+.entry-lyrics.show-original .lyrics-row { grid-template-columns: 1fr 1fr; }
+.entry-lyrics.show-original .lyrics-original { display: block; }
+@media (max-width: 600px) { .entry-lyrics.show-original .lyrics-row { grid-template-columns: 1fr; } }
+body.dark .lyrics-original { color: #aaa; }
+.lyrics-toggle { font-family: monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; background: none; color: inherit; border: 1px solid currentColor; padding: 0.3rem 0.7rem; margin: 0.5rem 0 1rem; cursor: pointer; }
+.lyrics-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

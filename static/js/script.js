@@ -16,6 +16,13 @@ document.addEventListener('click', e => {
   if (!navToggle.contains(e.target) && !navList.contains(e.target)) closeNav();
 });
 
+/* ── Lyrics: show the original next to the translation ── */
+function toggleOriginal(btn) {
+  const on = btn.closest('.entry').classList.toggle('show-original');
+  btn.setAttribute('aria-pressed', String(on));
+  btn.textContent = on ? btn.dataset.hide : btn.dataset.show;
+}
+
 /* ── Dark mode ── */
 function toggleDark() {
   const isDark = document.body.classList.toggle('dark');

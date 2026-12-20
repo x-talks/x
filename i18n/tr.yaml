@@ -41,3 +41,9 @@ aria_play_avatar_intro: Avatar tanıtımını oynat
 aria_play_avatar_teaser: Avatar tanıtımını oynat
 teaser_desc: Okumadan önce bu yazının kısa tanıtımını izleyin.
 site_description: Günlük gözlemler, podcast, video, müzik ve şarkı sözleri.
+show_original: "Orijinali göster ({{ .Lang }})"
+hide_original: Orijinali gizle
+listen: Dinle
+read_lyrics: Şarkı sözleri
+download: İndir
+track: Parça

@@ -41,3 +41,9 @@ aria_play_avatar_intro: Avatar-Intro abspielen
 aria_play_avatar_teaser: Avatar-Teaser abspielen
 teaser_desc: Sieh dir vor dem Lesen ein kurzes Intro zu diesem Artikel an.
 site_description: Tägliche Beobachtungen, Podcast, Video, Musik und Songtexte.
+show_original: "Original zeigen ({{ .Lang }})"
+hide_original: Original ausblenden
+listen: Anhören
+read_lyrics: Songtext
+download: Herunterladen
+track: Titel

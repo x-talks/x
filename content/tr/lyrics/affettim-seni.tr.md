@@ -2,6 +2,7 @@
 title: "Affettim seni"
 date: 2026-12-07
 mode: art
+video: ah-be-gulum
 series: "Şarkı Sözleri"
 artist: "mr.sgsz"
 tags: [lyrics, türkçe]
