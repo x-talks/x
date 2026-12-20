@@ -52,6 +52,13 @@ function switchMode(mode) {
     li.style.display = inRubric(li, 'rubrics', mode) ? '' : 'none';
   });
 
+  const banner = document.getElementById('rubric-banner');
+  if (banner) {
+    const images = Array.from(banner.querySelectorAll('img'));
+    images.forEach(img => { img.hidden = !inRubric(img, 'rubrics', mode); });
+    banner.hidden = images.every(img => img.hidden);
+  }
+
   if (!isHome()) return;
 
   document.querySelectorAll('.entry[data-mode]').forEach(entry => {

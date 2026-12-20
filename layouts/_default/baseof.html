@@ -62,6 +62,17 @@
   </div>
 </header>
 
+{{ if .IsHome }}
+<div id="rubric-banner" aria-hidden="true" hidden>
+  {{ range $rubric, $file := hugo.Data.structure.banners }}
+  {{ with resources.Get (printf "images/%s" $file) }}
+  {{ $img := .Resize "1600x webp q70" }}
+  <img data-rubrics="{{ $rubric }}" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async" hidden>
+  {{ end }}
+  {{ end }}
+</div>
+{{ end }}
+
 <main>
   {{ block "main" . }}{{ end }}
 </main>
