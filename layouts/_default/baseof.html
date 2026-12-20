@@ -79,6 +79,7 @@
 
 <script src="/x/js/script.js"></script>
 <script src="/x/js/modes.js"></script>
+{{ if and .IsPage (eq .Section "lyrics") }}<script src="/x/js/lyrics-sync.js" defer></script>{{ end }}
 <script>
 function setTheme(t) {
   document.body.classList.remove('theme-swiss','theme-magazine');

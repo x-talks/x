@@ -3,6 +3,9 @@ title: "Affettim seni"
 date: 2026-12-07
 mode: art
 video: ah-be-gulum
+# Start of each stanza in seconds (ESTIMATED from the 2:53 video length, not measured - correct by ear).
+# The translations (de/en) use these values too.
+timestamps: [8, 25, 47, 81, 94, 111, 133]
 series: "Şarkı Sözleri"
 artist: "mr.sgsz"
 tags: [lyrics, türkçe]

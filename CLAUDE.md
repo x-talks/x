@@ -35,6 +35,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Rubric banners: `banners:` in `data/structure.yaml` maps tech/philosophy to photos in `assets/images/` (Hugo resizes to WebP; never put big originals in `static/`). Images start `hidden`; `modes.js` reveals the active one.
 - Home page "Latest" strip (3 newest across rubrics) is hidden for ABOUT ME and single-section views.
 - Lyrics translations carry `original_lang: tr` and show the original beside each stanza when stanza counts match; `video:` / `lyrics:` front matter links a song's lyrics and video both ways.
+- Synced lyrics: `timestamps:` (one start second per stanza) in the original-language lyrics file; `lyrics-sync.js` (YouTube IFrame API, only loaded on single lyrics pages) highlights/scrolls the current stanza; time buttons seek. Tests fake the YT API (`tests/lyrics-sync.spec.js`). Tests that click page content must set `introSeen: true` in `open()` — the intro overlay blocks clicks.
 - Authoring: `/article`, `/lyrics`, `/video` (project skills in `.claude/skills/`, helpers in `scripts/`, tested in `tests/scripts.spec.js`).
 - Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.

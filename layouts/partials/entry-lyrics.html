@@ -5,17 +5,37 @@
 {{- $origStanzas := slice -}}
 {{- with $orig }}{{ $origStanzas = split (strings.TrimSpace .RawContent) "\n\n" }}{{ end -}}
 {{- $sideBySide := and $orig (eq (len $stanzas) (len $origStanzas)) -}}
+{{- /* stanza start times (seconds) live in the original-language file and apply to all translations */ -}}
+{{- $times := slice -}}
+{{- with .Params.timestamps }}{{ $times = . }}{{ end -}}
+{{- with $orig }}{{ with .Params.timestamps }}{{ $times = . }}{{ end }}{{ end -}}
+{{- $videoPage := false -}}
+{{- with .Params.video }}{{ with site.GetPage (printf "youtube/%s" .) }}{{ $videoPage = . }}{{ end }}{{ end -}}
+{{- $single := eq page.RelPermalink .RelPermalink -}}
+{{- $synced := and $single $videoPage (eq (len $times) (len $stanzas)) -}}
 <div class="entry entry-lyrics" data-mode="{{ .Params.mode }}">
   <div class="entry-tag">{{ .Params.series }}</div>
   <div class="entry-title">{{ .Title }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ with .Params.artist }} · {{ . }}{{ end }}
-  {{- with .Params.video }}{{ with site.GetPage (printf "youtube/%s" .) }} · <a class="entry-link" href="{{ .RelPermalink }}">▶ {{ i18n "listen" }}</a>{{ end }}{{ end }}</div>
+  {{- with $videoPage }} · <a class="entry-link" href="{{ .RelPermalink }}">▶ {{ i18n "listen" }}</a>{{ end }}</div>
+  {{ if $synced }}
+  <div class="lyrics-player">
+    <iframe id="lyrics-player" data-starts="{{ delimit $times "," }}" title="{{ $videoPage.Title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+      src="https://www.youtube-nocookie.com/embed/{{ $videoPage.Params.youtube_id }}?enablejsapi=1&rel=0"></iframe>
+  </div>
+  {{ end }}
   {{ if $sideBySide }}
   <button type="button" class="lyrics-toggle" aria-pressed="false" onclick="toggleOriginal(this)"
     data-show="{{ i18n "show_original" (dict "Lang" $orig.Language.Label) }}" data-hide="{{ i18n "hide_original" }}">{{ i18n "show_original" (dict "Lang" $orig.Language.Label) }}</button>
-  <div class="entry-body">
+  {{ end }}
+  {{ if or $sideBySide $synced }}
+  <div class="entry-body{{ if $synced }} lyrics-synced{{ end }}">
     {{ range $i, $stanza := $stanzas }}
-    <div class="lyrics-row"><p>{{ $stanza }}</p><p class="lyrics-original" lang="{{ $origLang }}">{{ index $origStanzas $i }}</p></div>
+    <div class="lyrics-stanza">
+      {{ if $synced }}{{ $start := int (index $times $i) }}{{ $label := printf "%d:%02d" (div $start 60) (mod $start 60) }}
+      <button type="button" class="lyrics-time" data-start="{{ $start }}" aria-label="{{ i18n "play_from" (dict "Time" $label) }}">▶ {{ $label }}</button>{{ end }}
+      <div class="lyrics-row"><p>{{ $stanza }}</p>{{ if $sideBySide }}<p class="lyrics-original" lang="{{ $origLang }}">{{ index $origStanzas $i }}</p>{{ end }}</div>
+    </div>
     {{ end }}
   </div>
   {{ else }}

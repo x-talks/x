@@ -32,6 +32,7 @@ Lyrics live in `content/<lang>/lyrics/<slug>.<lang>.md`, one file per language, 
    slug: "<shared-slug>"
    ---
    ```
+   Optional `timestamps: [s1, s2, ...]` (start second of every stanza) goes in the **original** file only; if the song is linked to a video, offer to estimate them from the video length (public watch page) and say clearly they are estimates.
 5. **Show the translations to the user and wait for corrections** before committing.
 6. **Verify**: `npm test` must pass (stanza pairing is tested for the existing song; for a new song also open the page and check the toggle).
 7. Commit as `feat: add lyrics "<title>" (de/en/tr)`. **Do not push until the user confirms.**

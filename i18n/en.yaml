@@ -52,3 +52,4 @@ credit_lyrics: Lyrics
 credit_beats: Beats
 credit_voice: Voice
 credit_video: Video
+play_from: "Play from {{ .Time }}"

@@ -15,12 +15,13 @@ async function skipIntro(page) {
   await expect(page.locator('#intro-container')).toBeHidden();
 }
 
-/** Opens a URL with a stored rubric (and optionally dark theme) before any script runs. */
-async function open(page, url, { mode = 'tech', dark = false } = {}) {
-  await page.addInitScript(([m, d]) => {
+/** Opens a URL with a stored rubric (optionally dark theme, intro already skipped) before any script runs. */
+async function open(page, url, { mode = 'tech', dark = false, introSeen = false } = {}) {
+  await page.addInitScript(([m, d, seen]) => {
     if (!localStorage.getItem('mode')) localStorage.setItem('mode', m);
     if (d && !localStorage.getItem('theme')) localStorage.setItem('theme', 'dark');
-  }, [mode, dark]);
+    if (seen) sessionStorage.setItem('intro-seen', '1'); // as if the visitor already skipped the intro
+  }, [mode, dark, introSeen]);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 }
 

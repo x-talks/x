@@ -3,14 +3,14 @@
  * Lyrics: original next to translation, links between lyrics and music video
  */
 const { test, expect } = require('@playwright/test');
-const { BASE, LANGS, LYRICS, open, skipIntro } = require('./helpers');
+const { BASE, LANGS, LYRICS, open } = require('./helpers');
 
 const TOGGLE = '.entry-lyrics .lyrics-toggle';
 
 test.describe('Original next to translation', () => {
   for (const [lang, show, hide] of [['de', 'Original zeigen (Türkçe)', 'Original ausblenden'], ['en', 'Show original (Türkçe)', 'Hide original']]) {
     test(`${lang}: toggle shows the Turkish original beside each stanza`, async ({ page }) => {
-      await open(page, LYRICS[lang], { mode: 'art' });
+      await open(page, LYRICS[lang], { mode: 'art', introSeen: true });
       const toggle = page.locator(TOGGLE);
       await expect(toggle).toHaveText(show);
       await expect(toggle).toHaveAttribute('aria-pressed', 'false');
@@ -33,25 +33,25 @@ test.describe('Original next to translation', () => {
     });
 
     test(`${lang}: every stanza is paired with the matching original stanza`, async ({ page }) => {
-      await open(page, LYRICS[lang], { mode: 'art' });
+      await open(page, LYRICS[lang], { mode: 'art', introSeen: true });
       const rows = await page.locator('.lyrics-row').evaluateAll(rs => rs.map(r => r.querySelectorAll('p').length));
       expect(rows.length).toBeGreaterThanOrEqual(6);
       expect(rows.every(n => n === 2)).toBe(true);
       const original = await page.locator('.lyrics-original').evaluateAll(ps => ps.map(p => /** @type {HTMLElement} */ (p).textContent));
-      await open(page, LYRICS.tr, { mode: 'art' });
+      await open(page, LYRICS.tr, { mode: 'art', introSeen: true });
       const turkish = await page.locator('.entry-lyrics .entry-body p').evaluateAll(ps => ps.map(p => p.textContent));
       expect(original).toEqual(turkish);
     });
   }
 
   test('the Turkish original itself has no toggle', async ({ page }) => {
-    await open(page, LYRICS.tr, { mode: 'art' });
+    await open(page, LYRICS.tr, { mode: 'art', introSeen: true });
     await expect(page.locator(TOGGLE)).toHaveCount(0);
     await expect(page.locator('.lyrics-original')).toHaveCount(0);
   });
 
   test('the toggle also works on the home page list', async ({ page }) => {
-    await open(page, LANGS.en, { mode: 'art' });
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
     await page.locator(TOGGLE).click();
     await expect(page.locator('#lyrics-section .lyrics-original').first()).toBeVisible();
   });
@@ -59,7 +59,7 @@ test.describe('Original next to translation', () => {
   test('on a phone the original stacks below its stanza without overflow', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
-    await open(page, LYRICS.de, { mode: 'art' });
+    await open(page, LYRICS.de, { mode: 'art', introSeen: true });
     await page.locator(TOGGLE).click();
     const first = page.locator('.lyrics-row').first();
     const [a, b] = await Promise.all([first.locator('p').first().boundingBox(), first.locator('.lyrics-original').boundingBox()]);
@@ -72,8 +72,7 @@ test.describe('Original next to translation', () => {
 test.describe('Lyrics and music video are linked', () => {
   for (const lang of ['de', 'en', 'tr']) {
     test(`${lang}: lyrics → video → lyrics`, async ({ page, request }) => {
-      await open(page, LYRICS[lang], { mode: 'art' });
-      await skipIntro(page);
+      await open(page, LYRICS[lang], { mode: 'art', introSeen: true });
       const listen = page.locator('.entry-lyrics .entry-link');
       await expect(listen).toHaveCount(1);
       const href = String(await listen.getAttribute('href'));

@@ -102,6 +102,7 @@ The pipeline sets `mode` from your Step 4 answer and asks for the Blog sub-secti
 - `/lyrics` — paste lyrics in any language; it restores line/stanza breaks (`scripts/format-lyrics.js`), creates the original plus two translations under ART → Lyrics, and links a music video if you give one. You review the translations before anything is committed.
 - `/video` — give a YouTube URL; it creates the DE/EN/TR entries under ART → YouTube → Videos (`scripts/new-video.js`, title via YouTube oEmbed).
 - A lyrics file with `original_lang: tr` shows a "Show original" toggle; `video: <slug>` on lyrics and `lyrics: <slug>` on the video link the two pages.
+- **Synced lyrics:** put `timestamps: [8, 25, 47, ...]` (start second of each stanza, one number per stanza) in the **original-language** lyrics file. The lyrics page then shows the video, highlights and scrolls to the stanza being sung, and every stanza has a time button that jumps there; the translations reuse the same times. The current values for "Affettim seni" are estimates from the video length; correct them by ear (the time buttons make checking easy).
 - Music entries: `audio_url`, `duration`, `artist`, `subsection: instrumental|beats|acapella` (player + download link). Dance entries: `youtube_id` or `video_url`, optional `track: <music-slug>`.
 
 ## Content types
