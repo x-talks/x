@@ -28,7 +28,11 @@ if (localStorage.getItem('theme') === 'dark') {
   document.getElementById('dark-btn').textContent = '☀';
 }
 
-/* ── Intro video ── */
+/* ── Intro video (shown once per browser session) ── */
+if (sessionStorage.getItem('intro-seen')) {
+  document.getElementById('intro-container').style.display = 'none';
+  document.body.classList.remove('intro-active');
+}
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("intro-container");
   const skip      = document.getElementById("skip-intro");
@@ -47,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video = null;
     }
     loading = false;
+    sessionStorage.setItem("intro-seen", "1");
     container.classList.add("hide-animation");
     document.body.classList.remove("intro-active");
     setTimeout(() => { container.style.display = "none"; }, 600);
@@ -58,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loading = true;
     const pageLang = (document.documentElement.lang || 'de').split('-')[0];
     resolveVideoPath('intro', pageLang, (path, resolvedLang) => {
-      if (!path) { loading = false; return; }
+      if (!path) { hideIntro(); return; }  // no video available: never leave the site blocked
       if (resolvedLang !== pageLang && langBadge) {
         langBadge.textContent = resolvedLang.toUpperCase();
         langBadge.style.display = 'inline-block';
@@ -116,7 +121,7 @@ function resolveVideoPath(name, preferredLang, callback) {
   function tryNext() {
     if (i >= langs.length) { callback(null, null); return; }
     const lang = langs[i++];
-    const path = "resource/video/" + name + "-" + lang + ".mp4";
+    const path = document.body.dataset.base + "resource/video/" + name + "-" + lang + ".mp4";
     fetch(path, { method: 'HEAD' })
       .then(r => r.ok ? callback(path, lang) : tryNext())
       .catch(() => tryNext());

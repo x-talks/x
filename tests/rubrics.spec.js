@@ -5,7 +5,7 @@
 
 const { test, expect } = require('@playwright/test');
 
-const BASE = 'http://localhost:1313/x/';
+const { BASE } = require('./helpers');
 const URLS = { de: BASE, en: BASE + 'en/', tr: BASE + 'tr/' };
 const LYRICS_URL = BASE + 'tr/lyrics/affettim-seni/';
 

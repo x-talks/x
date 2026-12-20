@@ -14,7 +14,7 @@
 
 const { test, expect, devices } = require('@playwright/test');
 
-const PAGE_URL = 'http://localhost:1313/x/';
+const { BASE: PAGE_URL } = require('./helpers');
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 

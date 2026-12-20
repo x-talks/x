@@ -28,12 +28,17 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names a partial in `data/structure.yaml`; `entry-music.html` and `entry-dance.html` don't exist yet — create them when the first entry is added.
 - Every block (sub-section, or section without sub-sections) shows a "Coming soon" note when it has no entry in the active rubric. Every rubric nav ends with "All".
 - Rubric logic lives in `static/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.
+- ALL user-visible text (labels, buttons, aria-labels, dates) goes through `i18n` keys in all three files, dates via `time.Format ":date_long"`; a test fails if keys differ or English leaks into DE/TR.
+- Language switcher links to the translated version of the current page (home as fallback). Intro overlay shows once per browser session (`sessionStorage`).
+- Asset paths in JS must be root-relative via `document.body.dataset.base` (never relative: EN/TR/entry pages live in sub-paths).
+- Entry pages (single/list) show their content unfiltered; rubric/nav clicks there navigate to the home page.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 
 ## Commands
 - Dev: `hugo server -p 1313 --baseURL http://localhost:1313/x/`
 - Build check: `hugo --minify -d /tmp/out` (must be warning-free)
-- Tests: `npm test`
+- Tests: `npm test` (starts its own Hugo server; stop any `hugo server` on :1313 first, it would be reused with stale content)
+- Live check: `BASE_URL=https://x-talks.github.io/x/ npm test` — run after every deploy
 
 ## Code Conventions
 - Use `clamp()` for font sizes/spacing; `flex-wrap` over fixed breakpoints

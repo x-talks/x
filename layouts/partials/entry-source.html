@@ -1,8 +1,8 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
   <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · #{{ .Params.episode }}{{ end }}</div>
   <div class="entry-title">{{ .Title }}</div>
-  <div class="entry-meta">{{ .Date.Format "January 2, 2006" }} · External link</div>
+  <div class="entry-meta">{{ .Date | time.Format ":date_long" }} · {{ i18n "external_link" }}</div>
   <div class="entry-body">{{ .Content }}</div>
-  {{ if .Params.url }}<a class="entry-link" href="{{ .Params.url }}">→ Read the original source</a>{{ end }}
+  {{ if .Params.url }}<a class="entry-link" href="{{ .Params.url }}">{{ i18n "read_source" }}</a>{{ end }}
   <span class="format-badge">LINK</span>
 </div>

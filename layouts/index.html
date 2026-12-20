@@ -34,7 +34,7 @@
   {{ with site.GetPage "about" }}
   <div class="entry" data-mode="about">
     <div class="entry-tag">CV</div>
-    <div class="entry-title">Who I am</div>
+    <div class="entry-title">{{ i18n "about_heading" }}</div>
     <div class="entry-cols">
       <div class="entry-body">{{ .Content }}</div>
       <div class="entry-aside">

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/x/css/style.css">
 </head>
 
-<body class="intro-active">
+<body class="intro-active" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
 
 <!-- THEME BAR -->
 <div id="theme-bar">
@@ -20,25 +20,25 @@
 <!-- INTRO -->
 <div id="intro-container">
   <img id="intro-bg"        src="/x/resource/image/intro-thumb.webp" alt="" aria-hidden="true" />
-  <img id="intro-thumbnail" src="/x/resource/image/intro-thumb.webp" alt="Intro Thumbnail" />
+  <img id="intro-thumbnail" src="/x/resource/image/intro-thumb.webp" alt="{{ i18n "aria_intro_thumb" }}" />
   <div id="play-btn">
-    <svg viewBox="0 0 100 100" role="button" tabindex="0" aria-label="Play intro video" id="play-icon">
+    <svg viewBox="0 0 100 100" role="button" tabindex="0" aria-label="{{ i18n "aria_play_intro" }}" id="play-icon">
       <circle cx="50" cy="50" r="48" fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.9)" stroke-width="3"/>
       <polygon points="38,28 38,72 74,50" fill="rgba(255,255,255,0.95)"/>
     </svg>
     <span id="intro-lang-badge" style="display:none;font-family:monospace;font-size:0.55rem;letter-spacing:0.15em;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);padding:0.15rem 0.5rem;text-transform:uppercase;"></span>
   </div>
-  <button id="skip-intro">Skip</button>
+  <button id="skip-intro">{{ i18n "skip" }}</button>
 </div>
 
 <header>
   <img src="/x/resource/image/logo.png" alt="Master Logo" class="logo-placeholder">
   <h1>mr.sgsz</h1>
-  <div id="mode-toggle" aria-label="Content mode toggle">
-    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<span id="mode-{{ $r }}" onclick="switchMode('{{ $r }}')" class="mode-label">{{ i18n (printf "rubric_%s" $r) }}</span>{{ end }}
+  <div id="mode-toggle" aria-label="{{ i18n "aria_mode_toggle" }}">
+    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<span id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label">{{ i18n (printf "rubric_%s" $r) }}</span>{{ end }}
   </div>
 
-  <nav aria-label="Main navigation">
+  <nav aria-label="{{ i18n "aria_main_nav" }}">
     <button id="nav-toggle" aria-expanded="false" aria-controls="nav-list">&#9776;</button>
     <ul id="nav-list" style="list-style:none;padding:0;margin:0;flex-wrap:wrap;gap:0.5rem 1.5rem;align-items:center;">
       {{ range hugo.Data.structure.sections }}
@@ -46,13 +46,17 @@
       {{ end }}
       <li><a href="#" onclick="showCategory('all');closeNav();return false;">{{ i18n "nav_all" }}</a></li>
     </ul>
-    <button id="dark-btn" aria-label="Toggle dark mode" onclick="toggleDark()">☽</button>
+    <button id="dark-btn" aria-label="{{ i18n "aria_dark" }}" onclick="toggleDark()">☽</button>
   </nav>
 
   <!-- LANGUAGE SWITCHER -->
-  <div id="lang-switcher" style="font-family:monospace;font-size:0.62rem;letter-spacing:0.12em;display:flex;gap:0.4rem;align-items:center;">
+  <div id="lang-switcher">
+    {{ $page := . }}
     {{ range hugo.Sites }}
-    <a href="{{ .Home.Permalink }}" style="color:{{ if eq .Language.Lang $.Site.Language.Lang }}#000{{ else }}#aaa{{ end }};text-decoration:none;text-transform:uppercase;border-bottom:{{ if eq .Language.Lang $.Site.Language.Lang }}2px solid #000{{ else }}2px solid transparent{{ end }};padding-bottom:1px;">{{ .Language.Label }}</a>
+    {{ $lang := .Language.Lang }}
+    {{ $href := .Home.Permalink }}
+    {{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $href = .Permalink }}{{ end }}{{ end }}
+    <a href="{{ $href }}" hreflang="{{ $lang }}" lang="{{ $lang }}" class="lang-link{{ if eq $lang $page.Language.Lang }} active{{ end }}">{{ .Language.Label }}</a>
     {{ end }}
   </div>
 </header>

@@ -24,3 +24,19 @@ sub_books: Bücher
 sub_instrumental: Instrumental
 sub_beats: Beats
 sub_acapella: Acapella
+skip: Überspringen
+about_heading: Wer ich bin
+episode: Folge
+read_time: "{{ .Time }} Lesezeit"
+external_link: Externer Link
+read_source: "→ Zur Originalquelle"
+avatar_intro: Avatar-Intro
+watch_teaser: TEASER ANSEHEN
+aria_play_intro: Intro-Video abspielen
+aria_intro_thumb: Intro-Vorschaubild
+aria_mode_toggle: Rubrik wechseln
+aria_main_nav: Hauptnavigation
+aria_dark: Dunkelmodus umschalten
+aria_play_avatar_intro: Avatar-Intro abspielen
+aria_play_avatar_teaser: Avatar-Teaser abspielen
+teaser_desc: Sieh dir vor dem Lesen ein kurzes Intro zu diesem Artikel an.

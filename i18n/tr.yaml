@@ -24,3 +24,19 @@ sub_books: Kitaplar
 sub_instrumental: Instrumental
 sub_beats: Beats
 sub_acapella: Acapella
+skip: Geç
+about_heading: Ben kimim
+episode: Bölüm
+read_time: "{{ .Time }} okuma"
+external_link: Harici bağlantı
+read_source: "→ Orijinal kaynağı oku"
+avatar_intro: Avatar tanıtımı
+watch_teaser: TANITIMI İZLE
+aria_play_intro: Tanıtım videosunu oynat
+aria_intro_thumb: Tanıtım küçük resmi
+aria_mode_toggle: Rubrik değiştir
+aria_main_nav: Ana gezinme
+aria_dark: Karanlık modu aç/kapat
+aria_play_avatar_intro: Avatar tanıtımını oynat
+aria_play_avatar_teaser: Avatar tanıtımını oynat
+teaser_desc: Okumadan önce bu yazının kısa tanıtımını izleyin.

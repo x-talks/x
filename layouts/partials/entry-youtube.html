@@ -1,9 +1,9 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
   <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · #{{ .Params.episode }}{{ end }}</div>
   <div class="entry-title">{{ .Title }}</div>
-  <div class="entry-meta">{{ .Date.Format "January 2, 2006" }}{{ if .Params.duration }} · {{ .Params.duration }}{{ end }}</div>
+  <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ if .Params.duration }} · {{ .Params.duration }}{{ end }}</div>
   {{ if .Params.youtube_id }}
-  <iframe class="entry-embed" src="https://www.youtube.com/embed/{{ .Params.youtube_id }}" allowfullscreen title="{{ .Title }}"></iframe>
+  <iframe class="entry-embed" src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_id }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="{{ .Title }}"></iframe>
   {{ end }}
   <div class="entry-body">{{ .Content }}</div>
 </div>

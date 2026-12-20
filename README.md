@@ -71,7 +71,8 @@ Images, logos and videos go in `static/resource/` (only `static/` is published).
 ```bash
 hugo server -p 1313 --baseURL http://localhost:1313/x/   # preview
 hugo --minify -d /tmp/out                               # build check (must be warning-free)
-npm test                                                # Playwright e2e tests
+npm test                                                # Playwright tests (91, own Hugo server)
+BASE_URL=https://x-talks.github.io/x/ npm test          # same suite against the live site
 ```
 
 ## Project layout

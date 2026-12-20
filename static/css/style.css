@@ -802,3 +802,7 @@ body.dark .empty-note { color: #555; }
 body.dark .sub-title { color: #666; }
 .category.collapsed > .block { display: none; }
 #mode-toggle { flex-wrap: wrap; }
+#lang-switcher { font-family: monospace; font-size: 0.62rem; letter-spacing: 0.12em; display: flex; gap: 0.4rem; align-items: center; }
+#lang-switcher a { color: #aaa; text-decoration: none; text-transform: uppercase; border-bottom: 2px solid transparent; padding-bottom: 1px; }
+#lang-switcher a.active { color: #000; border-bottom-color: #000; }
+body.dark #lang-switcher a.active { color: #e8e8e8; border-bottom-color: #e8e8e8; }

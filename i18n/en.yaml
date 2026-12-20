@@ -24,3 +24,19 @@ sub_books: Books
 sub_instrumental: Instrumental
 sub_beats: Beats
 sub_acapella: Acapella
+skip: Skip
+about_heading: Who I am
+episode: Episode
+read_time: "{{ .Time }} read"
+external_link: External link
+read_source: "→ Read the original source"
+avatar_intro: Avatar intro
+watch_teaser: WATCH TEASER
+aria_play_intro: Play intro video
+aria_intro_thumb: Intro thumbnail
+aria_mode_toggle: Content rubric toggle
+aria_main_nav: Main navigation
+aria_dark: Toggle dark mode
+aria_play_avatar_intro: Play avatar intro
+aria_play_avatar_teaser: Play avatar teaser
+teaser_desc: Watch a short intro to this article before reading.
