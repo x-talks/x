@@ -103,6 +103,27 @@ test.describe('Sub-sections', () => {
   });
 });
 
+test.describe('YouTube in ART', () => {
+  for (const lang of ['de', 'en', 'tr']) {
+    test(`${lang}: the music video is listed under YouTube → Videos`, async ({ page }) => {
+      await openInMode(page, URLS[lang], 'art');
+      const videos = page.locator('#youtube-videos');
+      await expect(videos.locator('.entry')).toHaveCount(1);
+      await expect(videos.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/E9IxaEFtZH0$/);
+      await expect(videos.locator('.empty-note')).toBeHidden();
+      await expect(page.locator('#youtube-shorts .empty-note')).toBeVisible();
+    });
+  }
+
+  test('the art video does not show up in TECH or PHILOSOPHY', async ({ page }) => {
+    for (const mode of ['tech', 'philosophy']) {
+      await openInMode(page, URLS.de, mode);
+      await expect(page.locator('#youtube-videos .entry:visible')).toHaveCount(0);
+      await expect(page.locator('#youtube-videos .empty-note')).toBeVisible();
+    }
+  });
+});
+
 test.describe('Nav and "All"', () => {
   /** @param {import('@playwright/test').Page} page @param {string} mode */
   async function visibleNav(page, mode) {
