@@ -19,16 +19,14 @@ test.describe('Intro and language switch', () => {
     }
   });
 
-  test('intro can be played and skipped on every language home and entry page', async ({ page }) => {
-    for (const url of [LANGS.de, LANGS.en, LANGS.tr, LYRICS.de, LYRICS.en, LYRICS.tr]) {
-      await page.context().clearCookies();
+  for (const [name, url] of [['de home', LANGS.de], ['en home', LANGS.en], ['tr home', LANGS.tr],
+                             ['de entry', LYRICS.de], ['en entry', LYRICS.en], ['tr entry', LYRICS.tr]]) {
+    test(`intro can be played and skipped on the ${name} page`, async ({ page }) => {
       await page.goto(url, { waitUntil: 'domcontentloaded' });
-      await page.evaluate(() => sessionStorage.clear());
-      await page.reload({ waitUntil: 'domcontentloaded' });
       await skipIntro(page);
       await expect(page.locator('body')).not.toHaveClass(/intro-active/);
-    }
-  });
+    });
+  }
 
   test('the intro video is requested from the site root, not relative to the page', async ({ page }) => {
     const requested = [];
