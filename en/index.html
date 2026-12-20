@@ -8,4 +8,34 @@
 <span class=mode-slash>/</span>
 <span id=mode-art onclick='switchMode("art")' class=mode-label>ART</span></div><nav aria-label="Main navigation"><button id=nav-toggle aria-expanded=false aria-controls=nav-list>&#9776;</button><ul id=nav-list lang=en style="list-style:none;padding:0;margin:0;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center"><li><a href=# onclick='return showCategory("blog"),closeNav(),!1'>Blog</a></li><li><a href=# onclick='return showCategory("podcast"),closeNav(),!1'>Podcast</a></li><li><a href=# onclick='return showCategory("youtube"),closeNav(),!1'>YouTube</a></li><li><a href=# onclick='return showCategory("references"),closeNav(),!1'>Sources</a></li><li><a href=# onclick='return showCategory("music"),closeNav(),!1'>Music</a></li><li><a href=# onclick='return showCategory("lyrics"),closeNav(),!1'>Lyrics</a></li><li><a href=# onclick='return showCategory("dance"),closeNav(),!1'>Dance</a></li><li><a href=# onclick='return showCategory("aboutme"),closeNav(),!1'>About Me</a></li><li><a href=# onclick='return showCategory("all"),closeNav(),!1'>All</a></li></ul><button id=dark-btn aria-label="Toggle dark mode" onclick=toggleDark()>☽</button></nav><div id=lang-switcher style=font-family:monospace;font-size:.62rem;letter-spacing:.12em;display:flex;gap:.4rem;align-items:center><a href=https://x-talks.github.io/x/ style="color:#aaa;text-decoration:none;text-transform:uppercase;border-bottom:2px solid transparent;padding-bottom:1px">Deutsch</a>
 <a href=https://x-talks.github.io/x/en/ style="color:#000;text-decoration:none;text-transform:uppercase;border-bottom:2px solid #000;padding-bottom:1px">English</a>
-<a href=https://x-talks.github.io/x/tr/ style="color:#aaa;text-decoration:none;text-transform:uppercase;border-bottom:2px solid transparent;padding-bottom:1px">Türkçe</a></div></header><main><section id=blog-section class=category><h2 onclick=toggleSection(this)>Blog</h2></section><section id=podcast-section class=category><h2 onclick=toggleSection(this)>Podcast</h2></section><section id=youtube-section class=category><h2 onclick=toggleSection(this)>YouTube</h2></section><section id=references-section class=category><h2 onclick=toggleSection(this)>Sources</h2></section><section id=music-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Music</h2><p class=empty-note>Coming soon</p></section><section id=lyrics-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Lyrics</h2><p class=empty-note>Coming soon</p></section><section id=dance-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Dance</h2><p class=empty-note>Coming soon</p></section><section id=aboutme-section class=category><h2 onclick=toggleSection(this)>About Me</h2></section></main><script src=/x/js/script.js></script><script>function setTheme(e){document.body.classList.remove("theme-swiss","theme-magazine"),e!=="editorial"&&document.body.classList.add("theme-"+e),localStorage.setItem("theme-style",e),document.querySelectorAll("#theme-bar button").forEach(e=>e.classList.remove("active")),document.getElementById("btn-"+e).classList.add("active"),e==="magazine"&&typeof applyMagazineTitles=="function"&&applyMagazineTitles()}(function(){var e=localStorage.getItem("theme-style")||"editorial";setTheme(e)})()</script></body></html>
+<a href=https://x-talks.github.io/x/tr/ style="color:#aaa;text-decoration:none;text-transform:uppercase;border-bottom:2px solid transparent;padding-bottom:1px">Türkçe</a></div></header><main><section id=blog-section class=category><h2 onclick=toggleSection(this)>Blog</h2></section><section id=podcast-section class=category><h2 onclick=toggleSection(this)>Podcast</h2></section><section id=youtube-section class=category><h2 onclick=toggleSection(this)>YouTube</h2></section><section id=references-section class=category><h2 onclick=toggleSection(this)>Sources</h2></section><section id=music-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Music</h2><p class=empty-note>Coming soon</p></section><section id=lyrics-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Lyrics</h2><div class="entry entry-lyrics" data-mode=art><div class=entry-tag lang=en>Lyrics</div><div class=entry-title>I forgave you</div><div class=entry-meta>December 20, 2026 · mr.sgsz</div><div class=entry-body><p>I forgave you, come, hold my hands,
+Come and ask these nights
+How my hands tremble without you,
+My eyes can&rsquo;t bear it.</p><p>Oh, my rose,
+Come and smile,
+Touch my heart, sprinkle a little water on it.
+Without you my time has rotted away,
+As if a bullet were lodged in my heart.</p><p>Many times I stayed silent, swallowed it once more,
+And looked at the life I ruined with my own hands.
+I can&rsquo;t lay the blame on fate any longer,
+Whatever I lived seems written by my own hands.
+I fell many times, and got up every time,
+But the hands that reached out were always strangers, I understood.
+My heart never held a grudge against anyone, it was always cross with me,
+I took everyone for myself, that&rsquo;s why these falls.</p><p>Oh, my rose, where have you been?
+I saw myself in you.
+I told everyone about you, only to myself I couldn&rsquo;t tell it.</p><p>I forgave you, come, hold my hands,
+Come and ask these nights
+How my hands tremble without you,
+My eyes can&rsquo;t bear it.</p><p>Oh, my rose,
+Come and smile,
+Touch my heart, sprinkle a little water on it.
+Without you my time has rotted away,
+As if a bullet were lodged in my heart.</p><p>I took everyone for myself, my greatest mistake,
+Left alone, I understood how lonely I am.
+I couldn&rsquo;t even keep the promises I made to myself,
+I reached everyone, but I couldn&rsquo;t reach myself.
+I got up from where I fell, but not as I was before,
+So much remains inside me, it isn&rsquo;t easy to tell.
+I gathered up my silences, no one heard my voice,
+I forgave everyone, I couldn&rsquo;t forgive myself.</p></div></div></section><section id=dance-section class=category data-mode=art><h2 lang=en onclick=toggleSection(this)>Dance</h2><p class=empty-note>Coming soon</p></section><section id=aboutme-section class=category><h2 onclick=toggleSection(this)>About Me</h2></section></main><script src=/x/js/script.js></script><script>function setTheme(e){document.body.classList.remove("theme-swiss","theme-magazine"),e!=="editorial"&&document.body.classList.add("theme-"+e),localStorage.setItem("theme-style",e),document.querySelectorAll("#theme-bar button").forEach(e=>e.classList.remove("active")),document.getElementById("btn-"+e).classList.add("active"),e==="magazine"&&typeof applyMagazineTitles=="function"&&applyMagazineTitles()}(function(){var e=localStorage.getItem("theme-style")||"editorial";setTheme(e)})()</script></body></html>
