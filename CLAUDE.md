@@ -19,6 +19,12 @@ tests/e2e.spec.js         # Playwright e2e (starts `hugo server` itself)
 docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ```
 
+## Content modes and sections
+- Header toggle: TECH / PHILOSOPHY / ART. Each entry carries `mode: tech|philosophy|art` in front matter; `switchMode()` in `static/js/script.js` filters by it.
+- Sections: blog, podcast, youtube, sources (tech/philosophy) and music, lyrics, dance (art). Art sections are rendered by one loop in `layouts/index.html`, each needs an `entry-<section>.html` partial once it has content (only `entry-lyrics.html` exists; music/dance show "Coming soon").
+- Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`).
+- Headings/nav labels are English; keep `lang="en"` on them so `lang="tr"` pages don't uppercase `i` as `İ`.
+
 ## Commands
 - Dev: `hugo server -p 1313 --baseURL http://localhost:1313/x/`
 - Build check: `hugo --minify -d /tmp/out` (must be warning-free)

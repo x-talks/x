@@ -4,5 +4,6 @@
   {{ if eq .Section "podcast" }}{{ partial "entry-podcast.html" . }}{{ end }}
   {{ if eq .Section "youtube" }}{{ partial "entry-youtube.html" . }}{{ end }}
   {{ if eq .Section "sources" }}{{ partial "entry-source.html" . }}{{ end }}
+  {{ if eq .Section "lyrics" }}{{ partial "entry-lyrics.html" . }}{{ end }}
 </article>
 {{ end }}

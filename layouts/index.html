@@ -32,6 +32,19 @@
   {{ end }}
 </section>
 
+<!-- ART: music, lyrics, dance -->
+{{ range slice "music" "lyrics" "dance" }}
+{{ $section := . }}
+<section id="{{ $section }}-section" class="category" data-mode="art">
+  <h2 lang="en" onclick="toggleSection(this)">{{ strings.FirstUpper $section }}</h2>
+  {{ range where site.RegularPages "Section" $section }}
+    {{ partial (printf "entry-%s.html" $section) . }}
+  {{ else }}
+    <p class="empty-note">Coming soon</p>
+  {{ end }}
+</section>
+{{ end }}
+
 <!-- ABOUT ME -->
 <section id="aboutme-section" class="category">
   <h2 onclick="toggleSection(this)">About Me</h2>
