@@ -25,6 +25,8 @@ function showCategory(category) {
     const visible = inRubric(section, 'rubrics', mode) && (category === 'all' || key === category);
     section.style.display = visible ? 'block' : 'none';
   });
+  const latest = document.getElementById('latest');
+  if (latest) latest.hidden = category !== 'all' || mode === 'about';
 }
 
 function toggleSection(h) {

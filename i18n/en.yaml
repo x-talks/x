@@ -47,3 +47,4 @@ listen: Listen
 read_lyrics: Lyrics
 download: Download
 track: Track
+latest: Latest

@@ -1,5 +1,18 @@
 {{ define "main" }}
 
+{{ $ids := slice }}{{ range hugo.Data.structure.sections }}{{ $ids = $ids | append .id }}{{ end }}
+{{ $latest := first 3 (sort (where site.RegularPages "Section" "in" $ids) "Date" "desc") }}
+{{ with $latest }}
+<section id="latest" aria-labelledby="latest-title">
+  <h2 id="latest-title">{{ i18n "latest" }}</h2>
+  <ul>
+    {{ range . }}
+    <li><a href="{{ .RelPermalink }}"><span class="latest-rubric">{{ i18n (printf "rubric_%s" .Params.mode) }}</span><span class="latest-name">{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
 {{ range hugo.Data.structure.sections }}
 {{ $section := . }}
 {{ $pages := where site.RegularPages "Section" $section.id }}

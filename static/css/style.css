@@ -825,3 +825,15 @@ body.dark .lyrics-original { color: #aaa; }
 #rubric-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: grayscale(1) contrast(1.05); }
 body.dark #rubric-banner { border-color: #333; }
 body.dark #rubric-banner img { filter: grayscale(1) brightness(0.75); }
+/* ── Latest strip ── */
+#latest { margin-bottom: 2rem; font-family: monospace; }
+#latest[hidden] { display: none; }
+#latest h2 { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: normal; color: #888; margin: 0 0 0.5rem; padding: 0; border: 0; cursor: default; }
+#latest ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd; }
+#latest a { display: grid; grid-template-columns: 7rem 1fr auto; gap: 0.2rem 1rem; padding: 0.55rem 0; border-bottom: 1px solid #ddd; color: inherit; text-decoration: none; font-size: 0.78rem; }
+#latest a:hover .latest-name, #latest a:focus-visible .latest-name { text-decoration: underline; }
+#latest a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.latest-rubric { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: #888; align-self: center; }
+#latest time { font-size: 0.65rem; color: #888; align-self: center; white-space: nowrap; }
+body.dark #latest ul, body.dark #latest a { border-color: #333; }
+@media (max-width: 600px) { #latest a { grid-template-columns: 1fr auto; } .latest-rubric { grid-column: 1 / -1; } }
