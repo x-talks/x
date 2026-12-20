@@ -6,5 +6,8 @@
   {{ if .Params.youtube_id }}
   <iframe class="entry-embed" src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_id }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="{{ .Title }}"></iframe>
   {{ end }}
+  {{ with .Params.credits }}
+  <div class="entry-credits">{{ range $i, $credit := . }}{{ if $i }} · {{ end }}{{ i18n (printf "credit_%s" $credit.role) }}: {{ $credit.name }}{{ end }}</div>
+  {{ end }}
   <div class="entry-body">{{ .Content }}</div>
 </div>

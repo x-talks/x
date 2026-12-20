@@ -53,9 +53,10 @@ test.describe('new-video', () => {
   });
 
   test('front matter matches the entry already on the site', async () => {
-    const generated = frontMatter({ title: 'BLOK3 - AH BE GÜLÜM | AFETTİM SENİ (Created By FEGH,NAPERVA)', date: '2026-12-20', mode: 'art', subsection: 'videos', id, slug: 'ah-be-gulum', lyrics: 'affettim-seni' });
+    const generated = frontMatter({ title: 'Affettim seni', date: '2026-12-20', mode: 'art', subsection: 'videos', id, slug: 'ah-be-gulum', lyrics: 'affettim-seni' });
     const existing = fs.readFileSync('content/de/youtube/ah-be-gulum.de.md', 'utf8');
-    const norm = text => text.split('\n').filter(l => !l.startsWith('tags:')).sort().join('\n');
+    // credits, tags and description are added by hand after the script ran
+    const norm = text => text.split('\n').filter(l => /^(title|date|mode|lyrics|subsection|series|youtube_id|slug):/.test(l)).sort().join('\n');
     expect(norm(generated)).toBe(norm(existing));
   });
 });

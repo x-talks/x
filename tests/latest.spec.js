@@ -12,7 +12,7 @@ test.describe('Latest strip', () => {
     expect(dates.length).toBe(3);
     expect([...dates].sort().reverse()).toEqual(dates);
     // the newest items are the ART video and lyrics, even though the visitor is in TECH
-    await expect(page.locator('#latest li').first()).toContainText('BLOK3');
+    await expect(page.locator('#latest li').first()).toContainText('Affettim seni');
     await expect(page.locator('#latest li').nth(1)).toContainText('Ich habe dir verziehen');
   });
 
