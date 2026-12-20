@@ -84,6 +84,19 @@ test.describe('Lyrics entry', () => {
     expect(await page.locator('#music-section h2').innerText()).toBe('MUSIC');
   });
 
+  for (const [lang, url, title] of [
+    ['de', DE_URL, 'Ich habe dir verziehen'],
+    ['en', 'http://localhost:1313/x/en/', 'I forgave you'],
+    ['tr', TR_URL, 'Affettim seni'],
+  ]) {
+    test(`${lang}: lyrics are listed with their title and artist credit`, async ({ page }) => {
+      await openInMode(page, url, 'art');
+      const entry = page.locator('#lyrics-section .entry-lyrics');
+      await expect(entry.locator('.entry-title')).toHaveText(title);
+      await expect(entry.locator('.entry-meta')).toContainText('mr.sgsz');
+    });
+  }
+
   test('lyrics keep their line and stanza structure', async ({ page }) => {
     await openInMode(page, LYRICS_URL, 'art');
     const stanzas = page.locator('.entry-lyrics .entry-body p');
