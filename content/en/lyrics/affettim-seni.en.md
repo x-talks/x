@@ -1,5 +1,5 @@
 ---
-title: "I forgave you"
+title: "I have forgiven you"
 date: 2026-12-20
 mode: art
 series: "Lyrics"
@@ -8,7 +8,7 @@ tags: [lyrics, translation]
 slug: "affettim-seni"
 ---
 
-I forgave you, come, hold my hands,
+I have forgiven you, come, hold my hands,
 Come and ask these nights
 How my hands tremble without you,
 My eyes can't bear it.
@@ -32,7 +32,7 @@ Oh, my rose, where have you been?
 I saw myself in you.
 I told everyone about you, only to myself I couldn't tell it.
 
-I forgave you, come, hold my hands,
+I have forgiven you, come, hold my hands,
 Come and ask these nights
 How my hands tremble without you,
 My eyes can't bear it.

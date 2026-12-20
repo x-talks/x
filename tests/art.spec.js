@@ -86,7 +86,7 @@ test.describe('Lyrics entry', () => {
 
   for (const [lang, url, title] of [
     ['de', DE_URL, 'Ich habe dir verziehen'],
-    ['en', 'http://localhost:1313/x/en/', 'I forgave you'],
+    ['en', 'http://localhost:1313/x/en/', 'I have forgiven you'],
     ['tr', TR_URL, 'Affettim seni'],
   ]) {
     test(`${lang}: lyrics are listed with their title and artist credit`, async ({ page }) => {
