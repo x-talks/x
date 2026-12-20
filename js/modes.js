@@ -3,12 +3,22 @@ function currentMode() {
   return localStorage.getItem('mode') || 'tech';
 }
 
+// Home page = the only page that lists sections; entry pages show their content unfiltered
+function isHome() {
+  return document.querySelector('.category') !== null;
+}
+
+function goHome(hash) {
+  location.href = document.body.dataset.home + (hash ? '#' + hash : '');
+}
+
 function inRubric(el, attr, mode) {
   return el.dataset[attr].split(' ').includes(mode);
 }
 
 // Show the rubric's sections ("all") or a single one
 function showCategory(category) {
+  if (!isHome()) { goHome(category === 'all' ? '' : category); return; }
   const mode = currentMode();
   document.querySelectorAll('.category').forEach(section => {
     const key = section.id.replace(/-section$/, '');
@@ -21,6 +31,13 @@ function toggleSection(h) {
   h.parentElement.classList.toggle('collapsed');
 }
 
+// Rubric click: filter in place on the home page, otherwise go home in that rubric
+function selectMode(mode) {
+  if (isHome()) { switchMode(mode); return; }
+  localStorage.setItem('mode', mode);
+  goHome();
+}
+
 function switchMode(mode) {
   localStorage.setItem('mode', mode);
 
@@ -30,6 +47,8 @@ function switchMode(mode) {
   document.querySelectorAll('#nav-list li[data-rubrics]').forEach(li => {
     li.style.display = inRubric(li, 'rubrics', mode) ? '' : 'none';
   });
+
+  if (!isHome()) return;
 
   document.querySelectorAll('.entry[data-mode]').forEach(entry => {
     entry.style.display = entry.dataset.mode === mode ? '' : 'none';
@@ -45,3 +64,5 @@ function switchMode(mode) {
 }
 
 switchMode(currentMode());
+const initialSection = location.hash.slice(1);
+if (initialSection && document.getElementById(initialSection + '-section')) showCategory(initialSection);
