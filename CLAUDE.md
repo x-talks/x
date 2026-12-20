@@ -17,7 +17,7 @@ data/structure.yaml       # Rubrics, sections, sub-sections
 i18n/{de,en,tr}.yaml      # Translated labels
 static/resource/{image,video}/  # Served assets (only this location is published)
 scripts/generate-teaser.sh      # HeyGen teaser video automation (needs .env)
-new-post.sh, AUTHORING.md       # Content authoring; `/article` skill drives the pipeline
+AUTHORING.md                    # Content authoring; the `/article` skill drives the pipeline
 tests/e2e.spec.js         # Playwright e2e (starts `hugo server` itself)
 docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ```
