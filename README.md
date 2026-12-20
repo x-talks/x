@@ -277,7 +277,7 @@ static/
   js/script.js   # Dark mode, nav, intro video
   resource/
     image/       # logo.png, profile.png, intro-thumb.webp + your images
-    video/       # intro.mp4
+    video/       # intro-de.mp4 (+ per-language intros)
 layouts/         # Hugo templates — edit to change site structure
 hugo.toml        # Site config (title, baseURL, RSS settings)
 new-post.sh      # Interactive script to create new posts

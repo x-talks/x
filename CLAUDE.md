@@ -1,61 +1,48 @@
 # Master Blog — Project Conventions
 
 ## Project Overview
-Static personal blog/media site. Pure HTML/CSS/JS — no build tools, no frameworks, no npm.
-Deployed automatically to GitHub Pages on every push to `main` via `.github/workflows/static.yml`.
+Multilingual (de default, en, tr) personal blog/media site built with **Hugo**. Vanilla JS/CSS, no npm runtime dependencies (npm is used only for Playwright tests).
+Deployed to GitHub Pages (`gh-pages` branch) on every push to `main` via `.github/workflows/static.yml`.
+Hugo is pinned in the workflow (`hugo-version`) and must match the local version — bump both together.
 
 ## File Structure
 ```
-index.html          # Single-page app — all markup and inline styles/scripts live here
-css/style.css       # Global styles (legacy, mostly superseded by inline styles in index.html)
-js/script.js        # Legacy JS (mostly superseded by inline script in index.html)
-resource/
-  image/            # logo.png, profile.png, intro-thumb.webp
-  video/            # intro.mp4
-.claude/
-  settings.json     # Project-scoped plugin config (committed)
+hugo.toml                 # Site config, 3 languages (content/<lang>)
+content/{de,en,tr}/       # Markdown content: blog, podcast, youtube, sources, about
+layouts/                  # Hugo templates (_default/baseof.html, partials/entry-*.html)
+static/css/style.css      # All site styles (editorial/swiss/magazine themes + dark mode)
+static/js/script.js       # Nav, themes, dark mode, intro video, teaser overlay
+static/resource/{image,video}/  # Served assets (only this location is published)
+scripts/generate-teaser.sh      # HeyGen teaser video automation (needs .env)
+new-post.sh, AUTHORING.md       # Content authoring; `/article` skill drives the pipeline
+tests/e2e.spec.js         # Playwright e2e (starts `hugo server` itself)
+docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ```
 
+## Commands
+- Dev: `hugo server -p 1313 --baseURL http://localhost:1313/x/`
+- Build check: `hugo --minify -d /tmp/out` (must be warning-free)
+- Tests: `npm test`
+
 ## Code Conventions
-
-### HTML
-- All active styles and scripts are inline in `index.html` — do not split to external files
-- Use `clamp()` for font sizes and spacing to ensure responsiveness
-- Always include `viewport-fit=cover` in the viewport meta tag
-- Use `env(safe-area-inset-*)` for elements that must cover notch/home-bar areas on iOS
-- `object-fit: cover` for all full-screen media (thumbnail, video)
-
-### CSS
-- Monospace font everywhere (`font-family: monospace`)
-- Black and white palette (`#000`, `#fff`, `#ccc`)
-- No external CSS frameworks
-- Mobile-first: use `clamp()` and `flex-wrap` over fixed breakpoints where possible
-
-### JavaScript
-- Vanilla JS only — no libraries, no bundlers
-- Intro video is lazy-loaded on play click (not on page load)
-- When video plays: pause + `video.src = ""` + `video.remove()` to fully stop audio
-- `DOMContentLoaded` for all DOM manipulation
-
-### Responsive / Mobile
-- `viewport-fit=cover` + `env(safe-area-inset-*)` for iOS notch support
-- All full-screen overlays use `position:fixed; top:0; left:0; width:100%; height:100%`
-- Images and logos scale with `clamp()` or `max-width: 100%`
+- Use `clamp()` for font sizes/spacing; `flex-wrap` over fixed breakpoints
+- `viewport-fit=cover` + `env(safe-area-inset-*)` for iOS notch/home-bar
+- Full-screen overlays: `position:fixed; top:0; left:0; width:100%; height:100%`; media uses `object-fit: cover`
+- Monospace UI font, black/white palette (`#000`, `#fff`, `#ccc`)
+- Vanilla JS only; `DOMContentLoaded` for DOM work; no external libraries unless requested
+- Intro video loads lazily on play click; on skip/end: pause + `video.src = ""` + `video.remove()`
+- Hugo templates: use `hugo.Sites` (not `site.Sites`) and `.Slug` (not `.Params.slug`); fix any deprecation warning immediately
+- Asset URLs in templates are prefixed with `/x/` (GitHub Pages subpath)
+- Never use `innerHTML` with user-controlled data
 
 ## Git Workflow
-- Single branch: `main`
-- Push to `main` = auto-deploy to GitHub Pages
-- Always check `git log --oneline origin/main..HEAD` before pushing to confirm unpushed commits
-- Commit messages: short imperative summary + bullet details in body
-
-## Security
-- `security-guidance` plugin is active at project scope — it will flag vulnerabilities automatically
-- Never use `innerHTML` with user-controlled data
-- No user input fields currently exist — if added, validate and sanitize at the boundary
+- Single branch: `main`; push = auto-deploy
+- Check `git log --oneline origin/main..HEAD` before pushing
+- After pushing, confirm the Actions run succeeded (`gh run list --limit 1`)
+- Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`)
 
 ## What NOT to do
-- Do not install npm or introduce a build step
-- Do not add external JS/CSS libraries unless explicitly requested
-- Do not create new files unless absolutely necessary — prefer editing existing ones
-- Do not add comments unless logic is non-obvious
-- Do not add features beyond what is asked
+- Do not add a JS bundler or framework
+- Do not put assets outside `static/` expecting them to be served
+- Do not commit `.env` or build output (`public/`, `resources/_gen/`)
+- Do not create new files unless necessary; no features beyond what is asked
