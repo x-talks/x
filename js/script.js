@@ -16,6 +16,13 @@ document.addEventListener('click', e => {
   if (!navToggle.contains(e.target) && !navList.contains(e.target)) closeNav();
 });
 
+/* ── Lyrics: show the original next to the translation ── */
+function toggleOriginal(btn) {
+  const on = btn.closest('.entry').classList.toggle('show-original');
+  btn.setAttribute('aria-pressed', String(on));
+  btn.textContent = on ? btn.dataset.hide : btn.dataset.show;
+}
+
 /* ── Dark mode ── */
 function toggleDark() {
   const isDark = document.body.classList.toggle('dark');
@@ -23,7 +30,9 @@ function toggleDark() {
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }
 
-if (localStorage.getItem('theme') === 'dark') {
+// no stored choice: follow the system setting
+const storedTheme = localStorage.getItem('theme');
+if (storedTheme ? storedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
   document.body.classList.add('dark');
   document.getElementById('dark-btn').textContent = '☀';
 }

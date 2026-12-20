@@ -25,10 +25,13 @@ function showCategory(category) {
     const visible = inRubric(section, 'rubrics', mode) && (category === 'all' || key === category);
     section.style.display = visible ? 'block' : 'none';
   });
+  const latest = document.getElementById('latest');
+  if (latest) latest.hidden = category !== 'all' || mode === 'about';
 }
 
 function toggleSection(h) {
-  h.parentElement.classList.toggle('collapsed');
+  const collapsed = h.parentElement.classList.toggle('collapsed');
+  h.querySelector('button').setAttribute('aria-expanded', String(!collapsed));
 }
 
 // Rubric click: filter in place on the home page, otherwise go home in that rubric
@@ -42,11 +45,21 @@ function switchMode(mode) {
   localStorage.setItem('mode', mode);
 
   document.querySelectorAll('.mode-label').forEach(label =>
-    label.classList.toggle('active', label.id === 'mode-' + mode));
+    {
+      label.classList.toggle('active', label.id === 'mode-' + mode);
+      label.setAttribute('aria-pressed', String(label.id === 'mode-' + mode));
+    });
 
   document.querySelectorAll('#nav-list li[data-rubrics]').forEach(li => {
     li.style.display = inRubric(li, 'rubrics', mode) ? '' : 'none';
   });
+
+  const banner = document.getElementById('rubric-banner');
+  if (banner) {
+    const images = Array.from(banner.querySelectorAll('img'));
+    images.forEach(img => { img.hidden = !inRubric(img, 'rubrics', mode); });
+    banner.hidden = images.every(img => img.hidden);
+  }
 
   if (!isHome()) return;
 
