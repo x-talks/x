@@ -12,6 +12,9 @@ content/{de,en,tr}/       # Markdown content: blog, podcast, youtube, sources, a
 layouts/                  # Hugo templates (_default/baseof.html, partials/entry-*.html)
 static/css/style.css      # All site styles (editorial/swiss/magazine themes + dark mode)
 static/js/script.js       # Nav, themes, dark mode, intro video, teaser overlay
+static/js/modes.js        # Rubric toggle, section filtering
+data/structure.yaml       # Rubrics, sections, sub-sections
+i18n/{de,en,tr}.yaml      # Translated labels
 static/resource/{image,video}/  # Served assets (only this location is published)
 scripts/generate-teaser.sh      # HeyGen teaser video automation (needs .env)
 new-post.sh, AUTHORING.md       # Content authoring; `/article` skill drives the pipeline
@@ -19,11 +22,13 @@ tests/e2e.spec.js         # Playwright e2e (starts `hugo server` itself)
 docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ```
 
-## Content modes and sections
-- Header toggle: TECH / PHILOSOPHY / ART. Each entry carries `mode: tech|philosophy|art` in front matter; `switchMode()` in `static/js/script.js` filters by it.
-- Sections: blog, podcast, youtube, sources (tech/philosophy) and music, lyrics, dance (art). Art sections are rendered by one loop in `layouts/index.html`, each needs an `entry-<section>.html` partial once it has content (only `entry-lyrics.html` exists; music/dance show "Coming soon").
-- Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`).
-- Headings/nav labels are English; keep `lang="en"` on them so `lang="tr"` pages don't uppercase `i` as `İ`.
+## Rubrics, sections and sub-sections
+- Header toggle (four rubrics): TECH / PHILOSOPHY / ART / ABOUT ME. Entry front matter: `mode: tech|philosophy|art|about`.
+- Structure is data: `data/structure.yaml` (rubrics, sections, which rubrics show them, sub-sections). `layouts/index.html` and the nav are generated from it. Labels live in `i18n/{de,en,tr}.yaml` (translated; international words like Blog, Podcast, YouTube, Beats, Acapella stay as is). Add a key to all three files when adding a label.
+- Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names a partial in `data/structure.yaml`; `entry-music.html` and `entry-dance.html` don't exist yet — create them when the first entry is added.
+- Every block (sub-section, or section without sub-sections) shows a "Coming soon" note when it has no entry in the active rubric. Every rubric nav ends with "All".
+- Rubric logic lives in `static/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.
+- Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 
 ## Commands
 - Dev: `hugo server -p 1313 --baseURL http://localhost:1313/x/`
@@ -37,7 +42,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Monospace UI font, black/white palette (`#000`, `#fff`, `#ccc`)
 - Vanilla JS only; `DOMContentLoaded` for DOM work; no external libraries unless requested
 - Intro video loads lazily on play click; on skip/end: pause + `video.src = ""` + `video.remove()`
-- Hugo templates: use `hugo.Sites` (not `site.Sites`) and `.Slug` (not `.Params.slug`); fix any deprecation warning immediately
+- Hugo templates: use `hugo.Sites` / `hugo.Data` (not `site.Sites` / `site.Data`) and `.Slug` (not `.Params.slug`); fix any deprecation warning immediately
 - Asset URLs in templates are prefixed with `/x/` (GitHub Pages subpath)
 - Never use `innerHTML` with user-controlled data
 

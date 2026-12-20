@@ -70,14 +70,30 @@ GitHub Actions deploys automatically. Live in ~2 minutes at https://x-talks.gith
 
 ---
 
-## Content modes
+## Rubrics, sections and sub-sections
 
-Every article belongs to one of two modes, set via the `mode:` frontmatter field:
+The header toggle has four rubrics. Every entry belongs to exactly one, set via `mode:` in the front matter.
 
-- `mode: tech` — appears in TECH view
-- `mode: philosophy` — appears in PHILOSOPHY view
+| Rubric (`mode:`) | Sections |
+|---|---|
+| `tech`, `philosophy` (same structure) | Blog, Podcast, YouTube, Sources |
+| `art` | YouTube, Music, Lyrics, Dance |
+| `about` | About Me (the CV page) |
 
-The pipeline sets this automatically based on your Step 4 answer.
+Sections with sub-sections need a matching `subsection:` in the front matter. The build fails with a clear error if it is missing or unknown.
+
+| Section | `subsection:` |
+|---|---|
+| blog | `observations`, `findings` |
+| podcast | `sessions`, `sources` |
+| youtube | `shorts`, `videos` |
+| sources | `internet`, `papers`, `books` |
+| music | `instrumental`, `beats`, `acapella` |
+| lyrics, dance | none |
+
+The structure (rubrics, sections, sub-sections) lives in `data/structure.yaml`; the labels per language in `i18n/{de,en,tr}.yaml`. Every rubric also has an "All" nav item that lists all of its sections.
+
+The pipeline sets `mode` from your Step 4 answer and asks for the Blog sub-section.
 
 ---
 

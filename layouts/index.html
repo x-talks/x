@@ -1,55 +1,38 @@
 {{ define "main" }}
 
-<!-- BLOG -->
-<section id="blog-section" class="category">
-  <h2 onclick="toggleSection(this)">Blog</h2>
-  {{ range where .Site.RegularPages "Section" "blog" }}
-    {{ partial "entry-blog.html" . }}
-  {{ end }}
-</section>
-
-<!-- PODCAST -->
-<section id="podcast-section" class="category">
-  <h2 onclick="toggleSection(this)">Podcast</h2>
-  {{ range where .Site.RegularPages "Section" "podcast" }}
-    {{ partial "entry-podcast.html" . }}
-  {{ end }}
-</section>
-
-<!-- YOUTUBE -->
-<section id="youtube-section" class="category">
-  <h2 onclick="toggleSection(this)">YouTube</h2>
-  {{ range where .Site.RegularPages "Section" "youtube" }}
-    {{ partial "entry-youtube.html" . }}
-  {{ end }}
-</section>
-
-<!-- REFERENCES -->
-<section id="references-section" class="category">
-  <h2 onclick="toggleSection(this)">Sources</h2>
-  {{ range where .Site.RegularPages "Section" "sources" }}
-    {{ partial "entry-source.html" . }}
-  {{ end }}
-</section>
-
-<!-- ART: music, lyrics, dance -->
-{{ range slice "music" "lyrics" "dance" }}
+{{ range hugo.Data.structure.sections }}
 {{ $section := . }}
-<section id="{{ $section }}-section" class="category" data-mode="art">
-  <h2 lang="en" onclick="toggleSection(this)">{{ strings.FirstUpper $section }}</h2>
-  {{ range where site.RegularPages "Section" $section }}
-    {{ partial (printf "entry-%s.html" $section) . }}
+{{ $pages := where site.RegularPages "Section" $section.id }}
+<section id="{{ $section.id }}-section" class="category" data-rubrics="{{ delimit $section.rubrics " " }}">
+  <h2 onclick="toggleSection(this)">{{ i18n (printf "sec_%s" $section.id) }}</h2>
+  {{ if $section.subs }}
+    {{ range $page := $pages }}
+      {{ if not (in $section.subs ($page.Params.subsection | default "")) }}
+        {{ errorf "%s: front matter 'subsection' must be one of %v" $page.File.Path $section.subs }}
+      {{ end }}
+    {{ end }}
+    {{ range $sub := $section.subs }}
+    <div class="block" id="{{ $section.id }}-{{ $sub }}">
+      <h3 class="sub-title">{{ i18n (printf "sub_%s" $sub) }}</h3>
+      {{ range where $pages "Params.subsection" $sub }}{{ partial $section.partial . }}{{ end }}
+      <p class="empty-note">{{ i18n "coming_soon" }}</p>
+    </div>
+    {{ end }}
   {{ else }}
-    <p class="empty-note">Coming soon</p>
+    <div class="block">
+      {{ range $pages }}{{ partial $section.partial . }}{{ end }}
+      <p class="empty-note">{{ i18n "coming_soon" }}</p>
+    </div>
   {{ end }}
 </section>
 {{ end }}
 
 <!-- ABOUT ME -->
-<section id="aboutme-section" class="category">
-  <h2 onclick="toggleSection(this)">About Me</h2>
+<section id="about-section" class="category" data-rubrics="about">
+  <h2 onclick="toggleSection(this)">{{ i18n "sec_about" }}</h2>
+  <div class="block">
   {{ with site.GetPage "about" }}
-  <div class="entry">
+  <div class="entry" data-mode="about">
     <div class="entry-tag">CV</div>
     <div class="entry-title">Who I am</div>
     <div class="entry-cols">
@@ -60,6 +43,8 @@
     </div>
   </div>
   {{ end }}
+  <p class="empty-note">{{ i18n "coming_soon" }}</p>
+  </div>
 </section>
 
 {{ end }}

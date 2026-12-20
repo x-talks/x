@@ -2,7 +2,7 @@
 title: "Ich habe dir verziehen"
 date: 2026-12-07
 mode: art
-series: "Lyrics"
+series: "Songtexte"
 artist: "mr.sgsz"
 tags: [lyrics, übersetzung]
 slug: "affettim-seni"

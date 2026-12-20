@@ -35,25 +35,16 @@
   <img src="/x/resource/image/logo.png" alt="Master Logo" class="logo-placeholder">
   <h1>mr.sgsz</h1>
   <div id="mode-toggle" aria-label="Content mode toggle">
-    <span id="mode-tech" onclick="switchMode('tech')" class="mode-label">TECH</span>
-    <span class="mode-slash">/</span>
-    <span id="mode-philosophy" onclick="switchMode('philosophy')" class="mode-label">PHILOSOPHY</span>
-    <span class="mode-slash">/</span>
-    <span id="mode-art" onclick="switchMode('art')" class="mode-label">ART</span>
+    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<span id="mode-{{ $r }}" onclick="switchMode('{{ $r }}')" class="mode-label">{{ i18n (printf "rubric_%s" $r) }}</span>{{ end }}
   </div>
 
   <nav aria-label="Main navigation">
     <button id="nav-toggle" aria-expanded="false" aria-controls="nav-list">&#9776;</button>
-    <ul id="nav-list" lang="en" style="list-style:none;padding:0;margin:0;flex-wrap:wrap;gap:0.5rem 1.5rem;align-items:center;">
-      <li data-modes="tech philosophy"><a href="#" onclick="showCategory('blog');closeNav();return false;">Blog</a></li>
-      <li data-modes="tech philosophy"><a href="#" onclick="showCategory('podcast');closeNav();return false;">Podcast</a></li>
-      <li data-modes="tech philosophy art"><a href="#" onclick="showCategory('youtube');closeNav();return false;">YouTube</a></li>
-      <li data-modes="tech philosophy"><a href="#" onclick="showCategory('references');closeNav();return false;">Sources</a></li>
-      <li data-modes="art"><a href="#" onclick="showCategory('music');closeNav();return false;">Music</a></li>
-      <li data-modes="art"><a href="#" onclick="showCategory('lyrics');closeNav();return false;">Lyrics</a></li>
-      <li data-modes="art"><a href="#" onclick="showCategory('dance');closeNav();return false;">Dance</a></li>
-      <li><a href="#" onclick="showCategory('aboutme');closeNav();return false;">About Me</a></li>
-      <li><a href="#" onclick="showCategory('all');closeNav();return false;">All</a></li>
+    <ul id="nav-list" style="list-style:none;padding:0;margin:0;flex-wrap:wrap;gap:0.5rem 1.5rem;align-items:center;">
+      {{ range hugo.Data.structure.sections }}
+      <li data-rubrics="{{ delimit .rubrics " " }}"><a href="#" onclick="showCategory('{{ .id }}');closeNav();return false;">{{ i18n (printf "sec_%s" .id) }}</a></li>
+      {{ end }}
+      <li><a href="#" onclick="showCategory('all');closeNav();return false;">{{ i18n "nav_all" }}</a></li>
     </ul>
     <button id="dark-btn" aria-label="Toggle dark mode" onclick="toggleDark()">☽</button>
   </nav>
@@ -71,6 +62,7 @@
 </main>
 
 <script src="/x/js/script.js"></script>
+<script src="/x/js/modes.js"></script>
 <script>
 function setTheme(t) {
   document.body.classList.remove('theme-swiss','theme-magazine');

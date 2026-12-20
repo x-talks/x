@@ -2,6 +2,7 @@
 title: "Systems don't think — people do"
 date: 2026-05-15
 mode: tech
+subsection: internet
 series: "Axioms"
 url: "#"
 tags: [systems, thinking]

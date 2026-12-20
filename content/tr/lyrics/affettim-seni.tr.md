@@ -2,7 +2,7 @@
 title: "Affettim seni"
 date: 2026-12-07
 mode: art
-series: "Lyrics"
+series: "Şarkı Sözleri"
 artist: "mr.sgsz"
 tags: [lyrics, türkçe]
 slug: "affettim-seni"

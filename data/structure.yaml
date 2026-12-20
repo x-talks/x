@@ -1,0 +1,31 @@
+rubrics: [tech, philosophy, art, about]
+
+sections:
+  - id: blog
+    partial: entry-blog.html
+    rubrics: [tech, philosophy]
+    subs: [observations, findings]
+  - id: podcast
+    partial: entry-podcast.html
+    rubrics: [tech, philosophy]
+    subs: [sessions, sources]
+  - id: youtube
+    partial: entry-youtube.html
+    rubrics: [tech, philosophy, art]
+    subs: [shorts, videos]
+  - id: sources
+    partial: entry-source.html
+    rubrics: [tech, philosophy]
+    subs: [internet, papers, books]
+  - id: music
+    partial: entry-music.html
+    rubrics: [art]
+    subs: [instrumental, beats, acapella]
+  - id: lyrics
+    partial: entry-lyrics.html
+    rubrics: [art]
+    subs: []
+  - id: dance
+    partial: entry-dance.html
+    rubrics: [art]
+    subs: []
