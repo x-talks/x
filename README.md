@@ -16,7 +16,7 @@ Four rubrics in the header toggle. Every entry belongs to one (`mode:` in front 
 | **ART** | YouTube (shorts, videos) · Music (instrumental, beats, acapella) · Lyrics · Dance |
 | **ABOUT ME** | CV page |
 
-Every rubric also has an **All** nav item that shows all of its sections. Empty blocks show "Coming soon".
+Every rubric also has an **All** nav item that shows all of its sections. Empty blocks show "Coming soon". TECH and PHILOSOPHY have a banner photo; the home page lists the three newest entries ("Latest").
 
 The structure lives in `data/structure.yaml`; labels per language in `i18n/{de,en,tr}.yaml`.
 
@@ -24,7 +24,7 @@ The structure lives in `data/structure.yaml`; labels per language in `i18n/{de,e
 
 ## Adding content
 
-Recommended: open Claude Code in this project and run `/article` with your German text. It creates the DE, EN and TR files (see `AUTHORING.md`).
+Recommended: open Claude Code in this project and use `/article` (German text → blog post), `/lyrics` (lyrics → original + translations) or `/video` (YouTube link). They create the DE, EN and TR files; see `AUTHORING.md`.
 
 Manually: create `content/<lang>/<section>/<slug>.<lang>.md` for each language (`de`, `en`, `tr`), using the same `slug`. Example:
 
@@ -65,6 +65,10 @@ The **About Me** CV is `content/<lang>/about/_index.<lang>.md`.
 Images, logos and videos go in `static/resource/` (only `static/` is published).
 
 ---
+
+## Quality gates
+
+Every push and pull request runs the full Playwright suite in CI. A push to `main` deploys only if it passes, then the same suite runs against the live site. Restore point before the latest round: git tag `stable-2026-12-20`.
 
 ## Development
 

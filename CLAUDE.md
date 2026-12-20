@@ -25,13 +25,18 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ## Rubrics, sections and sub-sections
 - Header toggle (four rubrics): TECH / PHILOSOPHY / ART / ABOUT ME. Entry front matter: `mode: tech|philosophy|art|about`.
 - Structure is data: `data/structure.yaml` (rubrics, sections, which rubrics show them, sub-sections). `layouts/index.html` and the nav are generated from it. Labels live in `i18n/{de,en,tr}.yaml` (translated; international words like Blog, Podcast, YouTube, Beats, Acapella stay as is). Add a key to all three files when adding a label.
-- Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names a partial in `data/structure.yaml`; `entry-music.html` and `entry-dance.html` don't exist yet — create them when the first entry is added.
+- Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names its partial in `data/structure.yaml`; `single.html`/`list.html` look it up there, so a new section only needs data + i18n + partial.
 - Every block (sub-section, or section without sub-sections) shows a "Coming soon" note when it has no entry in the active rubric. Every rubric nav ends with "All".
 - Rubric logic lives in `static/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.
 - ALL user-visible text (labels, buttons, aria-labels, dates) goes through `i18n` keys in all three files, dates via `time.Format ":date_long"`; a test fails if keys differ or English leaks into DE/TR.
 - Language switcher links to the translated version of the current page (home as fallback). Intro overlay shows once per browser session (`sessionStorage`).
 - Asset paths in JS must be root-relative via `document.body.dataset.base` (never relative: EN/TR/entry pages live in sub-paths).
 - Entry pages (single/list) show their content unfiltered; rubric/nav clicks there navigate to the home page.
+- Rubric banners: `banners:` in `data/structure.yaml` maps tech/philosophy to photos in `assets/images/` (Hugo resizes to WebP; never put big originals in `static/`). Images start `hidden`; `modes.js` reveals the active one.
+- Home page "Latest" strip (3 newest across rubrics) is hidden for ABOUT ME and single-section views.
+- Lyrics translations carry `original_lang: tr` and show the original beside each stanza when stanza counts match; `video:` / `lyrics:` front matter links a song's lyrics and video both ways.
+- Authoring: `/article`, `/lyrics`, `/video` (project skills in `.claude/skills/`, helpers in `scripts/`, tested in `tests/scripts.spec.js`).
+- Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 
 ## Commands
@@ -50,6 +55,12 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Hugo templates: use `hugo.Sites` / `hugo.Data` (not `site.Sites` / `site.Data`) and `.Slug` (not `.Params.slug`); fix any deprecation warning immediately
 - Asset URLs in templates are prefixed with `/x/` (GitHub Pages subpath)
 - Never use `innerHTML` with user-controlled data
+
+## Restore points
+- Tag `stable-2026-12-20` = state before the improvements round (`git reset --hard stable-2026-12-20`, or `git revert -m 1 <merge-commit>` for the merge).
+
+## CI
+`.github/workflows/static.yml`: `test` (warning-free build + all Playwright tests) → `deploy` (only on main, only if tests pass) → `smoke` (waits for Pages to serve the commit via `<meta name=build>`, then runs the suite against the live URL). Pull requests run `test` only.
 
 ## Git Workflow
 - Single branch: `main`; push = auto-deploy
