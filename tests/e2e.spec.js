@@ -134,10 +134,8 @@ test.describe('Skip button — video fully stops', () => {
     // Click play (video playback may fail headless but JS still runs)
     await page.click('#play-icon');
 
-    const skipVisible = await page.$eval('#skip-intro', el =>
-      el.classList.contains('visible')
-    );
-    expect(skipVisible).toBe(true);
+    // the video lookup is async, so wait for the button instead of reading it immediately
+    await expect(page.locator('#skip-intro')).toHaveClass(/visible/);
   });
 
   test('clicking skip removes video element from DOM', async ({ page }) => {
