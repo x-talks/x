@@ -5,6 +5,9 @@ function showCategory(category) {
     podcast:    document.getElementById('podcast-section'),
     youtube:    document.getElementById('youtube-section'),
     references: document.getElementById('references-section'),
+    music:      document.getElementById('music-section'),
+    lyrics:     document.getElementById('lyrics-section'),
+    dance:      document.getElementById('dance-section'),
     aboutme:    document.getElementById('aboutme-section')
   };
   if (category === 'all') {
@@ -20,8 +23,6 @@ function toggleSection(h) {
     el.style.display = el.style.display === 'none' ? '' : 'none';
   });
 }
-
-document.addEventListener('DOMContentLoaded', () => showCategory('all'));
 
 /* ── Hamburger nav ── */
 const navToggle = document.getElementById('nav-toggle');
@@ -139,6 +140,7 @@ function switchMode(mode) {
   // Update toggle labels
   document.getElementById('mode-tech').classList.toggle('active', mode === 'tech');
   document.getElementById('mode-philosophy').classList.toggle('active', mode === 'philosophy');
+  document.getElementById('mode-art').classList.toggle('active', mode === 'art');
 
   // Always reset to "all" view first so nav filter state doesn't bleed in
   showCategory('all');
@@ -149,11 +151,16 @@ function switchMode(mode) {
   });
 
   // Hide sections that have no visible entries
-  ['blog-section', 'podcast-section', 'youtube-section', 'references-section', 'aboutme-section'].forEach(id => {
-    const section = document.getElementById(id);
-    if (!section) return;
+  document.querySelectorAll('.category').forEach(section => {
     const entries = section.querySelectorAll('.entry[data-mode]');
-    if (entries.length === 0) return; // no mode-tagged entries (e.g. aboutme) — leave visible
+    if (entries.length === 0) {
+      // mode-owned section (art) follows its mode; otherwise visible only if it holds any entry (e.g. aboutme)
+      const owner = section.dataset.mode;
+      section.style.display = owner
+        ? (owner === mode ? '' : 'none')
+        : (section.querySelector('.entry') ? '' : 'none');
+      return;
+    }
     const hasVisible = Array.from(entries).some(e => e.style.display !== 'none');
     section.style.display = hasVisible ? '' : 'none';
   });
