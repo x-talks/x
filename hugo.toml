@@ -6,22 +6,22 @@ defaultContentLanguageInSubdir = false
 
 [languages]
   [languages.de]
-    languageName = "Deutsch"
-    languageCode = "de-DE"
+    label = "Deutsch"
+    locale = "de-DE"
     title = "Master Blog"
     weight = 1
     contentDir = "content/de"
 
   [languages.en]
-    languageName = "English"
-    languageCode = "en-US"
+    label = "English"
+    locale = "en-US"
     title = "Master Blog"
     weight = 2
     contentDir = "content/en"
 
   [languages.tr]
-    languageName = "Türkçe"
-    languageCode = "tr-TR"
+    label = "Türkçe"
+    locale = "tr-TR"
     title = "Master Blog"
     weight = 3
     contentDir = "content/tr"

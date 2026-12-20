@@ -1,10 +1,10 @@
-<div class="entry" data-mode="{{ .Params.mode }}"{{ if .Params.video_teaser }} data-video-slug="{{ .Params.slug }}"{{ end }}>
+<div class="entry" data-mode="{{ .Params.mode }}"{{ if .Params.video_teaser }} data-video-slug="{{ .Slug }}"{{ end }}>
   <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · Episode {{ .Params.episode }}{{ end }}</div>
   <div class="entry-title">{{ .Title }}</div>
   <div class="entry-meta">{{ .Date.Format "January 2, 2006" }}{{ if .Params.readtime }} · {{ .Params.readtime }} read{{ end }}</div>
 
   {{ if .Params.video_teaser }}
-  <div class="article-teaser" data-video-slug="{{ .Params.slug }}">
+  <div class="article-teaser" data-video-slug="{{ .Slug }}">
     <div class="article-teaser-thumb" aria-label="Play avatar intro">
       <svg viewBox="0 0 100 100" width="20" height="20">
         <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.9)" stroke-width="3"/>
