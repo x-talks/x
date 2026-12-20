@@ -1,14 +1,13 @@
 ---
-title: "Conversations at the edge of the map"
+title: "Gespräche am Rand der Karte"
 date: 2026-05-15
 mode: philosophy
 subsection: sessions
 series: "X-Talks"
 episode: 1
 duration: "58 min"
-audio_url: "#"
-tags: [travel, conversation]
+tags: [reisen, gespräch]
 slug: "conversations-at-the-edge-of-the-map"
 ---
 
-What happens when you talk to people who have left the known world behind.
+Was passiert, wenn man mit Menschen spricht, die die bekannte Welt hinter sich gelassen haben.

@@ -1,14 +1,13 @@
 ---
-title: "Escaping the productivity trap"
+title: "Der Produktivitätsfalle entkommen"
 date: 2026-06-05
 mode: tech
 subsection: sessions
 series: "Detrapped"
 episode: 1
 duration: "42 min"
-audio_url: "#"
-tags: [productivity, work]
+tags: [produktivität, arbeit]
 slug: "escaping-the-productivity-trap"
 ---
 
-Why optimizing for output often destroys the conditions that make good work possible.
+Warum das Optimieren des Outputs oft genau die Bedingungen zerstört, die gute Arbeit erst möglich machen.

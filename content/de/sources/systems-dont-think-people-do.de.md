@@ -1,12 +1,11 @@
 ---
-title: "Systems don't think — people do"
+title: "Systeme denken nicht – Menschen schon"
 date: 2026-05-15
 mode: tech
 subsection: internet
-series: "Axioms"
-url: "#"
-tags: [systems, thinking]
+series: "Axiome"
+tags: [systeme, denken]
 slug: "systems-dont-think-people-do"
 ---
 
-Complex systems produce outcomes that no individual intended or foresaw. Understanding this changes how you assign blame and credit.
+Komplexe Systeme erzeugen Ergebnisse, die kein Einzelner beabsichtigt oder vorhergesehen hat. Das zu verstehen verändert, wie man Schuld und Anerkennung verteilt.
