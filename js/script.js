@@ -1,39 +1,3 @@
-/* ── Category filter ── */
-function currentMode() {
-  return localStorage.getItem('mode') || 'tech';
-}
-
-// Hide sections with nothing to show in the given mode
-function hideEmptySections(mode) {
-  document.querySelectorAll('.category').forEach(section => {
-    const entries = section.querySelectorAll('.entry[data-mode]');
-    if (entries.length === 0) {
-      // mode-owned section (art) follows its mode; otherwise visible only if it holds any entry (e.g. aboutme)
-      const owner = section.dataset.mode;
-      section.style.display = owner
-        ? (owner === mode ? '' : 'none')
-        : (section.querySelector('.entry') ? '' : 'none');
-      return;
-    }
-    const hasVisible = Array.from(entries).some(e => e.style.display !== 'none');
-    section.style.display = hasVisible ? '' : 'none';
-  });
-}
-
-function showCategory(category) {
-  document.querySelectorAll('.category').forEach(section => {
-    const key = section.id.replace(/-section$/, '');
-    section.style.display = category === 'all' || key === category ? 'block' : 'none';
-  });
-  if (category === 'all') hideEmptySections(currentMode());
-}
-
-function toggleSection(h) {
-  h.parentElement.querySelectorAll('.entry').forEach(el => {
-    el.style.display = el.style.display === 'none' ? '' : 'none';
-  });
-}
-
 /* ── Hamburger nav ── */
 const navToggle = document.getElementById('nav-toggle');
 const navList   = document.getElementById('nav-list');
@@ -144,31 +108,6 @@ function applyMagazineTitles() {
     }
   });
 }
-
-/* ── Mode toggle ── */
-function switchMode(mode) {
-  localStorage.setItem('mode', mode);
-
-  // Update toggle labels
-  ['tech', 'philosophy', 'art'].forEach(m =>
-    document.getElementById('mode-' + m).classList.toggle('active', m === mode));
-
-  // Show only the nav links that belong to this mode
-  document.querySelectorAll('#nav-list li[data-modes]').forEach(li => {
-    li.style.display = li.dataset.modes.split(' ').includes(mode) ? '' : 'none';
-  });
-
-  // Show/hide entries by data-mode attribute
-  document.querySelectorAll('.entry[data-mode]').forEach(entry => {
-    entry.style.display = entry.dataset.mode === mode ? '' : 'none';
-  });
-
-  // Reset to "all" view so nav filter state doesn't bleed in (also hides empty sections)
-  showCategory('all');
-}
-
-// Init on load
-switchMode(currentMode());
 
 /* ── Shared video resolver ── */
 function resolveVideoPath(name, preferredLang, callback) {

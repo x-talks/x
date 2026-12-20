@@ -798,3 +798,7 @@ body.dark .article-teaser-desc { color: #bbb; }
 .entry-lyrics .entry-body p { white-space: pre-line; margin-bottom: 1.2rem; }
 .empty-note { font-family: monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: #aaa; margin: 0.5rem 0; }
 body.dark .empty-note { color: #555; }
+.sub-title { font-family: monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: normal; color: #888; margin: 1.4rem 0 0.8rem; }
+body.dark .sub-title { color: #666; }
+.category.collapsed > .block { display: none; }
+#mode-toggle { flex-wrap: wrap; }
