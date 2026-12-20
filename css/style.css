@@ -839,3 +839,14 @@ body.dark #latest ul, body.dark #latest a { border-color: #333; }
 @media (max-width: 600px) { #latest a { grid-template-columns: 1fr auto; } .latest-rubric { grid-column: 1 / -1; } }
 .entry-credits { font-family: monospace; font-size: 0.68rem; letter-spacing: 0.04em; color: #888; margin: 0.6rem 0 1rem; }
 body.dark .entry-credits { color: #777; }
+/* ── Lyrics synced with the video ── */
+.lyrics-player { position: sticky; top: 0; z-index: 3; background: #fff; padding: 0.5rem 0; margin-bottom: 0.5rem; }
+body.dark .lyrics-player { background: #0d0d0d; }
+.lyrics-player iframe { display: block; width: min(100%, 420px); aspect-ratio: 16 / 9; border: 0; }
+.lyrics-stanza { padding-left: 0.8rem; border-left: 2px solid transparent; margin-bottom: 1.2rem; transition: opacity 0.3s; }
+.lyrics-stanza .lyrics-row p { margin-bottom: 0; }
+.lyrics-time { font-family: monospace; font-size: 0.65rem; letter-spacing: 0.08em; background: none; border: 0; padding: 0; margin-bottom: 0.3rem; color: #888; cursor: pointer; }
+.lyrics-time:hover, .lyrics-time:focus-visible { color: inherit; outline: 0; text-decoration: underline; }
+.entry-lyrics.is-playing .lyrics-stanza { opacity: 0.45; }
+.entry-lyrics.is-playing .lyrics-stanza.is-current { opacity: 1; border-left-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .lyrics-stanza { transition: none; } }
