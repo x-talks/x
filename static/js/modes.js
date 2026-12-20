@@ -28,7 +28,8 @@ function showCategory(category) {
 }
 
 function toggleSection(h) {
-  h.parentElement.classList.toggle('collapsed');
+  const collapsed = h.parentElement.classList.toggle('collapsed');
+  h.querySelector('button').setAttribute('aria-expanded', String(!collapsed));
 }
 
 // Rubric click: filter in place on the home page, otherwise go home in that rubric
@@ -42,7 +43,10 @@ function switchMode(mode) {
   localStorage.setItem('mode', mode);
 
   document.querySelectorAll('.mode-label').forEach(label =>
-    label.classList.toggle('active', label.id === 'mode-' + mode));
+    {
+      label.classList.toggle('active', label.id === 'mode-' + mode);
+      label.setAttribute('aria-pressed', String(label.id === 'mode-' + mode));
+    });
 
   document.querySelectorAll('#nav-list li[data-rubrics]').forEach(li => {
     li.style.display = inRubric(li, 'rubrics', mode) ? '' : 'none';

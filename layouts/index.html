@@ -4,7 +4,7 @@
 {{ $section := . }}
 {{ $pages := where site.RegularPages "Section" $section.id }}
 <section id="{{ $section.id }}-section" class="category" data-rubrics="{{ delimit $section.rubrics " " }}">
-  <h2 onclick="toggleSection(this)">{{ i18n (printf "sec_%s" $section.id) }}</h2>
+  <h2 onclick="toggleSection(this)"><button type="button" aria-expanded="true">{{ i18n (printf "sec_%s" $section.id) }}</button></h2>
   {{ if $section.subs }}
     {{ range $page := $pages }}
       {{ if not (in $section.subs ($page.Params.subsection | default "")) }}
@@ -29,7 +29,7 @@
 
 <!-- ABOUT ME -->
 <section id="about-section" class="category" data-rubrics="about">
-  <h2 onclick="toggleSection(this)">{{ i18n "sec_about" }}</h2>
+  <h2 onclick="toggleSection(this)"><button type="button" aria-expanded="true">{{ i18n "sec_about" }}</button></h2>
   <div class="block">
   {{ with site.GetPage "about" }}
   <div class="entry" data-mode="about">

@@ -806,3 +806,7 @@ body.dark .sub-title { color: #666; }
 #lang-switcher a { color: #aaa; text-decoration: none; text-transform: uppercase; border-bottom: 2px solid transparent; padding-bottom: 1px; }
 #lang-switcher a.active { color: #000; border-bottom-color: #000; }
 body.dark #lang-switcher a.active { color: #e8e8e8; border-bottom-color: #e8e8e8; }
+/* ── Accessibility: real buttons that look like the old spans/headings ── */
+.mode-label { background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; letter-spacing: inherit; padding: 0 0 2px; }
+section h2 button { all: unset; display: block; width: 100%; cursor: pointer; box-sizing: border-box; }
+.mode-label:focus-visible, section h2 button:focus-visible, #lang-switcher a:focus-visible, #nav-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

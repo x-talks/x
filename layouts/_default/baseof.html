@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 <link rel="icon" href="/x/resource/image/logo.png">
+{{ partial "head-meta.html" . }}
 <link rel="stylesheet" href="/x/css/style.css">
 </head>
 
@@ -35,7 +36,7 @@
   <img src="/x/resource/image/logo.png" alt="Master Logo" class="logo-placeholder">
   <h1>mr.sgsz</h1>
   <div id="mode-toggle" aria-label="{{ i18n "aria_mode_toggle" }}">
-    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<span id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label">{{ i18n (printf "rubric_%s" $r) }}</span>{{ end }}
+    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<button type="button" id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label" aria-pressed="false">{{ i18n (printf "rubric_%s" $r) }}</button>{{ end }}
   </div>
 
   <nav aria-label="{{ i18n "aria_main_nav" }}">

@@ -23,7 +23,9 @@ function toggleDark() {
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }
 
-if (localStorage.getItem('theme') === 'dark') {
+// no stored choice: follow the system setting
+const storedTheme = localStorage.getItem('theme');
+if (storedTheme ? storedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
   document.body.classList.add('dark');
   document.getElementById('dark-btn').textContent = '☀';
 }
