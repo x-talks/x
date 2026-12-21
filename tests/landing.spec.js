@@ -7,9 +7,9 @@ const { BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
 
 const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 const TEXT = {
-  de: { tagline: 'Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte und Tanz', 'Wer hinter mr.sgsz steckt'] },
-  en: { tagline: 'Technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics and dance', 'Who is behind mr.sgsz'] },
-  tr: { tagline: 'Teknoloji, felsefe ve sanat', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik, şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
+  de: { tagline: 'Ich beschäftige mich mit Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte und Tanz', 'Wer hinter mr.sgsz steckt'] },
+  en: { tagline: 'I work on technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics and dance', 'Who is behind mr.sgsz'] },
+  tr: { tagline: 'Teknoloji, felsefe ve sanatla ilgileniyorum', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik, şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
 };
 const tile = (page, rubric) => page.locator(`.tile[data-rubric="${rubric}"]`);
 const top = async locator => /** @type {number} */ ((await locator.boundingBox())?.y);
@@ -56,7 +56,10 @@ test.describe('Where it sits on the page', () => {
   test('order on the start page: tagline, then tiles; the rubric view has no tiles, Latest then banner then sections', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, LANGS.de, { mode: 'art', introSeen: true, view: 'landing' });
-    expect(await top(page.locator('.welcome-tagline'))).toBeLessThan(await top(page.locator('.tiles')));
+    const rule = await page.locator('header').evaluate(el => el.getBoundingClientRect().bottom);
+    const tagline = await page.locator('.welcome-tagline').boundingBox();
+    expect(tagline && tagline.y + tagline.height <= rule, 'the tagline is above the horizontal rule').toBe(true);
+    expect(await top(page.locator('.tiles'))).toBeGreaterThan(rule - 1); // below the rule there are only the tiles
     await tile(page, 'art').click();
     await expect(page.locator('#welcome')).toBeHidden();
     const ys = [await top(page.locator('#latest')), await top(page.locator('.banner-item:visible')), await top(page.locator('#youtube-section'))];
@@ -166,5 +169,31 @@ test.describe('On every screen', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     }
     expect(await page.locator('.tile').first().evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
+  });
+});
+
+test.describe('Intro text', () => {
+  test('it is small, centred, and in the header above the rule; only on the start page', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, LANGS.de, { introSeen: true, view: 'landing' });
+    const t = page.locator('.welcome-tagline');
+    const size = await t.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    expect(size).toBeLessThanOrEqual(16);
+    const box = await t.boundingBox();
+    expect(box && Math.abs(box.x + box.width / 2 - 640) < 2).toBe(true);
+    expect(await t.evaluate(el => !!el.closest('header'))).toBe(true);
+    await page.locator('.tile[data-rubric="art"]').click();
+    await expect(t).toBeHidden();
+    await open(page, LYRICS.de);
+    await expect(page.locator('.welcome-tagline')).toHaveCount(0);
+  });
+
+  test('it describes the person and the interests, not the list of formats', async ({ page }) => {
+    for (const lang of ['de', 'en', 'tr']) {
+      await open(page, LANGS[lang], { introSeen: true, view: 'landing' });
+      const text = await page.locator('.welcome-tagline').innerText();
+      expect(text, lang).not.toMatch(/podcasts?|videos?|videolar/i);
+      expect(text.length, lang).toBeGreaterThan(80);
+    }
   });
 });

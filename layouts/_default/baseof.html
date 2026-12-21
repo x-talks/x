@@ -42,6 +42,7 @@
         <li><a href="#" onclick="showCategory('all');return false;">{{ i18n "nav_all" }}</a></li>
       </ul>
     </nav>
+    {{ if .IsHome }}<p class="header-tagline welcome-tagline">{{ i18n "tagline" }}</p>{{ end }}
   </div>
 
   <div class="header-tools">

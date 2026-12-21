@@ -10,7 +10,7 @@ const box = async locator => /** @type {{x:number,y:number,width:number,height:n
 
 test.describe('Header layout', () => {
   for (const [name, width, height] of SIZES) {
-    test(`${name}: section links sit directly under the rubric, left-aligned with it`, async ({ page }) => {
+    test(`${name}: section links sit directly under the rubric, centred with it`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       for (const mode of ['tech', 'art', 'about']) {
         await open(page, LANGS.de, { mode, introSeen: true });
@@ -20,21 +20,14 @@ test.describe('Header layout', () => {
           const toggle = await box(page.locator('#mode-toggle'));
           const list = await box(page.locator('#nav-list'));
           return {
-            sameLeftEdge: Math.abs(list.x - toggle.x) <= 2,
+            sameCentre: Math.abs((list.x + list.width / 2) - (toggle.x + toggle.width / 2)) <= 3,
             belowRubric: list.y >= toggle.y + toggle.height - 1,
             directlyBelow: list.y - (toggle.y + toggle.height) < 40,
           };
-        }, { message: `${name}/${mode}` }).toEqual({ sameLeftEdge: true, belowRubric: true, directlyBelow: true });
+        }, { message: `${name}/${mode}` }).toEqual({ sameCentre: true, belowRubric: true, directlyBelow: true });
       }
     });
   }
-
-  test('desktop: the links are in the upper left part, not in the middle or on the right', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await open(page, LANGS.de, { mode: 'philosophy', introSeen: true });
-    const last = await box(page.locator('#nav-list li:visible').last());
-    expect(last.x + last.width).toBeLessThan(1280 * 0.6);
-  });
 
   test('desktop: language, style and dark mode are together in the upper right corner', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });

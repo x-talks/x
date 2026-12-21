@@ -103,7 +103,7 @@ test.describe('On a phone', () => {
       /** @type {any} */ (window).__buzzes = [];
       navigator.vibrate = pattern => { /** @type {any} */ (window).__buzzes.push(pattern); return true; };
     });
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { mode: 'art', view: 'landing' });
     await page.locator('#dark-btn').click();
     expect(await buzzes(page)).toEqual([]);
   });

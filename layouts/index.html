@@ -2,7 +2,6 @@
 <div class="page-width">
 {{ $tiles := hugo.Data.structure.tiles }}
 <section id="welcome" aria-label="{{ i18n "welcome" }}">
-  <p class="welcome-tagline">{{ i18n "tagline" }}</p>
   <ul class="tiles">
     {{ range $rubric := hugo.Data.structure.rubrics }}
     {{ $tile := index $tiles $rubric }}
