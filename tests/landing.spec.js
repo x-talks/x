@@ -197,3 +197,18 @@ test.describe('Intro text', () => {
     }
   });
 });
+
+test.describe('Tiles all look the same', () => {
+  for (const mode of ['tech', 'philosophy', 'art', 'about']) {
+    test(`stored rubric ${mode}: no tile is underlined or framed differently`, async ({ page }) => {
+      await open(page, LANGS.de, { mode, introSeen: true, view: 'landing' });
+      await page.mouse.move(2, 2);
+      const looks = await page.locator('.tile').evaluateAll(els => els.map(el => {
+        const title = getComputedStyle(el.querySelector('.tile-title'));
+        return [title.textDecorationLine, getComputedStyle(el).borderTopColor];
+      }));
+      for (const look of looks) expect(look).toEqual(looks[0]);
+      expect(looks[0][0]).toBe('none');
+    });
+  }
+});
