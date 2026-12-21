@@ -22,37 +22,33 @@
   body.dark nav a { color: #e8e8e8; }
   body.dark .format-badge { border-color: #555; color: #aaa; }
 
-  /* ── Header: logo | name + rubric + section links (stacked, left-aligned) | language + dark mode ── */
+  /* ── Header: logo (left corner) | name (centred) | tools (right corner); rubric bar, section links and the intro text centred below ── */
   header {
     border-bottom: 3px solid #000;
     padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 5vw, 2rem);
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: clamp(0.75rem, 2vw, 1.5rem);
-    flex-wrap: wrap;
+    row-gap: 0.55rem;
     position: relative;
   }
+  .header-main { display: contents; }
 
   .logo-placeholder {
-    width: clamp(40px, 8vw, 70px);
+    width: clamp(40px, 8vw, 64px);
     height: auto;
     display: block;
     transition: filter 0.3s ease;
   }
-
-  /* name and rubric on one line, the section links directly under the rubric */
-  .header-main {
-    flex: 1 1 22rem;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: clamp(0.75rem, 2vw, 1.5rem);
-    row-gap: 0.55rem;
-    min-width: 0;
-  }
-  .header-main h1 { grid-column: 1; grid-row: 1; }
-  .header-main #mode-toggle { grid-column: 2; grid-row: 1; align-self: end; } /* sits right above the section links */
-  .header-main nav { grid-column: 2; grid-row: 2; }
+  .brand-logo { grid-column: 1; grid-row: 1; justify-self: start; }
+  .header-main h1 { grid-column: 2; grid-row: 1; text-align: center; }
+  .header-tools { grid-column: 3; grid-row: 1; justify-self: end; }
+  .header-main #mode-toggle, .header-main nav, .header-tagline { grid-column: 1 / -1; justify-self: center; text-align: center; }
+  .header-main #mode-toggle { grid-row: 2; margin-top: 0.4rem; }
+  .header-main nav { grid-row: 3; }
+  .header-tagline { grid-row: 2; max-width: 38rem; margin: 0.6rem 0 0; font-family: Georgia, serif; font-size: clamp(0.8rem, 2.1vw, 0.95rem); line-height: 1.55; color: #444; }
+  body.dark .header-tagline { color: #bbb; }
+  body:not(.view-landing) .header-tagline { display: none; } /* the rubric bar says where you are */
 
   header h1 {
     font-family: monospace;
@@ -77,18 +73,19 @@
   nav a:hover { border-color: #000; }
   body.dark nav a:hover { border-color: #e8e8e8; }
 
-  #nav-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+  #nav-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.4rem; list-style: none; margin: 0; padding: 0; }
 
-  .header-tools { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; align-self: flex-start; }
+  .header-tools { display: flex; align-items: center; gap: 0.5rem; }
 
-  /* phone: logo and tools share the first row, name / rubric / section links stack below, all left-aligned */
+  /* phone: logo and tools share the first row, the name is centred below them */
   @media (max-width: 640px) {
-    .logo-placeholder { order: 1; }
-    .header-tools { order: 2; align-self: center; }
-    .header-main { order: 3; flex-basis: 100%; grid-template-columns: 1fr; }
-    .header-main h1, .header-main #mode-toggle, .header-main nav { grid-column: 1; }
-    .header-main #mode-toggle { grid-row: 2; }
-    .header-main nav { grid-row: 3; }
+    .brand-logo, .header-tools { grid-row: 1; }
+    .brand-logo { grid-column: 1; }
+    .header-tools { grid-column: 3; }
+    .header-main h1 { grid-column: 1 / -1; grid-row: 2; }
+    .header-main #mode-toggle { grid-row: 3; }
+    .header-main nav { grid-row: 4; }
+    .header-tagline { grid-row: 3; }
   }
 
   /* Dark mode toggle button */
@@ -861,7 +858,6 @@ header h1 a:hover { border-bottom: 3px solid currentColor; }
 /* ── Welcome section: tagline and one tile per rubric ── */
 #welcome { margin-bottom: 2.4rem; }
 #welcome[hidden] { display: none; }
-.welcome-tagline { max-width: 40rem; margin: 0 0 1.4rem; font-family: Georgia, serif; font-size: clamp(1.05rem, 2.6vw, 1.4rem); line-height: 1.5; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; }
 .tile { all: unset; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; cursor: pointer; border: 1px solid #ccc; background: #fff; overflow: hidden; }
 .tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(1) contrast(1.05); }
