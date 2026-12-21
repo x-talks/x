@@ -8,7 +8,7 @@ const { LANGS, LYRICS, skipIntro, open, switchLanguage, watchErrors } = require(
 
 test.describe('Intro and language switch', () => {
   test('first visit shows the intro; after skipping, switching language does not replay it', async ({ page }) => {
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { mode: 'art', introSeen: false });
     await expect(page.locator('#intro-container')).toBeVisible();
     await skipIntro(page);
 
@@ -31,7 +31,7 @@ test.describe('Intro and language switch', () => {
   test('the intro video is requested from the site root, not relative to the page', async ({ page }) => {
     const requested = [];
     page.on('request', r => { if (r.url().includes('.mp4')) requested.push(new URL(r.url()).pathname); });
-    await open(page, LANGS.tr);
+    await open(page, LANGS.tr, { introSeen: false });
     await page.click('#play-icon');
     await page.waitForSelector('#skip-intro.visible');
     expect(requested.length).toBeGreaterThan(0);
@@ -40,7 +40,7 @@ test.describe('Intro and language switch', () => {
 
   test('skip button is translated', async ({ page }) => {
     for (const [lang, label] of [['de', 'Überspringen'], ['en', 'Skip'], ['tr', 'Geç']]) {
-      await open(page, LANGS[lang]);
+      await open(page, LANGS[lang], { introSeen: false });
       await page.click('#play-icon');
       await page.waitForSelector('#skip-intro.visible');
       await expect(page.locator('#skip-intro')).toHaveText(label);
@@ -50,8 +50,9 @@ test.describe('Intro and language switch', () => {
 
 test.describe('State survives a language switch', () => {
   test('rubric, dark mode and theme persist across de → en → tr → de', async ({ page }) => {
-    await open(page, LANGS.de, { mode: 'art', dark: true });
+    await open(page, LANGS.de, { mode: 'art', dark: true, introSeen: false });
     await skipIntro(page);
+    await page.locator('.tile[data-rubric="art"]').click();
     await page.evaluate(() => setTheme('swiss'));
 
     for (const lang of ['en', 'tr', 'de']) {
@@ -65,7 +66,7 @@ test.describe('State survives a language switch', () => {
   });
 
   test('html lang, toggle labels and active language follow the page language', async ({ page }) => {
-    await open(page, LANGS.de);
+    await open(page, LANGS.de, { introSeen: false });
     await skipIntro(page);
     const expected = { en: ['en', 'PHILOSOPHY'], tr: ['tr', 'FELSEFE'], de: ['de', 'PHILOSOPHIE'] };
     for (const [lang, [htmlLang, philosophy]] of Object.entries(expected)) {
@@ -94,7 +95,7 @@ test.describe('State survives a language switch', () => {
 
 test.describe('Language switch keeps you on the same page', () => {
   test('lyrics page: de → en → tr lands on the translated lyrics page', async ({ page }) => {
-    await open(page, LYRICS.de, { mode: 'art' });
+    await open(page, LYRICS.de, { mode: 'art', introSeen: false });
     await skipIntro(page);
     for (const [lang, title] of [['en', 'I have forgiven you'], ['tr', 'Affettim seni'], ['de', 'Ich habe dir verziehen']]) {
       await switchLanguage(page, lang);

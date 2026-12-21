@@ -32,8 +32,9 @@ test.describe('Latest strip', () => {
   });
 
   test('items link to the entry page and it opens', async ({ page }) => {
-    await open(page, LANGS.en);
+    await open(page, LANGS.en, { introSeen: false });
     await skipIntro(page);
+    await page.locator('.tile[data-rubric="art"]').click();
     await page.locator('#latest li').nth(1).locator('a').click();
     await expect(page.locator('.entry-title')).toHaveText('I have forgiven you');
   });

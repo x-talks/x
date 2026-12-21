@@ -83,7 +83,7 @@ test.describe('Opening an entry directly (link, bookmark, search result)', () =>
   }
 
   test('a first visit without any remembered rubric also gets the entry\'s rubric', async ({ page }) => {
-    await page.addInitScript(() => sessionStorage.setItem('intro-seen', '1'));
+    await page.addInitScript(() => { sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
     await page.goto(ENTRIES.video.url, { waitUntil: 'domcontentloaded' });
     await expectRubric(page, 'art');
   });

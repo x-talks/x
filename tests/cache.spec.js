@@ -52,7 +52,7 @@ test.describe('CSS and JS file names change with their content', () => {
   });
 
   test('the home page works end to end with the hashed files (rubrics, banner, lightbox)', async ({ page }) => {
-    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
+    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
     await page.goto(LANGS.en, { waitUntil: 'load' });
     await expect(page.locator('.banner-item:visible')).toHaveCount(1);
     await page.locator('.banner-item:visible').click();

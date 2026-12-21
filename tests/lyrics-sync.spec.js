@@ -13,7 +13,7 @@ const STARTS = [0, 19, 38, 57, 77, 96, 115, 134, 153];
 
 /** Serves a fake YT API and an empty player frame; no real YouTube traffic. */
 async function openWithFakePlayer(page, url) {
-  await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
+  await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
   await page.route('**/www.youtube.com/iframe_api', route => route.fulfill({ contentType: 'text/javascript', body: `
     window.YT = { PlayerState: { PLAYING: 1, PAUSED: 2 }, Player: class {
       constructor(el, opts) { window.__player = this; this.events = opts.events; this.t = 0; }
@@ -123,7 +123,7 @@ test.describe('Where the sync is (not) active', () => {
   test('home page lists have no player, no time buttons and do not load the YouTube API', async ({ page }) => {
     const requested = [];
     page.on('request', r => { if (r.url().includes('iframe_api')) requested.push(r.url()); });
-    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
+    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
     for (const url of Object.values(LANGS)) {
       await page.goto(url, { waitUntil: 'load' });
       await expect(page.locator('#lyrics-player')).toHaveCount(0);

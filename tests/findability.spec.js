@@ -68,7 +68,7 @@ test.describe('Choosing a section brings it into view', () => {
   });
 
   test('a link with a section in the address (/#youtube) opens that section', async ({ page }) => {
-    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
+    await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
     await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
     await expect(page.locator('#youtube-section')).toBeVisible();
     await expect(page.locator('#lyrics-section')).toBeHidden();

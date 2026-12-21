@@ -16,12 +16,13 @@ async function skipIntro(page) {
 }
 
 /** Opens a URL with a stored rubric (optionally dark theme, intro already skipped) before any script runs. */
-async function open(page, url, { mode = 'tech', dark = false, introSeen = false } = {}) {
-  await page.addInitScript(([m, d, seen]) => {
+async function open(page, url, { mode = 'tech', dark = false, introSeen = true, view = 'rubric' } = {}) {
+  await page.addInitScript(([m, d, seen, v]) => {
     if (!localStorage.getItem('mode')) localStorage.setItem('mode', m);
     if (d && !localStorage.getItem('theme')) localStorage.setItem('theme', 'dark');
     if (seen) sessionStorage.setItem('intro-seen', '1'); // opt-out hook: no intro, so the test can click the page
-  }, [mode, dark, introSeen]);
+    if (v && !sessionStorage.getItem('view')) sessionStorage.setItem('view', v); // only the first page of a tab: later pages set it themselves; 'rubric': a rubric is open (the start page shows only the tiles); null: untouched
+  }, [mode, dark, introSeen, view]);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 }
 

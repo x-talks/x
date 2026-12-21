@@ -27,7 +27,7 @@ const SUBS = {
 
 /** @param {import('@playwright/test').Page} page @param {string} url @param {string} mode */
 async function openInMode(page, url, mode) {
-  await page.addInitScript(m => localStorage.setItem('mode', m), mode);
+  await page.addInitScript(m => { localStorage.setItem('mode', m); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); }, mode);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 }
 

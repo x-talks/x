@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 
-<body class="intro-active" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
+<body class="intro-active{{ if .IsHome }} view-landing{{ end }}" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
 
 <!-- INTRO -->
 <div id="intro-container">
@@ -105,6 +105,7 @@
 {{ $main := resources.Get "js/script.js" | fingerprint }}{{ $modes := resources.Get "js/modes.js" | fingerprint }}
 <script src="{{ $main.RelPermalink }}" integrity="{{ $main.Data.Integrity }}"></script>
 <script src="{{ $modes.RelPermalink }}" integrity="{{ $modes.Data.Integrity }}"></script>
+{{ $feedback := resources.Get "js/feedback.js" | fingerprint }}<script src="{{ $feedback.RelPermalink }}" integrity="{{ $feedback.Data.Integrity }}" defer></script>
 {{ if .IsHome }}{{ $lightbox := resources.Get "js/lightbox.js" | fingerprint }}<script src="{{ $lightbox.RelPermalink }}" integrity="{{ $lightbox.Data.Integrity }}" defer></script>{{ end }}
 {{ if and .IsPage (eq .Section "lyrics") }}{{ $sync := resources.Get "js/lyrics-sync.js" | fingerprint }}<script src="{{ $sync.RelPermalink }}" integrity="{{ $sync.Data.Integrity }}" defer></script>{{ end }}
 </body>

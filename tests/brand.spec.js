@@ -44,15 +44,15 @@ test.describe('Logo and name are links to the home page', () => {
 
 test.describe('Going home', () => {
   for (const selector of LINKS) {
-    test(`from an entry page, ${selector} opens the home page in the entry's rubric (no intro replay)`, async ({ page }) => {
+    test(`from an entry page, ${selector} opens the start page (no intro replay) and remembers the entry's rubric`, async ({ page }) => {
       await open(page, BASE + 'youtube/ah-be-gulum/', { mode: 'tech' });
-      await page.goto(BASE + 'youtube/ah-be-gulum/', { waitUntil: 'domcontentloaded' });
-      await page.evaluate(() => { document.getElementById('intro-container').style.display = 'none'; document.body.classList.remove('intro-active'); });
       await page.locator(selector).click();
       await page.waitForURL(LANGS.de);
-      await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('#lyrics-section')).toBeVisible();
+      await expect(page.locator('.tile')).toHaveCount(4);
+      await expect(page.locator('#mode-toggle')).toBeHidden(); // the start page shows only heading and tiles
+      await expect(page.locator('#lyrics-section')).toBeHidden();
       await expect(page.locator('#intro-container')).toBeHidden();
+      await expect(page.locator('.tile[data-rubric="art"]')).toHaveClass(/active/); // the rubric of the entry
     });
   }
 
@@ -67,28 +67,33 @@ test.describe('Going home', () => {
   });
 
   for (const selector of LINKS) {
-    test(`on the home page, ${selector} resets the view without reloading: all sections, top of page, clean address`, async ({ page }) => {
+    test(`on the home page, ${selector} goes back to the start page (heading and tiles only) without reloading`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 720 });
-      await open(page, LANGS.de, { mode: 'art', introSeen: true });
+      await open(page, LANGS.de, { mode: 'art' });
       await page.evaluate(() => { /** @type {any} */ (window).__sameDocument = true; });
+      await expect(page.locator('#lyrics-section')).toBeVisible(); // a rubric is open
       await page.evaluate(() => showCategory('dance'));
-      await expect(page.locator('#lyrics-section')).toBeHidden();
       await page.evaluate(() => scrollTo(0, 400));
       await page.locator(selector).click();
-      for (const id of ['youtube', 'music', 'lyrics', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
-      await expect(page.locator('#latest')).toBeVisible();
+      await expect(page.locator('.welcome-tagline')).toBeVisible();
+      await expect(page.locator('.tile')).toHaveCount(4);
+      for (const hidden of ['#mode-toggle', '#nav-list', '#latest', '#rubric-banner', '#youtube-section', '#lyrics-section', '#dance-section']) {
+        await expect(page.locator(hidden), hidden).toBeHidden();
+      }
       await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
       expect(await page.evaluate(() => /** @type {any} */ (window).__sameDocument)).toBe(true); // the page was not reloaded
       expect(page.url()).toBe(LANGS.de);
     });
   }
 
-  test('a section address (#youtube) is cleaned when going home', async ({ page }) => {
+  test('a section address (#youtube) is cleaned when going to the start page', async ({ page }) => {
     await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
     await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
+    await expect(page.locator('#youtube-section')).toBeVisible();
     await expect(page.locator('#lyrics-section')).toBeHidden();
     await page.locator('header h1 a').click();
-    await expect(page.locator('#lyrics-section')).toBeVisible();
+    await expect(page.locator('.tile').first()).toBeVisible();
+    await expect(page.locator('#youtube-section')).toBeHidden();
     expect(page.url()).toBe(LANGS.de);
   });
 

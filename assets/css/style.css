@@ -52,7 +52,7 @@
     min-width: 0;
   }
   .header-main h1 { grid-column: 1; grid-row: 1; }
-  .header-main #mode-toggle { grid-column: 2; grid-row: 1; }
+  .header-main #mode-toggle { grid-column: 2; grid-row: 1; align-self: end; } /* sits right above the section links */
   .header-main nav { grid-column: 2; grid-row: 2; }
 
   header h1 {
@@ -875,3 +875,33 @@ body.dark .tile-text { color: #aaa; }
 body.dark .tile img { filter: grayscale(1) brightness(0.8); }
 /* same column as <main>, for the part of the home page above the banner */
 .page-width { max-width: 960px; margin: 2rem auto 0; padding: 0 clamp(1rem, 5vw, 2rem); }
+/* ── Start page ("landing" view): only the heading and the tiles. Opening a rubric shows the rest. ── */
+body.view-landing #mode-toggle, body.view-landing header nav, body.view-landing #latest,
+body.view-landing #rubric-banner, body.view-landing .category { display: none !important; }
+/* the logo reacts to the mouse like the name does */
+.brand-logo:focus-visible { outline-offset: 6px; }
+/* ── Click feedback: pressing is visible, and every click gives a short ring so you notice it happened ── */
+.brand-link, .tile, .menu-button, .menu-list a, .menu-list button, .mode-label, #nav-list a, #dark-btn, .banner-item,
+.lyrics-time, .lyrics-toggle, #latest a, .entry-title a, .entry-link, section h2 button, .lightbox-close, #skip-intro {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.18);
+  transition: transform 0.09s ease, opacity 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.brand-link, #nav-list a { display: inline-block; } /* inline elements cannot be transformed */
+.brand-link:hover .logo-placeholder { opacity: 0.6; }
+.brand-link:active .logo-placeholder { opacity: 0.3; }
+.brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
+#nav-list a:active, #dark-btn:active, .banner-item:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: scale(0.95); }
+.tile:active { background: #e6e6e6; }
+body.dark .tile:active { background: #222; }
+.menu-button:active, #dark-btn:active, .menu-list a:active, .menu-list button:active { background: #ddd; }
+body.dark .menu-button:active, body.dark #dark-btn:active, body.dark .menu-list a:active, body.dark .menu-list button:active { background: #333; }
+@keyframes click-flash { from { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45); } to { box-shadow: 0 0 0 12px rgba(0, 0, 0, 0); } }
+@keyframes click-flash-dark { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } to { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
+.clicked { animation: click-flash 0.45s ease-out; }
+body.dark .clicked { animation-name: click-flash-dark; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
+  #nav-list a:active, #dark-btn:active, .banner-item:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: none; }
+  .clicked { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } /* no motion: a steady outline instead of the ring */
+}
+header h1 a { padding: 0.25rem 0; } /* a comfortable tap target: at least 24px high */

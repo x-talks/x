@@ -57,6 +57,7 @@ test.describe('The intro does not get in the way while moving around', () => {
   test('opening an entry from the Latest list, and the link back, do not replay it', async ({ page }) => {
     await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
     await skipIntro(page);
+    await page.locator('.tile[data-rubric="art"]').click();
     await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('.entry')).toBeVisible();
     await introGone(page);
@@ -67,6 +68,7 @@ test.describe('The intro does not get in the way while moving around', () => {
   test('choosing a rubric or a section on an entry page (which goes to the home page) does not replay it', async ({ page }) => {
     await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
     await skipIntro(page);
+    await page.locator('.tile[data-rubric="art"]').click();
     await page.locator('#latest li').first().locator('a').click();
     await page.locator('#mode-philosophy').click();
     await page.waitForURL(LANGS.de);
@@ -76,6 +78,7 @@ test.describe('The intro does not get in the way while moving around', () => {
   test('clicking a section link on the home page never touches the intro', async ({ page }) => {
     await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
     await skipIntro(page);
+    await page.locator('.tile[data-rubric="tech"]').click();
     await page.locator('#nav-list a').first().click();
     await introGone(page);
   });
