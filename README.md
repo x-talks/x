@@ -87,7 +87,8 @@ data/structure.yaml  # rubrics, sections, sub-sections
 i18n/                # translated labels (de, en, tr)
 content/{de,en,tr}/  # Markdown content per language
 layouts/             # Hugo templates
-static/              # css/, js/ (script.js, modes.js), resource/ (images, video)
+assets/              # css/, js/ (fingerprinted at build), images/ (resized at build)
+static/              # resource/ (logo, intro video, share card) - published as is
 scripts/             # generate-teaser.sh (HeyGen)
 tests/               # Playwright specs
 docs/superpowers/    # specs, plans, mockups (history)

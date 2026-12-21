@@ -97,7 +97,7 @@ test.describe('Rubric banner', () => {
     await open(page, LYRICS.en, { mode: 'art', introSeen: true });
     await expect(page.locator('#rubric-banner')).toHaveCount(0);
     await expect(page.locator('#banner-lightbox')).toHaveCount(0);
-    await expect(page.locator('script[src*="lightbox.js"]')).toHaveCount(0);
+    await expect(page.locator('script[src*="/js/lightbox."]')).toHaveCount(0);
   });
 });
 

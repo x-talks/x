@@ -6,7 +6,8 @@
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
 <link rel="icon" href="/x/resource/image/logo.png">
 {{ partial "head-meta.html" . }}
-<link rel="stylesheet" href="/x/css/style.css">
+{{ $css := resources.Get "css/style.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 
 <body class="intro-active" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
@@ -85,10 +86,11 @@
   {{ block "main" . }}{{ end }}
 </main>
 
-<script src="/x/js/script.js"></script>
-<script src="/x/js/modes.js"></script>
-{{ if .IsHome }}<script src="/x/js/lightbox.js" defer></script>{{ end }}
-{{ if and .IsPage (eq .Section "lyrics") }}<script src="/x/js/lyrics-sync.js" defer></script>{{ end }}
+{{ $main := resources.Get "js/script.js" | fingerprint }}{{ $modes := resources.Get "js/modes.js" | fingerprint }}
+<script src="{{ $main.RelPermalink }}" integrity="{{ $main.Data.Integrity }}"></script>
+<script src="{{ $modes.RelPermalink }}" integrity="{{ $modes.Data.Integrity }}"></script>
+{{ if .IsHome }}{{ $lightbox := resources.Get "js/lightbox.js" | fingerprint }}<script src="{{ $lightbox.RelPermalink }}" integrity="{{ $lightbox.Data.Integrity }}" defer></script>{{ end }}
+{{ if and .IsPage (eq .Section "lyrics") }}{{ $sync := resources.Get "js/lyrics-sync.js" | fingerprint }}<script src="{{ $sync.RelPermalink }}" integrity="{{ $sync.Data.Integrity }}" defer></script>{{ end }}
 <script>
 function setTheme(t) {
   document.body.classList.remove('theme-swiss','theme-magazine');

@@ -10,9 +10,11 @@ Hugo is pinned in the workflow (`hugo-version`) and must match the local version
 hugo.toml                 # Site config, 3 languages (content/<lang>)
 content/{de,en,tr}/       # Markdown content: blog, podcast, youtube, sources, about
 layouts/                  # Hugo templates (_default/baseof.html, partials/entry-*.html)
-static/css/style.css      # All site styles (editorial/swiss/magazine themes + dark mode)
-static/js/script.js       # Nav, themes, dark mode, intro video, teaser overlay
-static/js/modes.js        # Rubric toggle, section filtering
+assets/css/style.css      # All site styles (editorial/swiss/magazine themes + dark mode)
+assets/js/script.js        # Nav, themes, dark mode, intro video, teaser overlay
+assets/js/*.js             # modes.js (rubrics), lightbox.js, lyrics-sync.js
+                          # CSS/JS are fingerprinted (name changes with content). GitHub Pages caches for 10 min, so
+                          # a fixed name lets a new page run old scripts. Always load via `resources.Get | fingerprint`.
 data/structure.yaml       # Rubrics, sections, sub-sections
 i18n/{de,en,tr}.yaml      # Translated labels
 static/resource/{image,video}/  # Served assets (only this location is published)
@@ -27,7 +29,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Structure is data: `data/structure.yaml` (rubrics, sections, which rubrics show them, sub-sections). `layouts/index.html` and the nav are generated from it. Labels live in `i18n/{de,en,tr}.yaml` (translated; international words like Blog, Podcast, YouTube, Beats, Acapella stay as is). Add a key to all three files when adding a label.
 - Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names its partial in `data/structure.yaml`; `single.html`/`list.html` look it up there, so a new section only needs data + i18n + partial.
 - Every block (sub-section, or section without sub-sections) shows a "Coming soon" note when it has no entry in the active rubric. Every rubric nav ends with "All".
-- Rubric logic lives in `static/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.
+- Rubric logic lives in `assets/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.
 - ALL user-visible text (labels, buttons, aria-labels, dates) goes through `i18n` keys in all three files, dates via `time.Format ":date_long"`; a test fails if keys differ or English leaks into DE/TR.
 - Language switcher links to the translated version of the current page (home as fallback). Intro overlay shows once per browser session (`sessionStorage`).
 - Asset paths in JS must be root-relative via `document.body.dataset.base` (never relative: EN/TR/entry pages live in sub-paths).
