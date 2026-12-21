@@ -39,6 +39,8 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Lyrics translations carry `original_lang: tr` and show the original beside each stanza when stanza counts match; `video:` / `lyrics:` front matter links a song's lyrics and video both ways.
 - Synced lyrics: `timestamps:` (one start second per stanza) in the original-language lyrics file; `lyrics-sync.js` (YouTube IFrame API, only loaded on single lyrics pages) highlights/scrolls the current stanza; time buttons seek. Tests fake the YT API (`tests/lyrics-sync.spec.js`). Tests that click page content must set `introSeen: true` in `open()` — the intro overlay blocks clicks.
 - Authoring: `/article`, `/lyrics`, `/video` (project skills in `.claude/skills/`, helpers in `scripts/`, tested in `tests/scripts.spec.js`).
+- Header: logo | name + rubric toggle with the section links directly underneath (left-aligned) | tools top-right (language menu, style menu, dark mode). Language and style are `.menu` dropdowns (one open at a time, Esc/outside click closes, focus returns); styles are Editorial / Swiss / Magazine. No hamburger: section links wrap under the rubric on phones.
+- An entry page shows the rubric of its entry (`modes.js` syncs and remembers it), so arriving from another rubric (e.g. Latest) never shows the wrong rubric or links. Tests: `tests/journeys.spec.js` — add a journey test whenever a new way of arriving on a page is added.
 - Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 

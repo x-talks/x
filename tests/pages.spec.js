@@ -107,17 +107,15 @@ test.describe('Mobile', () => {
     }
   }
 
-  test('hamburger menu opens on a phone and a nav item closes it', async ({ browser }) => {
+  test('on a phone the section links are visible directly under the rubric, no hamburger needed', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
-    await open(page, LANGS.de, { mode: 'art' });
-    await page.evaluate(() => { document.getElementById('intro-container').style.display = 'none'; document.body.classList.remove('intro-active'); });
-    await page.click('#nav-toggle');
+    await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    await expect(page.locator('#nav-toggle')).toHaveCount(0);
     await expect(page.locator('#nav-list')).toBeVisible();
     await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
     await expect(page.locator('#dance-section')).toBeVisible();
     await expect(page.locator('#lyrics-section')).toBeHidden();
-    await expect(page.locator('#nav-list')).toBeHidden();
     await ctx.close();
   });
 });
