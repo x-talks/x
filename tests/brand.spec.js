@@ -23,9 +23,11 @@ test.describe('Logo and name are links to the home page', () => {
     await open(page, LANGS.de, { introSeen: true });
     for (const selector of LINKS) {
       expect(await page.locator(selector).evaluate(el => getComputedStyle(el).cursor)).toBe('pointer');
-      const box = await page.locator(selector).boundingBox();
-      expect(box && box.width >= 32 && box.height >= 24, selector).toBe(true);
-      expect(box && box.x >= 0 && box.x + box.width <= 320, selector).toBe(true);
+      // fonts and images can still shift the layout a moment after load, so wait for it to settle
+      await expect.poll(async () => {
+        const box = await page.locator(selector).boundingBox();
+        return !!box && box.width >= 32 && box.height >= 24 && box.x >= 0 && box.x + box.width <= 320;
+      }, { message: selector }).toBe(true);
     }
     await ctx.close();
   });
