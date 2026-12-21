@@ -53,3 +53,5 @@ credit_beats: Beats
 credit_voice: Ses
 credit_video: Video
 play_from: "{{ .Time }} noktasından oynat"
+enlarge: Büyütmek için tıkla
+close: Kapat

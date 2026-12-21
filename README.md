@@ -16,7 +16,7 @@ Four rubrics in the header toggle. Every entry belongs to one (`mode:` in front 
 | **ART** | YouTube (shorts, videos) · Music (instrumental, beats, acapella) · Lyrics · Dance |
 | **ABOUT ME** | CV page |
 
-Every rubric also has an **All** nav item that shows all of its sections. Empty blocks show "Coming soon". TECH and PHILOSOPHY have a banner photo; the home page lists the three newest entries ("Latest").
+Every rubric also has an **All** nav item that shows all of its sections. Empty blocks show "Coming soon". TECH, PHILOSOPHY and ART have a banner picture (click it to see it at original size); the home page lists the three newest entries ("Latest").
 
 The structure lives in `data/structure.yaml`; labels per language in `i18n/{de,en,tr}.yaml`.
 

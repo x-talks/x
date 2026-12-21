@@ -30,7 +30,9 @@ sections:
     rubrics: [art]
     subs: []
 
-# rubric banner photos (public domain), resized at build time from assets/images
+# rubric banner pictures (public domain / art), resized at build time from assets/images.
+# focus = which part stays visible in the cropped banner; title is the name shown to screen readers.
 banners:
-  tech: solvay-1927.jpg
-  philosophy: school-of-athens.jpg
+  tech:       {file: solvay-1927.jpg,       focus: "50% 22%", title: "Solvay Conference, 1927"}
+  philosophy: {file: school-of-athens.jpg,  focus: "50% 38%", title: "Raphael, The School of Athens"}
+  art:        {file: miro-wall.jpg,         focus: "50% 50%", title: "Joan Miró, wall mosaic"}

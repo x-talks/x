@@ -63,14 +63,22 @@
 </header>
 
 {{ if .IsHome }}
-<div id="rubric-banner" aria-hidden="true" hidden>
-  {{ range $rubric, $file := hugo.Data.structure.banners }}
-  {{ with resources.Get (printf "images/%s" $file) }}
-  {{ $img := .Resize "1600x webp q70" }}
-  <img data-rubrics="{{ $rubric }}" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async" hidden>
+<div id="rubric-banner" hidden>
+  {{ range $rubric, $banner := hugo.Data.structure.banners }}
+  {{ with resources.Get (printf "images/%s" $banner.file) }}
+  {{ $small := cond (gt .Width 1600) (.Resize "1600x webp q70") (.Process "webp q70") }}
+  {{ $full := .Process "webp q85" }}
+  <button type="button" class="banner-item" data-rubrics="{{ $rubric }}" data-full="{{ $full.RelPermalink }}" data-title="{{ $banner.title }}" aria-label="{{ i18n "enlarge" }}: {{ $banner.title }}" hidden>
+    <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="lazy" decoding="async" style="object-position: {{ $banner.focus }}">
+    <span class="banner-hint" aria-hidden="true">⤢ {{ i18n "enlarge" }}</span>
+  </button>
   {{ end }}
   {{ end }}
 </div>
+<dialog id="banner-lightbox" aria-label="{{ i18n "enlarge" }}">
+  <button type="button" class="lightbox-close" aria-label="{{ i18n "close" }}">✕</button>
+  <div class="lightbox-scroll"><img alt="" decoding="async"></div>
+</dialog>
 {{ end }}
 
 <main>
@@ -79,6 +87,7 @@
 
 <script src="/x/js/script.js"></script>
 <script src="/x/js/modes.js"></script>
+{{ if .IsHome }}<script src="/x/js/lightbox.js" defer></script>{{ end }}
 {{ if and .IsPage (eq .Section "lyrics") }}<script src="/x/js/lyrics-sync.js" defer></script>{{ end }}
 <script>
 function setTheme(t) {

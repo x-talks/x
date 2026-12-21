@@ -53,3 +53,5 @@ credit_beats: Beats
 credit_voice: Stimme
 credit_video: Video
 play_from: "Ab {{ .Time }} abspielen"
+enlarge: Zum Vergrößern klicken
+close: Schließen
