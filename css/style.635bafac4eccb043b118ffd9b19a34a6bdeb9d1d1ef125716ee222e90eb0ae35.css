@@ -796,8 +796,9 @@ body.dark .lyrics-original { color: #aaa; }
 .lyrics-toggle { font-family: monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; background: none; color: inherit; border: 1px solid currentColor; padding: 0.3rem 0.7rem; margin: 0.5rem 0 1rem; cursor: pointer; }
 .lyrics-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 /* ── Rubric banner (photos are public domain, grayscale to match the palette) ── */
-#rubric-banner[hidden], #rubric-banner img[hidden] { display: none; }
-#rubric-banner { height: clamp(90px, 20vw, 220px); overflow: hidden; border-bottom: 1px solid #bbb; }
+#rubric-banner[hidden], .banner-frame[hidden] { display: none; }
+#rubric-banner { border-bottom: 1px solid #bbb; }
+.banner-frame { margin: 0; }
 #rubric-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: grayscale(1) contrast(1.05); }
 body.dark #rubric-banner { border-color: #333; }
 body.dark #rubric-banner img { filter: grayscale(1) brightness(0.75); }
@@ -827,9 +828,7 @@ body.dark .lyrics-player { background: #0d0d0d; }
 .entry-lyrics.is-playing .lyrics-stanza.is-current { opacity: 1; border-left-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .lyrics-stanza { transition: none; } }
 /* ── Banner: bigger, clickable, opens fitted to the screen ── */
-#rubric-banner { height: clamp(180px, 33vw, 420px); max-height: 52vh; }
-.banner-item { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.banner-item[hidden] { display: none; }
+.banner-item { display: block; position: relative; width: 100%; height: clamp(180px, 33vw, 420px); max-height: 52vh; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
 #rubric-banner img { display: block; }
 .banner-hint { position: absolute; right: 0.6rem; bottom: 0.6rem; font-family: monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: rgba(0, 0, 0, 0.6); padding: 0.25rem 0.5rem; }
 .banner-item:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
@@ -841,3 +840,11 @@ body.dark .lyrics-player { background: #0d0d0d; }
 .lightbox-close { position: fixed; top: max(0.6rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); z-index: 2; font-size: 1.4rem; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.6); border: 1px solid #888; padding: 0.3rem 0.6rem; cursor: pointer; }
 .lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 body:has(#banner-lightbox[open]) { overflow: hidden; }
+/* ── Picture captions: what the picture is and why it matters ── */
+.banner-caption { max-width: 960px; margin: 0 auto; padding: 0.9rem clamp(1rem, 5vw, 2rem) 0.2rem; font-family: monospace; font-size: 0.72rem; line-height: 1.7; color: #555; }
+.banner-caption strong { display: block; margin-bottom: 0.15rem; font-size: 0.78rem; letter-spacing: 0.04em; color: #000; }
+body.dark .banner-caption { color: #aaa; }
+body.dark .banner-caption strong { color: #e8e8e8; }
+.lightbox-caption { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 2.5rem max(1rem, env(safe-area-inset-right)) max(0.8rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); font-family: monospace; font-size: 0.78rem; line-height: 1.6; color: #ddd; background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); pointer-events: none; }
+.lightbox-caption strong { display: block; color: #fff; font-size: 0.85rem; }
+@media (max-height: 480px) { .lightbox-caption span { display: none; } } /* phone in landscape: keep the picture, show the title only */
