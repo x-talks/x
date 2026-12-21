@@ -7,7 +7,9 @@ const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const { LANGS, LYRICS } = require('./helpers');
 
-const LABELS = ['0:08', '0:25', '0:47', '1:21', '1:34', '1:51', '2:13'];
+// the author's timing: nine stanzas of four lines
+const LABELS = ['0:00', '0:19', '0:38', '0:57', '1:17', '1:36', '1:55', '2:14', '2:33'];
+const STARTS = [0, 19, 38, 57, 77, 96, 115, 134, 153];
 
 /** Serves a fake YT API and an empty player frame; no real YouTube traffic. */
 async function openWithFakePlayer(page, url) {
@@ -32,13 +34,16 @@ const playAt = (page, seconds) => page.evaluate(s => {
 }, seconds);
 
 test.describe('Time data', () => {
-  test('timestamps are one per stanza, increasing, and inside the video length (2:53)', async () => {
+  test('timestamps are the author\'s: nine stanzas of four lines, increasing, inside the video (2:53)', async () => {
     const tr = fs.readFileSync('content/tr/lyrics/affettim-seni.tr.md', 'utf8');
     const times = JSON.parse(String((tr.match(/^timestamps:\s*(\[.*\])/m) || [])[1]));
     const stanzas = tr.split('---\n')[2].trim().split('\n\n');
     expect(times).toHaveLength(stanzas.length);
     expect([...times].sort((a, b) => a - b)).toEqual(times);
     expect(new Set(times).size).toBe(times.length);
+    expect(times).toEqual(STARTS);
+    expect(stanzas).toHaveLength(9);
+    for (const stanza of stanzas) expect(stanza.split('\n'), stanza).toHaveLength(4);
     expect(times[0]).toBeGreaterThanOrEqual(0);
     expect(times[times.length - 1]).toBeLessThan(173);
   });
@@ -51,9 +56,9 @@ test.describe('Synced lyrics', () => {
       await expect(page.locator('#lyrics-player')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/E9IxaEFtZH0\?enablejsapi=1/);
       const buttons = page.locator('.lyrics-time');
       await expect(buttons).toHaveText(LABELS.map(l => `▶ ${l}`));
-      await expect(page.locator('.lyrics-stanza')).toHaveCount(7);
+      await expect(page.locator('.lyrics-stanza')).toHaveCount(9);
       const aria = await buttons.first().getAttribute('aria-label');
-      expect(aria).toBe({ de: 'Ab 0:08 abspielen', en: 'Play from 0:08', tr: '0:08 noktasından oynat' }[lang]);
+      expect(aria).toBe({ de: 'Ab 0:00 abspielen', en: 'Play from 0:00', tr: '0:00 noktasından oynat' }[lang]);
     });
   }
 
@@ -61,11 +66,12 @@ test.describe('Synced lyrics', () => {
     await openWithFakePlayer(page, LYRICS.en);
     await expect(page.locator('.lyrics-stanza.is-current')).toHaveCount(0);
 
-    await playAt(page, 3); // intro, before the first stanza
+    await playAt(page, 0); // the first stanza starts with the video
     await expect(page.locator('.entry-lyrics')).toHaveClass(/is-playing/);
-    await expect(page.locator('.lyrics-stanza.is-current')).toHaveCount(0);
+    await expect(page.locator('.lyrics-stanza').first()).toHaveClass(/is-current/);
 
-    for (const [seconds, index] of [[8, 0], [30, 1], [50, 2], [100, 4], [140, 6], [170, 6]]) {
+    // each stanza at its first second, its last second, and the very end of the video
+    for (const [seconds, index] of [[18, 0], [19, 1], [37, 1], [38, 2], [56, 2], [57, 3], [76, 3], [77, 4], [95, 4], [96, 5], [115, 6], [134, 7], [153, 8], [172, 8]]) {
       await playAt(page, seconds);
       await expect(page.locator('.lyrics-stanza.is-current')).toHaveCount(1);
       await expect(page.locator('.lyrics-stanza').nth(index)).toHaveClass(/is-current/);
@@ -77,7 +83,7 @@ test.describe('Synced lyrics', () => {
   test('the current stanza scrolls into view', async ({ page }) => {
     await openWithFakePlayer(page, LYRICS.de);
     await playAt(page, 140);
-    await expect(page.locator('.lyrics-stanza').nth(6)).toBeInViewport({ ratio: 0.8 });
+    await expect(page.locator('.lyrics-stanza').nth(7)).toBeInViewport({ ratio: 0.8 });
   });
 
   test('pausing removes the dimming but keeps the position', async ({ page }) => {
@@ -90,24 +96,24 @@ test.describe('Synced lyrics', () => {
 
   test('clicking a time button seeks the video and starts playback', async ({ page }) => {
     await openWithFakePlayer(page, LYRICS.en);
-    await page.locator('.lyrics-time').nth(3).click();
-    expect(await page.evaluate(() => /** @type {any} */ (window).__player.t)).toBe(81);
+    await page.locator('.lyrics-time').nth(4).click();
+    expect(await page.evaluate(() => /** @type {any} */ (window).__player.t)).toBe(77);
     await expect(page.locator('.entry-lyrics')).toHaveClass(/is-playing/);
-    await expect(page.locator('.lyrics-stanza').nth(3)).toHaveClass(/is-current/);
+    await expect(page.locator('.lyrics-stanza').nth(4)).toHaveClass(/is-current/);
   });
 
   test('time buttons work with the keyboard', async ({ page }) => {
     await openWithFakePlayer(page, LYRICS.de);
     await page.locator('.lyrics-time').nth(1).focus();
     await page.keyboard.press('Enter');
-    expect(await page.evaluate(() => /** @type {any} */ (window).__player.t)).toBe(25);
+    expect(await page.evaluate(() => /** @type {any} */ (window).__player.t)).toBe(19);
   });
 
   test('works together with the original/translation view', async ({ page }) => {
     await openWithFakePlayer(page, LYRICS.de);
     await page.locator('.lyrics-toggle').click();
     await playAt(page, 100);
-    const stanza = page.locator('.lyrics-stanza').nth(4);
+    const stanza = page.locator('.lyrics-stanza').nth(5);
     await expect(stanza).toHaveClass(/is-current/);
     await expect(stanza.locator('.lyrics-original')).toBeVisible();
   });

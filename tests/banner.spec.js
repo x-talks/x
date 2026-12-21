@@ -148,7 +148,7 @@ test.describe('Full-size lightbox', () => {
     expect(fit && fit.width <= 1280 && fit.height <= 720).toBe(true);
     await shown(page).click();
     await expect(dialog(page)).not.toHaveClass(/fit/);
-    expect((await shown(page).boundingBox())?.width).toBeGreaterThan(3000);
+    await expect.poll(async () => (await shown(page).boundingBox())?.width).toBeGreaterThan(3000); // layout follows the class change
   });
 
   test('can be clicked away: Escape, the close button, and the empty area around the picture', async ({ page }) => {
