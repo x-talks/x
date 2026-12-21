@@ -42,6 +42,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - The logo and the name "mr.sgsz" are links to the language's home page (already on the home page they reset the view without reloading). Tests: `tests/brand.spec.js`.
 - Header: logo | name + rubric toggle with the section links directly underneath (left-aligned) | tools top-right (language menu, style menu, dark mode). Language and style are `.menu` dropdowns (one open at a time, Esc/outside click closes, focus returns); styles are Editorial / Swiss / Magazine. No hamburger: section links wrap under the rubric on phones.
 - An entry page shows the rubric of its entry (`modes.js` syncs and remembers it), so arriving from another rubric (e.g. Latest) never shows the wrong rubric or links. Tests: `tests/journeys.spec.js` — add a journey test whenever a new way of arriving on a page is added.
+- Home page order: welcome section (tagline + one tile per rubric: picture, title, sentence; `tiles:` in `data/structure.yaml`, texts `tagline` / `tile_<rubric>` in i18n) → Latest list (both in the `top` block of `index.html`) → banner with caption → sections of the chosen rubric. A tile opens its rubric and scrolls to it (`openRubric` in `modes.js`); the welcome section hides while a single section is shown. Tests: `tests/landing.spec.js`. Big pictures (incl. `profile.png`) live in `assets/images/` so Hugo can resize them.
 - Findability: entry titles in lists link to the entry's own page (`entry-title.html`; plain text on the page itself); choosing a section scrolls it into view (the banner and Latest list push content down). Tests: `tests/findability.spec.js`.
 - Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
@@ -49,7 +50,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ## Commands
 - Dev: `hugo server -p 1313 --baseURL http://localhost:1313/x/`
 - Build check: `hugo --minify -d /tmp/out` (must be warning-free)
-- Tests: `npm test` (starts its own Hugo server; stop any `hugo server` on :1313 first, it would be reused with stale content)
+- Tests: `npm test` (starts its own Hugo server, rendered in memory so a stale `public/` can never be served; stop any `hugo server` on :1313 first, it would be reused with stale content)
 - Live check: `BASE_URL=https://x-talks.github.io/x/ npm test` — run after every deploy
 
 ## Code Conventions

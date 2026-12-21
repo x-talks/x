@@ -36,3 +36,10 @@ banners:
   tech:       {file: solvay-1927.jpg,       focus: "50% 22%"}
   philosophy: {file: school-of-athens.jpg,  focus: "50% 38%"}
   art:        {file: miro-wall.jpg,         focus: "50% 50%"}
+
+# the four tiles of the welcome section (one per rubric); focus = visible part of the cropped picture
+tiles:
+  tech:       {file: solvay-1927.jpg,      focus: "50% 22%"}
+  philosophy: {file: school-of-athens.jpg, focus: "50% 38%"}
+  art:        {file: miro-wall.jpg,        focus: "50% 50%"}
+  about:      {file: profile.png,          focus: "50% 30%"}

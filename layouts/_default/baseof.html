@@ -71,6 +71,8 @@
   </div>
 </header>
 
+{{ block "top" . }}{{ end }}
+
 {{ if .IsHome }}
 <div id="rubric-banner" hidden>
   {{ range $rubric, $banner := hugo.Data.structure.banners }}

@@ -1,4 +1,22 @@
-{{ define "main" }}
+{{ define "top" }}
+<div class="page-width">
+{{ $tiles := hugo.Data.structure.tiles }}
+<section id="welcome" aria-label="{{ i18n "welcome" }}">
+  <p class="welcome-tagline">{{ i18n "tagline" }}</p>
+  <ul class="tiles">
+    {{ range $rubric := hugo.Data.structure.rubrics }}
+    {{ $tile := index $tiles $rubric }}
+    {{ with resources.Get (printf "images/%s" $tile.file) }}
+    {{ $img := .Resize "640x webp q70" }}
+    <li><button type="button" class="tile" data-rubric="{{ $rubric }}" aria-pressed="false">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async" style="object-position: {{ $tile.focus }}">
+      <span class="tile-title">{{ i18n (printf "rubric_%s" $rubric) }}</span>
+      <span class="tile-text">{{ i18n (printf "tile_%s" $rubric) }}</span>
+    </button></li>
+    {{ end }}
+    {{ end }}
+  </ul>
+</section>
 
 {{ $ids := slice }}{{ range hugo.Data.structure.sections }}{{ $ids = $ids | append .id }}{{ end }}
 {{ $latest := first 3 (sort (where site.RegularPages "Section" "in" $ids) "Date" "desc") }}
@@ -12,6 +30,10 @@
   </ul>
 </section>
 {{ end }}
+</div>
+{{ end }}
+
+{{ define "main" }}
 
 {{ range hugo.Data.structure.sections }}
 {{ $section := . }}
@@ -51,7 +73,7 @@
     <div class="entry-cols">
       <div class="entry-body">{{ .Content }}</div>
       <div class="entry-aside">
-        <img src="/x/resource/image/profile.png" alt="Master Profile" class="profile-image">
+        {{ with resources.Get "images/profile.png" }}{{ $p := .Resize "800x webp q82" }}<img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="Master Profile" class="profile-image" loading="lazy">{{ end }}
       </div>
     </div>
   </div>

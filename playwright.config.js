@@ -12,7 +12,7 @@ module.exports = defineConfig({
     headless: true,
   },
   webServer: process.env.BASE_URL ? undefined : {
-    command: 'hugo server -p 1313 --disableLiveReload --appendPort=false --baseURL http://localhost:1313/x/',
+    command: 'hugo server -p 1313 --renderToMemory --disableLiveReload --appendPort=false --baseURL http://localhost:1313/x/',
     url: 'http://localhost:1313/x/',
     reuseExistingServer: !process.env.CI,
     timeout: 60000,

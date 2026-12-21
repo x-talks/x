@@ -1,0 +1,172 @@
+// @ts-check
+/**
+ * The welcome section of the home page: tagline and one tile per rubric
+ */
+const { test, expect } = require('@playwright/test');
+const { BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
+
+const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
+const TEXT = {
+  de: { tagline: 'Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte, Tanz', 'Wer hinter mr.sgsz steckt'] },
+  en: { tagline: 'Technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics, dance', 'Who is behind mr.sgsz'] },
+  tr: { tagline: 'Teknoloji, felsefe ve sanat', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik, şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
+};
+const tile = (page, rubric) => page.locator(`.tile[data-rubric="${rubric}"]`);
+const top = async locator => /** @type {number} */ ((await locator.boundingBox())?.y);
+
+test.describe('Content of the welcome section', () => {
+  for (const lang of ['de', 'en', 'tr']) {
+    test(`${lang}: tagline and four tiles with title, one sentence and a picture`, async ({ page }) => {
+      await open(page, LANGS[lang], { introSeen: true });
+      await expect(page.locator('.welcome-tagline')).toContainText(TEXT[lang].tagline);
+      await expect(page.locator('.tile')).toHaveCount(4);
+      await expect(page.locator('.tile .tile-title')).toHaveText(TEXT[lang].titles);
+      for (const [i, rubric] of RUBRICS.entries()) {
+        await expect(tile(page, rubric).locator('.tile-text')).toContainText(TEXT[lang].tile[i]);
+        await expect.poll(() => tile(page, rubric).locator('img').evaluate(el => /** @type {HTMLImageElement} */ (el).complete && /** @type {HTMLImageElement} */ (el).naturalWidth), { timeout: 20000 }).toBeGreaterThan(0);
+      }
+    });
+  }
+
+  test('the tiles are real buttons, in the same order as the rubric toggle', async ({ page }) => {
+    await open(page, LANGS.de, { introSeen: true });
+    const order = await page.locator('.tile').evaluateAll(els => els.map(e => e.getAttribute('data-rubric')));
+    expect(order).toEqual(RUBRICS);
+    expect(await page.locator('.tile').first().evaluate(el => el.tagName)).toBe('BUTTON');
+  });
+
+  test('the pictures are small files (each under 100 KB) and decorative', async ({ page, request }) => {
+    await open(page, LANGS.en, { introSeen: true });
+    const sources = await page.locator('.tile img').evaluateAll(imgs => imgs.map(i => /** @type {HTMLImageElement} */ (i).src));
+    expect(sources).toHaveLength(4);
+    for (const src of sources) expect((await (await request.get(src)).body()).length, src).toBeLessThan(100 * 1024);
+    await expect(page.locator('.tile img').first()).toHaveAttribute('alt', '');
+  });
+
+  test('the About Me picture is now a small WebP instead of the 536 KB original', async ({ page, request }) => {
+    await open(page, LANGS.de, { mode: 'about', introSeen: true });
+    const src = String(await page.locator('#about-section .profile-image').getAttribute('src'));
+    expect(src).toMatch(/\.webp$/);
+    expect((await (await request.get(new URL(src, page.url()).toString())).body()).length).toBeLessThan(100 * 1024);
+    expect((await request.get(BASE + 'resource/image/profile.png')).status()).toBe(404);
+  });
+});
+
+test.describe('Where it sits on the page', () => {
+  test('order: tagline, tiles, Latest list, then the banner and the rubric', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    const ys = [await top(page.locator('.welcome-tagline')), await top(page.locator('.tiles')), await top(page.locator('#latest')),
+      await top(page.locator('.banner-item:visible')), await top(page.locator('#youtube-section'))];
+    expect([...ys].sort((a, b) => a - b)).toEqual(ys);
+  });
+
+  test('the welcome section is visible without scrolling on a laptop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await open(page, LANGS.en, { introSeen: true });
+    await expect(page.locator('.welcome-tagline')).toBeInViewport();
+    await expect(page.locator('.tile').first().locator('.tile-title')).toBeInViewport();
+  });
+
+  test('it exists only on the home page', async ({ page }) => {
+    for (const url of [LYRICS.de, BASE + 'youtube/ah-be-gulum/', BASE + 'blog/']) {
+      await open(page, url, { introSeen: true });
+      await expect(page.locator('#welcome')).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('Using the tiles', () => {
+  for (const rubric of RUBRICS) {
+    test(`a click on the ${rubric} tile opens that rubric and brings its content into view`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await open(page, LANGS.de, { mode: rubric === 'tech' ? 'art' : 'tech', introSeen: true });
+      await tile(page, rubric).click();
+      await expect(page.locator(`#mode-${rubric}`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(tile(page, rubric)).toHaveAttribute('aria-pressed', 'true');
+      expect(await page.evaluate(() => localStorage.getItem('mode'))).toBe(rubric);
+      if (rubric === 'about') {
+        await expect(page.locator('#about-section h2')).toBeInViewport(); // a short page cannot scroll any further
+      } else {
+        const banner = page.locator('.banner-item:visible');
+        await expect.poll(async () => Math.round(await top(banner))).toBeLessThan(200);
+        await expect.poll(async () => Math.round(await top(banner))).toBeGreaterThanOrEqual(-5);
+      }
+    });
+  }
+
+  test('exactly one tile is active and it follows the rubric toggle in the header', async ({ page }) => {
+    await open(page, LANGS.de, { mode: 'tech', introSeen: true });
+    for (const rubric of RUBRICS) {
+      await page.locator(`#mode-${rubric}`).click();
+      await expect(page.locator('.tile.active')).toHaveCount(1);
+      await expect(tile(page, rubric)).toHaveClass(/active/);
+    }
+  });
+
+  test('the keyboard works: Tab to a tile, Enter opens the rubric', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'tech', introSeen: true });
+    await tile(page, 'art').focus();
+    expect(await tile(page, 'art').evaluate(el => getComputedStyle(el).outlineStyle)).not.toBe('none');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#lyrics-section')).toBeVisible();
+  });
+
+  test('the logo returns to the welcome section at the top', async ({ page }) => {
+    await open(page, LANGS.de, { mode: 'tech', introSeen: true });
+    await tile(page, 'art').click();
+    await page.locator('header h1 a').click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
+    await expect(page.locator('.welcome-tagline')).toBeInViewport();
+  });
+
+  test('it hides while a single section is shown and comes back with "All"', async ({ page }) => {
+    await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    await page.evaluate(() => showCategory('dance'));
+    await expect(page.locator('#welcome')).toBeHidden();
+    await page.evaluate(() => showCategory('all'));
+    await expect(page.locator('#welcome')).toBeVisible();
+  });
+
+  test('it stays when the rubric is ABOUT ME (the tiles are the way to the other rubrics)', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'about', introSeen: true });
+    await expect(page.locator('#welcome')).toBeVisible();
+    await tile(page, 'philosophy').click();
+    await expect(page.locator('#blog-section')).toBeVisible();
+  });
+
+  test('switching the language keeps the chosen rubric active in the tiles', async ({ page }) => {
+    await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    await switchLanguage(page, 'tr');
+    await expect(tile(page, 'art')).toHaveClass(/active/);
+    await expect(page.locator('.tile .tile-title').nth(2)).toHaveText('SANAT');
+  });
+});
+
+test.describe('On every screen', () => {
+  for (const [name, width, height, columns] of [['phone', 390, 844, 2], ['small phone', 320, 568, 2], ['tablet', 768, 1024, 4], ['desktop', 1280, 720, 4]]) {
+    test(`${name}: ${columns} columns, nothing cut off, no sideways scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, LANGS.tr, { introSeen: true });
+      const xs = await page.locator('.tile').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().x)));
+      expect(new Set(xs).size, 'columns').toBe(columns);
+      for (const t of await page.locator('.tile').all()) {
+        const b = /** @type {{x:number,width:number}} */ (await t.boundingBox());
+        expect(b.x).toBeGreaterThanOrEqual(0);
+        expect(b.x + b.width).toBeLessThanOrEqual(width + 0.5);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    });
+  }
+
+  test('works in dark mode and all three styles', async ({ page }) => {
+    await open(page, LANGS.en, { introSeen: true, dark: true });
+    for (const style of ['swiss', 'magazine', 'editorial']) {
+      await page.evaluate(s => setTheme(s), style);
+      await expect(page.locator('.tile').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    }
+    expect(await page.locator('.tile').first().evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
+  });
+});
