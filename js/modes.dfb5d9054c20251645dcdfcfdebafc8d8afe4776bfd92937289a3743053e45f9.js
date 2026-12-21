@@ -8,7 +8,15 @@ function isHome() {
   return document.querySelector('.category') !== null;
 }
 
+// The home page has two views: "landing" (heading and tiles only) and "rubric" (a rubric is open).
+// Opening the site or reloading starts on the landing view; moving around inside the site keeps the view.
+function setView(view) {
+  sessionStorage.setItem('view', view);
+  document.body.classList.toggle('view-landing', view === 'landing');
+}
+
 function goHome(hash) {
+  sessionStorage.setItem('view', 'rubric'); // a rubric or section was chosen on another page
   location.href = document.body.dataset.home + (hash ? '#' + hash : '');
 }
 
@@ -53,6 +61,7 @@ function selectMode(mode) {
 
 // A tile of the welcome section: open that rubric and bring its content into view
 function openRubric(rubric) {
+  setView('rubric');
   switchMode(rubric);
   const banner = document.getElementById('rubric-banner');
   const target = banner && !banner.hidden ? banner : Array.from(document.querySelectorAll('.category')).find(s => s.style.display !== 'none');
@@ -99,10 +108,12 @@ function switchMode(mode) {
   showCategory('all');
 }
 
-// The logo and the name lead to the home page; already there they reset the view instead of reloading
+// The logo and the name lead to the start page; already there they go back to it without reloading
 document.querySelectorAll('.brand-link').forEach(link => link.addEventListener('click', event => {
+  sessionStorage.setItem('view', 'landing');
   if (!isHome()) return;
   event.preventDefault();
+  setView('landing');
   showCategory('all');
   history.replaceState(null, '', location.pathname);
   scrollTo({ top: 0, behavior: scrollBehavior() });
@@ -115,4 +126,11 @@ const pageEntries = document.querySelectorAll('.entry[data-mode]');
 const entryMode = !isHome() && pageEntries.length === 1 ? pageEntries[0].dataset.mode : null;
 switchMode(entryMode || currentMode());
 const initialSection = location.hash.slice(1);
-if (initialSection && document.getElementById(initialSection + '-section')) showCategory(initialSection);
+const sectionInAddress = initialSection && document.getElementById(initialSection + '-section');
+
+if (isHome()) {
+  const newVisit = !shouldSkipIntro(); // same rule as the intro: a new visit or a reload
+  setView(sectionInAddress ? 'rubric' : newVisit ? 'landing' : (sessionStorage.getItem('view') || 'landing'));
+}
+// only after the view is set: a hidden section cannot be scrolled to
+if (sectionInAddress) showCategory(initialSection);
