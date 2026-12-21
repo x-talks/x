@@ -56,9 +56,9 @@ function switchMode(mode) {
 
   const banner = document.getElementById('rubric-banner');
   if (banner) {
-    const items = Array.from(banner.querySelectorAll('.banner-item'));
-    items.forEach(item => { item.hidden = !inRubric(item, 'rubrics', mode); });
-    banner.hidden = items.every(item => item.hidden);
+    const frames = Array.from(banner.querySelectorAll('.banner-frame'));
+    frames.forEach(frame => { frame.hidden = !inRubric(frame, 'rubrics', mode); });
+    banner.hidden = frames.every(frame => frame.hidden);
   }
 
   if (!isHome()) return;

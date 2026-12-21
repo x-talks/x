@@ -77,16 +77,22 @@
   {{ with resources.Get (printf "images/%s" $banner.file) }}
   {{ $small := cond (gt .Width 1600) (.Resize "1600x webp q70") (.Process "webp q70") }}
   {{ $full := .Process "webp q85" }}
-  <button type="button" class="banner-item" data-rubrics="{{ $rubric }}" data-full="{{ $full.RelPermalink }}" data-title="{{ $banner.title }}" aria-label="{{ i18n "enlarge" }}: {{ $banner.title }}" hidden>
-    <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="lazy" decoding="async" style="object-position: {{ $banner.focus }}">
-    <span class="banner-hint" aria-hidden="true">⤢ {{ i18n "enlarge" }}</span>
-  </button>
+  {{ $title := i18n (printf "banner_%s_title" $rubric) }}
+  {{ $text := i18n (printf "banner_%s_text" $rubric) }}
+  <figure class="banner-frame" data-rubrics="{{ $rubric }}" hidden>
+    <button type="button" class="banner-item" data-full="{{ $full.RelPermalink }}" data-title="{{ $title }}" data-text="{{ $text }}" aria-label="{{ i18n "enlarge" }}: {{ $title }}">
+      <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="lazy" decoding="async" style="object-position: {{ $banner.focus }}">
+      <span class="banner-hint" aria-hidden="true">⤢ {{ i18n "enlarge" }}</span>
+    </button>
+    <figcaption class="banner-caption"><strong>{{ $title }}</strong> {{ $text }}</figcaption>
+  </figure>
   {{ end }}
   {{ end }}
 </div>
 <dialog id="banner-lightbox" aria-label="{{ i18n "enlarge" }}">
   <button type="button" class="lightbox-close" aria-label="{{ i18n "close" }}">✕</button>
   <div class="lightbox-scroll"><img alt="" decoding="async"></div>
+  <p class="lightbox-caption"><strong></strong> <span></span></p>
 </dialog>
 {{ end }}
 

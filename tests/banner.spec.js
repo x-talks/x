@@ -10,9 +10,15 @@ test.describe.configure({ timeout: 45_000 });
 const PICTURE_WAIT = { timeout: 20_000 };
 
 const BANNERS = {
-  tech:       { title: 'Solvay Conference, 1927',       natural: [3178, 2249] },
-  philosophy: { title: 'Raphael, The School of Athens', natural: [3697, 2414] },
-  art:        { title: 'Joan Miró, wall mosaic',        natural: [1493, 640] },
+  tech:       { natural: [3178, 2249] },
+  philosophy: { natural: [3697, 2414] },
+  art:        { natural: [1493, 640] },
+};
+// caption title and a word that must appear in the explanation, per language
+const CAPTIONS = {
+  en: { tech: ['The Solvay Conference, Brussels 1927', 'Einstein'], philosophy: ['The School of Athens, Raphael (1509–1511)', 'Plato'], art: ['Joan Miró, wall mosaic', 'music and dance'] },
+  de: { tech: ['Die Solvay-Konferenz, Brüssel 1927', 'Einstein'], philosophy: ['Die Schule von Athen, Raffael (1509–1511)', 'Platon'], art: ['Joan Miró, Wandmosaik', 'Musik und Tanz'] },
+  tr: { tech: ['Solvay Konferansı, Brüksel 1927', 'Einstein'], philosophy: ['Atina Okulu, Rafael (1509–1511)', 'Platon'], art: ['Joan Miró, duvar mozaiği', 'müzik ve dans'] },
 };
 const item = page => page.locator('.banner-item:visible');
 
@@ -29,7 +35,7 @@ test.describe('Rubric banner', () => {
     test(`${mode}: shows its own picture as a labelled button`, async ({ page }) => {
       await open(page, LANGS.en, { mode, introSeen: true });
       await expect(item(page)).toHaveCount(1);
-      await expect(item(page)).toHaveAttribute('aria-label', `Click to enlarge: ${info.title}`);
+      await expect(item(page)).toHaveAttribute('aria-label', `Click to enlarge: ${CAPTIONS.en[mode][0]}`);
       await expect(page.locator('.banner-item:visible img')).toHaveAttribute('alt', '');
       await expect.poll(() => item(page).locator('img').evaluate(i => /** @type {HTMLImageElement} */ (i).complete && /** @type {HTMLImageElement} */ (i).naturalWidth), PICTURE_WAIT).toBeGreaterThan(0);
     });
@@ -45,7 +51,7 @@ test.describe('Rubric banner', () => {
     for (const [mode, info] of Object.entries(BANNERS)) {
       await page.evaluate(m => switchMode(m), mode);
       await expect(item(page)).toHaveCount(1);
-      await expect(item(page)).toHaveAttribute('data-title', info.title);
+      await expect(item(page)).toHaveAttribute('data-title', CAPTIONS.de[mode][0]);
     }
   });
 
@@ -102,6 +108,82 @@ test.describe('Rubric banner', () => {
     await expect(page.locator('#rubric-banner')).toHaveCount(0);
     await expect(page.locator('#banner-lightbox')).toHaveCount(0);
     await expect(page.locator('script[src*="/js/lightbox."]')).toHaveCount(0);
+  });
+});
+
+test.describe('Picture captions', () => {
+  const frame = page => page.locator('.banner-frame:visible');
+
+  for (const lang of ['en', 'de', 'tr']) {
+    test(`${lang}: every picture has a visible caption with its title and what it is about, no click needed`, async ({ page }) => {
+      await open(page, LANGS[lang], { mode: 'tech', introSeen: true });
+      for (const [mode, [title, keyword]] of Object.entries(CAPTIONS[lang])) {
+        await page.evaluate(m => switchMode(m), mode);
+        const caption = frame(page).locator('.banner-caption');
+        await expect(caption).toBeVisible();
+        await expect(caption.locator('strong')).toHaveText(title);
+        await expect(caption).toContainText(keyword);
+        expect((await caption.innerText()).length, `${lang}/${mode} explanation`).toBeGreaterThan(120);
+      }
+    });
+  }
+
+  test('only the caption of the active rubric is shown, and it sits below its picture', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
+    await expect(page.locator('.banner-caption:visible')).toHaveCount(1);
+    const picture = await item(page).boundingBox();
+    const caption = await page.locator('.banner-caption:visible').boundingBox();
+    expect(picture && caption && caption.y >= picture.y + picture.height - 1).toBe(true);
+    expect(picture && caption && caption.y - (picture.y + picture.height) < 40).toBe(true);
+  });
+
+  test('about me shows no caption', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'about', introSeen: true });
+    await expect(page.locator('.banner-caption:visible')).toHaveCount(0);
+  });
+
+  test('captions are readable on a small phone without overflow', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 320, height: 568 } });
+    const page = await ctx.newPage();
+    for (const mode of Object.keys(BANNERS)) {
+      await open(page, LANGS.tr, { mode, introSeen: true });
+      await page.evaluate(m => switchMode(m), mode);
+      const caption = await page.locator('.banner-caption:visible').boundingBox();
+      expect(caption && caption.x >= 0 && caption.x + caption.width <= 320, mode).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), mode).toBe(false);
+    }
+    await ctx.close();
+  });
+
+  test('the same caption appears in the full-screen view without covering the click-to-close behaviour', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await open(page, LANGS.de, { mode: 'philosophy', introSeen: true });
+    await item(page).click();
+    const caption = page.locator('.lightbox-caption');
+    await expect(caption.locator('strong')).toHaveText(CAPTIONS.de.philosophy[0]);
+    await expect(caption.locator('span')).toContainText('Platon');
+    expect(await caption.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+    await page.mouse.click(640, 700); // on the caption area: still closes
+    await expect(page.locator('#banner-lightbox')).not.toHaveAttribute('open', '');
+  });
+
+  test('on a phone in landscape the full-screen view keeps the picture and shows only the title', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
+    await item(page).click();
+    await expect(page.locator('.lightbox-caption strong')).toBeVisible();
+    await expect(page.locator('.lightbox-caption span')).toBeHidden();
+  });
+
+  test('the caption of the next picture replaces the previous one in the full-screen view', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'tech', introSeen: true });
+    await item(page).click();
+    await expect(page.locator('.lightbox-caption strong')).toHaveText(CAPTIONS.en.tech[0]);
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => switchMode('art'));
+    await item(page).click();
+    await expect(page.locator('.lightbox-caption strong')).toHaveText(CAPTIONS.en.art[0]);
   });
 });
 
@@ -162,7 +244,7 @@ test.describe('Lightbox fits the screen', () => {
   test('it is the sharp full-resolution file, not the small banner picture', async ({ page }) => {
     for (const [mode, info] of Object.entries(BANNERS)) {
       await openLightbox(page, mode);
-      await expect(shown(page)).toHaveAttribute('alt', info.title);
+      await expect(shown(page)).toHaveAttribute('alt', CAPTIONS.en[mode][0]);
       expect(await shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).naturalHeight)).toBe(info.natural[1]);
       await page.keyboard.press('Escape');
     }
