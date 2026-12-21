@@ -28,11 +28,15 @@ function showCategory(category) {
   const latest = document.getElementById('latest');
   if (latest) latest.hidden = category !== 'all' || mode === 'about';
 
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.hidden = category !== 'all';
+
   const chosen = document.getElementById(category + '-section');
-  if (chosen) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    chosen.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
-  }
+  if (chosen) chosen.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+}
+
+function scrollBehavior() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 }
 
 function toggleSection(h) {
@@ -47,8 +51,21 @@ function selectMode(mode) {
   goHome();
 }
 
+// A tile of the welcome section: open that rubric and bring its content into view
+function openRubric(rubric) {
+  switchMode(rubric);
+  const banner = document.getElementById('rubric-banner');
+  const target = banner && !banner.hidden ? banner : Array.from(document.querySelectorAll('.category')).find(s => s.style.display !== 'none');
+  if (target) target.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+}
+
 function switchMode(mode) {
   localStorage.setItem('mode', mode);
+
+  document.querySelectorAll('.tile').forEach(tile => {
+    tile.classList.toggle('active', tile.dataset.rubric === mode);
+    tile.setAttribute('aria-pressed', String(tile.dataset.rubric === mode));
+  });
 
   document.querySelectorAll('.mode-label').forEach(label =>
     {
@@ -88,8 +105,10 @@ document.querySelectorAll('.brand-link').forEach(link => link.addEventListener('
   event.preventDefault();
   showCategory('all');
   history.replaceState(null, '', location.pathname);
-  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  scrollTo({ top: 0, behavior: scrollBehavior() });
 }));
+
+document.querySelectorAll('.tile').forEach(tile => tile.addEventListener('click', () => openRubric(tile.dataset.rubric)));
 
 // An entry page belongs to one rubric: show that rubric (and remember it), whatever was selected before
 const pageEntries = document.querySelectorAll('.entry[data-mode]');
