@@ -7,8 +7,8 @@ const { BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
 
 const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 const TEXT = {
-  de: { tagline: 'Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte, Tanz', 'Wer hinter mr.sgsz steckt'] },
-  en: { tagline: 'Technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics, dance', 'Who is behind mr.sgsz'] },
+  de: { tagline: 'Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte und Tanz', 'Wer hinter mr.sgsz steckt'] },
+  en: { tagline: 'Technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics and dance', 'Who is behind mr.sgsz'] },
   tr: { tagline: 'Teknoloji, felsefe ve sanat', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik, şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
 };
 const tile = (page, rubric) => page.locator(`.tile[data-rubric="${rubric}"]`);
