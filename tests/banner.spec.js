@@ -105,23 +105,86 @@ test.describe('Rubric banner', () => {
   });
 });
 
-test.describe('Full-size lightbox', () => {
+test.describe('Lightbox fits the screen', () => {
   const dialog = page => page.locator('#banner-lightbox');
   const shown = page => dialog(page).locator('img');
+  const VIEWPORTS = [
+    ['desktop', 1280, 720], ['large 4K screen', 2560, 1440], ['tablet portrait', 768, 1024],
+    ['tablet landscape', 1024, 768], ['phone portrait', 390, 844], ['phone landscape', 844, 390], ['small phone', 320, 568],
+  ];
 
-  test('click opens the picture at its original size', async ({ page }) => {
-    await open(page, LANGS.en, { mode: 'tech', introSeen: true });
+  /** Where the picture is actually drawn (object-fit: contain inside the image box) and how big the screen is. */
+  const drawn = page => shown(page).evaluate(img => {
+    const el = /** @type {HTMLImageElement} */ (img);
+    const box = el.getBoundingClientRect();
+    const scale = Math.min(box.width / el.naturalWidth, box.height / el.naturalHeight);
+    const width = el.naturalWidth * scale;
+    const height = el.naturalHeight * scale;
+    return { left: box.left + (box.width - width) / 2, top: box.top + (box.height - height) / 2, width, height,
+      vw: window.innerWidth, vh: window.innerHeight, ratio: el.naturalWidth / el.naturalHeight };
+  });
+
+  /** Opens the banner of a rubric and waits until the sharp, full-resolution picture is there. */
+  async function openLightbox(page, mode) {
+    await open(page, LANGS.en, { mode, introSeen: true });
+    await page.evaluate(m => switchMode(m), mode); // the stored rubric of an earlier call must not decide which picture opens
+    await item(page).click();
+    await expect(dialog(page)).toHaveAttribute('open', '');
+    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete && /** @type {HTMLImageElement} */ (i).naturalWidth), PICTURE_WAIT).toBe(BANNERS[mode].natural[0]);
+  }
+
+  /** The picture is completely on screen, as large as the screen allows, undistorted, with nothing to scroll. */
+  async function expectFitsScreen(page, label) {
+    const d = await drawn(page);
+    expect(d.left, `${label} left`).toBeGreaterThanOrEqual(-0.5);
+    expect(d.top, `${label} top`).toBeGreaterThanOrEqual(-0.5);
+    expect(d.left + d.width, `${label} right`).toBeLessThanOrEqual(d.vw + 0.5);
+    expect(d.top + d.height, `${label} bottom`).toBeLessThanOrEqual(d.vh + 0.5);
+    expect(Math.max(d.width / d.vw, d.height / d.vh), `${label} uses the screen`).toBeGreaterThanOrEqual(0.985);
+    expect(Math.abs(d.width / d.height - d.ratio), `${label} aspect ratio`).toBeLessThan(0.01);
+    const scrolls = await dialog(page).evaluate(el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+    expect(scrolls, `${label} needs scrolling`).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  }
+
+  for (const [name, width, height] of VIEWPORTS) {
+    test(`${name} (${width}x${height}): every picture opens complete on the whole screen, no scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const mode of Object.keys(BANNERS)) {
+        await openLightbox(page, mode);
+        await expectFitsScreen(page, `${name}/${mode}`);
+        await page.keyboard.press('Escape');
+        await expect(dialog(page)).not.toHaveAttribute('open', '');
+      }
+    });
+  }
+
+  test('it is the sharp full-resolution file, not the small banner picture', async ({ page }) => {
     for (const [mode, info] of Object.entries(BANNERS)) {
-      await page.evaluate(m => switchMode(m), mode);
-      await item(page).click();
-      await expect(dialog(page)).toHaveAttribute('open', '');
+      await openLightbox(page, mode);
       await expect(shown(page)).toHaveAttribute('alt', info.title);
-      await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth), { message: mode, ...PICTURE_WAIT }).toBe(info.natural[0]);
-      const box = await shown(page).boundingBox();
-      expect(box && Math.round(box.width), `${mode} width`).toBe(info.natural[0]);
-      expect(box && Math.round(box.height), `${mode} height`).toBe(info.natural[1]);
+      expect(await shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).naturalHeight)).toBe(info.natural[1]);
       await page.keyboard.press('Escape');
     }
+  });
+
+  test('turning the phone or resizing the window keeps the picture fitted', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openLightbox(page, 'philosophy');
+    await expectFitsScreen(page, 'portrait');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect.poll(async () => (await drawn(page)).vw).toBe(844);
+    await expectFitsScreen(page, 'landscape');
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await expect.poll(async () => (await drawn(page)).vw).toBe(1920);
+    await expectFitsScreen(page, 'desktop');
+  });
+
+  test('a small picture is enlarged to use a big screen', async ({ page }) => {
+    await page.setViewportSize({ width: 2560, height: 1440 });
+    await openLightbox(page, 'art'); // 1493 x 640 original
+    const d = await drawn(page);
+    expect(d.width).toBeGreaterThan(2500);
   });
 
   test('the big file is only requested after the click', async ({ page }) => {
@@ -136,29 +199,18 @@ test.describe('Full-size lightbox', () => {
   });
 
   test('the picture keeps its colours in the lightbox', async ({ page }) => {
-    await open(page, LANGS.en, { mode: 'art', introSeen: true });
-    await item(page).click();
+    await openLightbox(page, 'art');
     expect(await shown(page).evaluate(i => getComputedStyle(i).filter)).toBe('none');
   });
 
-  test('clicking the picture toggles between original size and fit to screen', async ({ page }) => {
+  test('a click anywhere closes it: on the picture, on the edge, on the close button, or Escape', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await open(page, LANGS.en, { mode: 'philosophy', introSeen: true });
-    await item(page).click();
-    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete), PICTURE_WAIT).toBe(true);
+    await openLightbox(page, 'art');
     await shown(page).click();
-    await expect(dialog(page)).toHaveClass(/fit/);
-    const fit = await shown(page).boundingBox();
-    expect(fit && fit.width <= 1280 && fit.height <= 720).toBe(true);
-    await shown(page).click();
-    await expect(dialog(page)).not.toHaveClass(/fit/);
-    await expect.poll(async () => (await shown(page).boundingBox())?.width, PICTURE_WAIT).toBeGreaterThan(3000); // layout follows the class change
-  });
+    await expect(dialog(page)).not.toHaveAttribute('open', '');
 
-  test('can be clicked away: Escape, the close button, and the empty area around the picture', async ({ page }) => {
-    await open(page, LANGS.de, { mode: 'art', introSeen: true });
     await item(page).click();
-    await page.keyboard.press('Escape');
+    await page.mouse.click(5, 5);
     await expect(dialog(page)).not.toHaveAttribute('open', '');
 
     await item(page).click();
@@ -166,8 +218,7 @@ test.describe('Full-size lightbox', () => {
     await expect(dialog(page)).not.toHaveAttribute('open', '');
 
     await item(page).click();
-    await shown(page).click(); // fit to screen leaves empty space above and below
-    await page.mouse.click(640, 6);
+    await page.keyboard.press('Escape');
     await expect(dialog(page)).not.toHaveAttribute('open', '');
   });
 
@@ -181,7 +232,7 @@ test.describe('Full-size lightbox', () => {
     await expect(shown(page)).not.toHaveAttribute('src'); // the browser fires `close` asynchronously
   });
 
-  test('the page behind does not scroll while the lightbox is open', async ({ page }) => {
+  test('the page behind does not scroll while it is open', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'art', introSeen: true });
     await item(page).click();
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
@@ -189,16 +240,9 @@ test.describe('Full-size lightbox', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
   });
 
-  test('on a phone a large picture can be panned and the close button stays reachable', async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const page = await ctx.newPage();
-    await open(page, LANGS.de, { mode: 'philosophy', introSeen: true });
-    await item(page).click();
-    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete), PICTURE_WAIT).toBe(true);
-    expect(await page.locator('.lightbox-scroll').evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  test('the close button stays reachable on a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await openLightbox(page, 'philosophy');
     await expect(page.locator('.lightbox-close')).toBeInViewport();
-    await page.locator('.lightbox-close').click();
-    await expect(dialog(page)).not.toHaveAttribute('open', '');
-    await ctx.close();
   });
 });
