@@ -1,6 +1,6 @@
 ---
 title: "Affettim seni"
-date: 2026-12-20
+date: 2026-12-02
 mode: art
 lyrics: affettim-seni
 subsection: videos

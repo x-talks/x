@@ -55,3 +55,5 @@ credit_video: Video
 play_from: "{{ .Time }} noktasından oynat"
 enlarge: Büyütmek için tıkla
 close: Kapat
+language: Dil
+style: Stil

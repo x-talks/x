@@ -55,3 +55,5 @@ credit_video: Video
 play_from: "Ab {{ .Time }} abspielen"
 enlarge: Zum Vergrößern klicken
 close: Schließen
+language: Sprache
+style: Stil

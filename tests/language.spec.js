@@ -149,7 +149,7 @@ test.describe('Translations are complete', () => {
   });
 
   test('dates use the page language', async ({ page }) => {
-    for (const [lang, date] of [['de', '7. Dezember 2026'], ['en', 'December 7, 2026'], ['tr', '7 Aralık 2026']]) {
+    for (const [lang, date] of [['de', '29. November 2026'], ['en', 'November 29, 2026'], ['tr', '29 Kasım 2026']]) {
       await open(page, LANGS[lang], { mode: 'art' });
       await expect(page.locator('#lyrics-section .entry-meta')).toContainText(date);
     }

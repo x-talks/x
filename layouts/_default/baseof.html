@@ -12,13 +12,6 @@
 
 <body class="intro-active" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
 
-<!-- THEME BAR -->
-<div id="theme-bar">
-  <button onclick="setTheme('editorial')" id="btn-editorial">Editorial</button>
-  <button onclick="setTheme('swiss')"     id="btn-swiss">E — Swiss</button>
-  <button onclick="setTheme('magazine')"  id="btn-magazine">H — Magazine</button>
-</div>
-
 <!-- INTRO -->
 <div id="intro-container">
   <img id="intro-bg"        src="/x/resource/image/intro-thumb.webp" alt="" aria-hidden="true" />
@@ -35,31 +28,46 @@
 
 <header>
   <img src="/x/resource/image/logo.png" alt="Master Logo" class="logo-placeholder">
-  <h1>mr.sgsz</h1>
-  <div id="mode-toggle" aria-label="{{ i18n "aria_mode_toggle" }}">
-    {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<button type="button" id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label" aria-pressed="false">{{ i18n (printf "rubric_%s" $r) }}</button>{{ end }}
+
+  <div class="header-main">
+    <h1>mr.sgsz</h1>
+    <div id="mode-toggle" aria-label="{{ i18n "aria_mode_toggle" }}">
+      {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<button type="button" id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label" aria-pressed="false">{{ i18n (printf "rubric_%s" $r) }}</button>{{ end }}
+    </div>
+    <nav aria-label="{{ i18n "aria_main_nav" }}">
+      <ul id="nav-list">
+        {{ range hugo.Data.structure.sections }}
+        <li data-rubrics="{{ delimit .rubrics " " }}"><a href="#" onclick="showCategory('{{ .id }}');return false;">{{ i18n (printf "sec_%s" .id) }}</a></li>
+        {{ end }}
+        <li><a href="#" onclick="showCategory('all');return false;">{{ i18n "nav_all" }}</a></li>
+      </ul>
+    </nav>
   </div>
 
-  <nav aria-label="{{ i18n "aria_main_nav" }}">
-    <button id="nav-toggle" aria-expanded="false" aria-controls="nav-list">&#9776;</button>
-    <ul id="nav-list" style="list-style:none;padding:0;margin:0;flex-wrap:wrap;gap:0.5rem 1.5rem;align-items:center;">
-      {{ range hugo.Data.structure.sections }}
-      <li data-rubrics="{{ delimit .rubrics " " }}"><a href="#" onclick="showCategory('{{ .id }}');closeNav();return false;">{{ i18n (printf "sec_%s" .id) }}</a></li>
-      {{ end }}
-      <li><a href="#" onclick="showCategory('all');closeNav();return false;">{{ i18n "nav_all" }}</a></li>
-    </ul>
-    <button id="dark-btn" aria-label="{{ i18n "aria_dark" }}" onclick="toggleDark()">☽</button>
-  </nav>
-
-  <!-- LANGUAGE SWITCHER -->
-  <div id="lang-switcher">
+  <div class="header-tools">
     {{ $page := . }}
-    {{ range hugo.Sites }}
-    {{ $lang := .Language.Lang }}
-    {{ $href := .Home.Permalink }}
-    {{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $href = .Permalink }}{{ end }}{{ end }}
-    <a href="{{ $href }}" hreflang="{{ $lang }}" lang="{{ $lang }}" class="lang-link{{ if eq $lang $page.Language.Lang }} active{{ end }}">{{ .Language.Label }}</a>
-    {{ end }}
+    <!-- LANGUAGE MENU -->
+    <div id="lang-switcher" class="menu">
+      <button type="button" id="lang-button" class="menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list" aria-label="{{ i18n "language" }}: {{ $page.Language.Label }}">{{ upper $page.Language.Lang }} ▾</button>
+      <ul id="lang-list" class="menu-list" hidden>
+        {{ range hugo.Sites }}
+        {{ $lang := .Language.Lang }}
+        {{ $href := .Home.Permalink }}
+        {{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $href = .Permalink }}{{ end }}{{ end }}
+        <li><a href="{{ $href }}" hreflang="{{ $lang }}" lang="{{ $lang }}" class="lang-link{{ if eq $lang $page.Language.Lang }} active{{ end }}"{{ if eq $lang $page.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <!-- STYLE MENU -->
+    <div id="style-menu" class="menu">
+      <button type="button" id="style-button" class="menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="style-list" aria-label="{{ i18n "style" }}">Editorial ▾</button>
+      <ul id="style-list" class="menu-list" hidden>
+        <li><button type="button" id="btn-editorial" data-style="editorial" onclick="setTheme('editorial')">Editorial</button></li>
+        <li><button type="button" id="btn-swiss" data-style="swiss" onclick="setTheme('swiss')">Swiss</button></li>
+        <li><button type="button" id="btn-magazine" data-style="magazine" onclick="setTheme('magazine')">Magazine</button></li>
+      </ul>
+    </div>
+    <button id="dark-btn" aria-label="{{ i18n "aria_dark" }}" onclick="toggleDark()">☽</button>
   </div>
 </header>
 
@@ -91,19 +99,5 @@
 <script src="{{ $modes.RelPermalink }}" integrity="{{ $modes.Data.Integrity }}"></script>
 {{ if .IsHome }}{{ $lightbox := resources.Get "js/lightbox.js" | fingerprint }}<script src="{{ $lightbox.RelPermalink }}" integrity="{{ $lightbox.Data.Integrity }}" defer></script>{{ end }}
 {{ if and .IsPage (eq .Section "lyrics") }}{{ $sync := resources.Get "js/lyrics-sync.js" | fingerprint }}<script src="{{ $sync.RelPermalink }}" integrity="{{ $sync.Data.Integrity }}" defer></script>{{ end }}
-<script>
-function setTheme(t) {
-  document.body.classList.remove('theme-swiss','theme-magazine');
-  if (t !== 'editorial') document.body.classList.add('theme-' + t);
-  localStorage.setItem('theme-style', t);
-  document.querySelectorAll('#theme-bar button').forEach(b => b.classList.remove('active'));
-  document.getElementById('btn-' + t).classList.add('active');
-  if (t === 'magazine' && typeof applyMagazineTitles === 'function') applyMagazineTitles();
-}
-(function(){
-  var t = localStorage.getItem('theme-style') || 'editorial';
-  setTheme(t);
-})();
-</script>
 </body>
 </html>

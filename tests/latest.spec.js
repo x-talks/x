@@ -28,7 +28,7 @@ test.describe('Latest strip', () => {
   test('each item names its rubric in the page language and its date is localized', async ({ page }) => {
     await open(page, LANGS.de);
     await expect(page.locator('#latest li').first().locator('.latest-rubric')).toHaveText('KUNST');
-    await expect(page.locator('#latest li').first().locator('time')).toHaveText('20.12.2026');
+    await expect(page.locator('#latest li').first().locator('time')).toHaveText('02.12.2026');
   });
 
   test('items link to the entry page and it opens', async ({ page }) => {

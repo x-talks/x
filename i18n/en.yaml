@@ -55,3 +55,5 @@ credit_video: Video
 play_from: "Play from {{ .Time }}"
 enlarge: Click to enlarge
 close: Close
+language: Language
+style: Style

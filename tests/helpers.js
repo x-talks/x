@@ -27,7 +27,8 @@ async function open(page, url, { mode = 'tech', dark = false, introSeen = false 
 
 /** Clicks a language link in the header and waits until the new language page is shown. */
 async function switchLanguage(page, lang) {
-  await page.click(`#lang-switcher a[hreflang="${lang}"]`);
+  await page.click('#lang-button'); // the languages live in a menu
+  await page.click(`#lang-list a[hreflang="${lang}"]`);
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await page.waitForLoadState('domcontentloaded');
 }
