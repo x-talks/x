@@ -14,7 +14,6 @@
   body.dark { background: #0d0d0d; color: #e8e8e8; }
   body.dark header { border-color: #333; }
   body.dark section h2 { border-color: #333; border-top-color: #e8e8e8; }
-  body.dark .entry-tag { border-color: #e8e8e8; }
   body.dark .entry-aside { border-color: #e8e8e8; }
   body.dark .entry-divider { background: #333; }
   body.dark article p { color: #bbb; }
@@ -155,13 +154,13 @@ body.dark .mode-slash { color: #333; }
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
     cursor: pointer;
-    font-size: clamp(0.85rem, 3vw, 1rem);
+    font-size: clamp(1rem, 3.4vw, 1.2rem);
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-weight: normal;
-    color: #888;
+    font-weight: bold;
+    color: #000;
   }
-  body.dark section h2 { border-color: #444; color: #666; }
+  body.dark section h2 { border-color: #444; color: #e8e8e8; }
 
   /* ── Entry structure ── */
   .entry { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid #ddd; }
@@ -170,9 +169,9 @@ body.dark .mode-slash { color: #333; }
   .entry-tag {
     font-family: monospace;
     font-size: 0.58rem;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    border-bottom: 2px solid #000;
+    color: #888;
     padding-bottom: 0.2rem;
     display: inline-block;
     margin-bottom: 0.75rem;
@@ -522,10 +521,11 @@ body.dark .mode-slash { color: #333; }
 
   body.theme-magazine section h2 {
     font-family: monospace;
-    font-weight: normal;
-    color: #888;
+    font-weight: bold;
+    color: #000;
     border-bottom: 1px solid #bbb;
   }
+  body.theme-magazine.dark section h2 { color: #e8e8e8; }
 
   /* First entry in each section = hero */
   body.theme-magazine .entry:first-of-type {
@@ -762,8 +762,8 @@ body.dark .article-teaser-desc { color: #bbb; }
 .entry-lyrics .entry-body p { white-space: pre-line; margin-bottom: 1.2rem; }
 .empty-note { font-family: monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: #aaa; margin: 0.5rem 0; }
 body.dark .empty-note { color: #555; }
-.sub-title { font-family: monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: normal; color: #888; margin: 1.4rem 0 0.8rem; }
-body.dark .sub-title { color: #666; }
+.sub-title { font-family: monospace; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: bold; color: #000; margin: 1.6rem 0 1rem; }
+body.dark .sub-title { color: #e8e8e8; }
 .category.collapsed > .block { display: none; }
 #mode-toggle { flex-wrap: wrap; }
 /* ── Header menus (language, style) ── */
@@ -836,11 +836,12 @@ body.dark .lyrics-player { background: #0d0d0d; }
 @supports (height: 100dvh) { #banner-lightbox { width: 100dvw; height: 100dvh; max-width: 100dvw; max-height: 100dvh; } } /* phones: ignore the browser's collapsing address bar */
 #banner-lightbox::backdrop { background: #000; }
 .lightbox-scroll { box-sizing: border-box; width: 100%; height: 100%; cursor: zoom-out; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-.lightbox-scroll img { display: block; width: 100%; height: 100%; object-fit: contain; } /* always fits the whole screen, any size or orientation */
+.lightbox-scroll img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05); } /* always fits the whole screen, any size or orientation */
 .lightbox-close { position: fixed; top: max(0.6rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); z-index: 2; font-size: 1.4rem; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.6); border: 1px solid #888; padding: 0.3rem 0.6rem; cursor: pointer; }
 .lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 body:has(#banner-lightbox[open]) { overflow: hidden; }
 /* ── Picture captions: what the picture is and why it matters ── */
+.banner-caption[hidden], .lightbox-caption[hidden] { display: none; }
 .banner-caption { max-width: 960px; margin: 0 auto; padding: 0.9rem clamp(1rem, 5vw, 2rem) 0.2rem; font-family: monospace; font-size: 0.72rem; line-height: 1.7; color: #555; }
 .banner-caption strong { display: block; margin-bottom: 0.15rem; font-size: 0.78rem; letter-spacing: 0.04em; color: #000; }
 body.dark .banner-caption { color: #aaa; }
@@ -882,7 +883,7 @@ body.view-landing #rubric-banner, body.view-landing .category { display: none !i
 .brand-logo:focus-visible { outline-offset: 6px; }
 /* ── Click feedback: pressing is visible, and every click gives a short ring so you notice it happened ── */
 .brand-link, .tile, .menu-button, .menu-list a, .menu-list button, .mode-label, #nav-list a, #dark-btn, .banner-item,
-.lyrics-time, .lyrics-toggle, #latest a, .entry-title a, .entry-link, section h2 button, .lightbox-close, #skip-intro {
+.lyrics-time, .lyrics-toggle, #latest a, .entry-title a, .entry-link, section h2 button, .lightbox-close, .info-toggle, #skip-intro {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.18);
   transition: transform 0.09s ease, opacity 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -890,7 +891,7 @@ body.view-landing #rubric-banner, body.view-landing .category { display: none !i
 .brand-link:hover .logo-placeholder { opacity: 0.6; }
 .brand-link:active .logo-placeholder { opacity: 0.3; }
 .brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
-#nav-list a:active, #dark-btn:active, .banner-item:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: scale(0.95); }
+#nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: scale(0.95); }
 .tile:active { background: #e6e6e6; }
 body.dark .tile:active { background: #222; }
 .menu-button:active, #dark-btn:active, .menu-list a:active, .menu-list button:active { background: #ddd; }
@@ -901,7 +902,22 @@ body.dark .menu-button:active, body.dark #dark-btn:active, body.dark .menu-list 
 body.dark .clicked { animation-name: click-flash-dark; }
 @media (prefers-reduced-motion: reduce) {
   .brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
-  #nav-list a:active, #dark-btn:active, .banner-item:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: none; }
+  #nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: none; }
   .clicked { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } /* no motion: a steady outline instead of the ring */
 }
 header h1 a { padding: 0.25rem 0; } /* a comfortable tap target: at least 24px high */
+/* ── Hierarchy: section title > sub-section (bold, black) > entry title (serif) > entry series (small, grey); content is indented ── */
+.block { margin-left: clamp(0.3rem, 2vw, 0.9rem); padding-left: clamp(0.6rem, 2vw, 1rem); border-left: 2px solid #ccc; }
+body.dark .block { border-left-color: #444; }
+/* ── "i" on a picture: shows or hides its description ── */
+.banner-frame { position: relative; }
+.info-toggle { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2; width: 2rem; height: 2rem; padding: 0; border-radius: 50%; font-family: Georgia, serif; font-style: italic; font-weight: bold; font-size: 1.05rem; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.65); border: 1px solid #fff; cursor: pointer; }
+.info-toggle[aria-expanded="true"] { color: #000; background: #fff; border-color: #000; }
+.info-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #000; }
+.lightbox-info { position: fixed; top: max(0.6rem, env(safe-area-inset-top)); right: calc(max(0.8rem, env(safe-area-inset-right)) + 3.2rem); }
+.lightbox-info[aria-expanded="true"] { border-color: #fff; }
+/* ── Opening a rubric: the start tiles are gone (the rubric bar is above), the content slides in ── */
+body:not(.view-landing) #welcome { display: none; }
+@keyframes view-rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+body.view-entering #latest, body.view-entering #rubric-banner, body.view-entering .category { animation: view-rise 0.45s ease-out; }
+@media (prefers-reduced-motion: reduce) { body.view-entering #latest, body.view-entering #rubric-banner, body.view-entering .category { animation: none; } }

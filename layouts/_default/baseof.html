@@ -86,15 +86,17 @@
       <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="lazy" decoding="async" style="object-position: {{ $banner.focus }}">
       <span class="banner-hint" aria-hidden="true">⤢ {{ i18n "enlarge" }}</span>
     </button>
-    <figcaption class="banner-caption"><strong>{{ $title }}</strong> {{ $text }}</figcaption>
+    <button type="button" class="info-toggle" aria-expanded="false" aria-controls="caption-{{ $rubric }}" aria-label="{{ i18n "info" }}: {{ $title }}">i</button>
+    <figcaption class="banner-caption" id="caption-{{ $rubric }}" hidden><strong>{{ $title }}</strong> {{ $text }}</figcaption>
   </figure>
   {{ end }}
   {{ end }}
 </div>
 <dialog id="banner-lightbox" aria-label="{{ i18n "enlarge" }}">
+  <button type="button" class="info-toggle lightbox-info" aria-expanded="false" aria-controls="lightbox-caption" aria-label="{{ i18n "info" }}">i</button>
   <button type="button" class="lightbox-close" aria-label="{{ i18n "close" }}">✕</button>
   <div class="lightbox-scroll"><img alt="" decoding="async"></div>
-  <p class="lightbox-caption"><strong></strong> <span></span></p>
+  <p class="lightbox-caption" id="lightbox-caption" hidden><strong></strong> <span></span></p>
 </dialog>
 {{ end }}
 

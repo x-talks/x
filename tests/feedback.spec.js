@@ -8,13 +8,13 @@ const { LANGS, open } = require('./helpers');
 const THINGS = {
   'logo': '.brand-logo', 'name': 'header h1 a', 'tile': '.tile[data-rubric="art"]', 'language menu': '#lang-button',
   'style menu': '#style-button', 'dark mode button': '#dark-btn', 'rubric button': '#mode-art',
-  'section link': '#nav-list li:visible a >> nth=0', 'banner picture': '.banner-item:visible', 'Latest entry': '#latest a >> nth=0',
+  'section link': '#nav-list li:visible a >> nth=0', 'banner picture': '.banner-item:visible', 'info button': '.info-toggle:visible', 'Latest entry': '#latest a >> nth=0',
 };
 
 test.describe('Pressing looks pressed', () => {
   for (const [name, selector] of Object.entries(THINGS)) {
     test(`${name}: shrinks while the mouse button is down and relaxes afterwards`, async ({ page }) => {
-      await open(page, LANGS.de, { mode: 'art' });
+      await open(page, LANGS.de, { mode: 'art', view: name === 'tile' ? 'landing' : 'rubric' });
       const thing = page.locator(selector);
       await thing.hover();
       await page.mouse.down();
@@ -43,7 +43,7 @@ test.describe('Every click gives a short confirmation', () => {
   }
 
   test('the ring is brighter in dark mode and the mark disappears after half a second', async ({ page }) => {
-    await open(page, LANGS.de, { mode: 'art', dark: true });
+    await open(page, LANGS.de, { view: 'landing', mode: 'art', dark: true });
     await page.locator('#dark-btn').evaluate(el => el.blur());
     const tile = page.locator('.tile[data-rubric="philosophy"]');
     await tile.click();
@@ -60,7 +60,7 @@ test.describe('Every click gives a short confirmation', () => {
   });
 
   test('clicks on things that are not buttons are left alone', async ({ page }) => {
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { view: 'landing', mode: 'art' });
     await page.locator('.welcome-tagline').click();
     expect(await page.locator('.clicked').count()).toBe(0);
   });
@@ -69,7 +69,7 @@ test.describe('Every click gives a short confirmation', () => {
 test.describe('Reduced motion: no movement, but still visible', () => {
   test('no shrinking, no animation, a steady outline instead', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { view: 'landing', mode: 'art' });
     const tile = page.locator('.tile[data-rubric="tech"]');
     await tile.hover();
     await page.mouse.down();
@@ -90,7 +90,7 @@ test.describe('On a phone', () => {
       /** @type {any} */ (window).__buzzes = [];
       navigator.vibrate = pattern => { /** @type {any} */ (window).__buzzes.push(pattern); return true; };
     });
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { view: 'landing', mode: 'art' });
     await page.locator('.tile[data-rubric="philosophy"]').tap();
     expect(await buzzes(page)).toEqual([10]);
     await page.locator('#dark-btn').tap();
@@ -114,7 +114,7 @@ test.describe('On a phone', () => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => { /** @type {any} */ (navigator).vibrate = undefined; });
-    await open(page, LANGS.de, { mode: 'art' });
+    await open(page, LANGS.de, { view: 'landing', mode: 'art' });
     await page.locator('.tile[data-rubric="tech"]').tap();
     expect(await page.locator('.tile[data-rubric="tech"]').evaluate(el => el.classList.contains('clicked'))).toBe(true);
     expect(errors).toEqual([]);

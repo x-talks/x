@@ -3,7 +3,7 @@
   const CLICKABLE = [
     '.brand-link', '.tile', '.menu-button', '.menu-list a', '.menu-list button', '.mode-label', '#nav-list a',
     '#dark-btn', '.banner-item', '.lyrics-time', '.lyrics-toggle', '#latest a', '.entry-title a', '.entry-link',
-    'section h2 button', '.lightbox-close', '#skip-intro',
+    'section h2 button', '.lightbox-close', '.info-toggle', '#skip-intro',
   ].join(',');
 
   document.addEventListener('click', event => {

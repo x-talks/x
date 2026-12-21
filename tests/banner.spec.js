@@ -111,79 +111,148 @@ test.describe('Rubric banner', () => {
   });
 });
 
-test.describe('Picture captions', () => {
+test.describe('Picture descriptions behind an "i"', () => {
   const frame = page => page.locator('.banner-frame:visible');
+  const info = page => frame(page).locator('.info-toggle');
+  const caption = page => frame(page).locator('.banner-caption');
 
   for (const lang of ['en', 'de', 'tr']) {
-    test(`${lang}: every picture has a visible caption with its title and what it is about, no click needed`, async ({ page }) => {
+    test(`${lang}: hidden at first; the "i" shows title and explanation, a second click hides them`, async ({ page }) => {
       await open(page, LANGS[lang], { mode: 'tech', introSeen: true });
       for (const [mode, [title, keyword]] of Object.entries(CAPTIONS[lang])) {
         await page.evaluate(m => switchMode(m), mode);
-        const caption = frame(page).locator('.banner-caption');
-        await expect(caption).toBeVisible();
-        await expect(caption.locator('strong')).toHaveText(title);
-        await expect(caption).toContainText(keyword);
-        expect((await caption.innerText()).length, `${lang}/${mode} explanation`).toBeGreaterThan(120);
+        await expect(info(page), mode).toHaveAttribute('aria-expanded', 'false');
+        await expect(caption(page), mode).toBeHidden();
+        await info(page).click();
+        await expect(info(page)).toHaveAttribute('aria-expanded', 'true');
+        await expect(caption(page).locator('strong')).toHaveText(title);
+        await expect(caption(page)).toContainText(keyword);
+        expect((await caption(page).innerText()).length, `${lang}/${mode} explanation`).toBeGreaterThan(120);
+        await info(page).click();
+        await expect(info(page)).toHaveAttribute('aria-expanded', 'false');
+        await expect(caption(page)).toBeHidden();
       }
     });
   }
 
-  test('only the caption of the active rubric is shown, and it sits below its picture', async ({ page }) => {
+  test('the "i" is a real button inside the picture area, named in the language, and wired to its description', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await open(page, LANGS.en, { mode: 'art', introSeen: true });
-    await expect(page.locator('.banner-caption:visible')).toHaveCount(1);
-    const picture = await item(page).boundingBox();
-    const caption = await page.locator('.banner-caption:visible').boundingBox();
-    expect(picture && caption && caption.y >= picture.y + picture.height - 1).toBe(true);
-    expect(picture && caption && caption.y - (picture.y + picture.height) < 40).toBe(true);
+    await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    expect(await info(page).evaluate(el => el.tagName)).toBe('BUTTON');
+    await expect(info(page)).toHaveAttribute('aria-label', /^Beschreibung ein- oder ausblenden: /);
+    const id = await info(page).getAttribute('aria-controls');
+    expect(await caption(page).getAttribute('id')).toBe(id);
+    const b = await info(page).boundingBox();
+    const p = await item(page).boundingBox();
+    expect(b && p && b.x >= p.x && b.x + b.width <= p.x + p.width && b.y >= p.y && b.y + b.height <= p.y + p.height).toBe(true);
+    expect(b && b.width >= 28 && b.height >= 28).toBe(true);
   });
 
-  test('about me shows no caption', async ({ page }) => {
+  test('keyboard: Tab reaches the "i", Enter and Space toggle it; clicking it does not open the full-screen view', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'tech', introSeen: true });
+    await info(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(caption(page)).toBeVisible();
+    await page.keyboard.press('Space');
+    await expect(caption(page)).toBeHidden();
+    await expect(page.locator('#banner-lightbox')).not.toHaveAttribute('open', '');
+  });
+
+  test('the description sits below its picture once opened; only the active rubric has one', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
+    await info(page).click();
+    await expect(page.locator('.banner-caption:visible')).toHaveCount(1);
+    const picture = await item(page).boundingBox();
+    const box = await caption(page).boundingBox();
+    expect(picture && box && box.y >= picture.y + picture.height - 1 && box.y - (picture.y + picture.height) < 40).toBe(true);
+  });
+
+  test('about me shows no picture, no "i" and no description', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'about', introSeen: true });
+    await expect(page.locator('.info-toggle:visible')).toHaveCount(0);
     await expect(page.locator('.banner-caption:visible')).toHaveCount(0);
   });
 
-  test('captions are readable on a small phone without overflow', async ({ browser }) => {
+  test('on a small phone the "i" and the opened description fit without overflow', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 320, height: 568 } });
     const page = await ctx.newPage();
     for (const mode of Object.keys(BANNERS)) {
       await open(page, LANGS.tr, { mode, introSeen: true });
-      await page.evaluate(m => switchMode(m), mode);
-      const caption = await page.locator('.banner-caption:visible').boundingBox();
-      expect(caption && caption.x >= 0 && caption.x + caption.width <= 320, mode).toBe(true);
+      await info(page).click();
+      const box = await caption(page).boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= 320, mode).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), mode).toBe(false);
     }
     await ctx.close();
   });
 
-  test('the same caption appears in the full-screen view without covering the click-to-close behaviour', async ({ page }) => {
+  test('dark mode: the "i" stays visible and readable', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'tech', introSeen: true, dark: true });
+    await info(page).click();
+    const colours = await info(page).evaluate(el => { const s = getComputedStyle(el); return [s.color, s.backgroundColor]; });
+    expect(colours[0]).not.toBe(colours[1]);
+  });
+});
+
+test.describe('Descriptions in the full-screen view', () => {
+  const dialog = page => page.locator('#banner-lightbox');
+  const caption = page => page.locator('.lightbox-caption');
+  const info = page => page.locator('.lightbox-info');
+
+  test('the full-screen view starts with the picture only; the "i" shows and hides the description without closing', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await open(page, LANGS.de, { mode: 'philosophy', introSeen: true });
     await item(page).click();
-    const caption = page.locator('.lightbox-caption');
-    await expect(caption.locator('strong')).toHaveText(CAPTIONS.de.philosophy[0]);
-    await expect(caption.locator('span')).toContainText('Platon');
-    expect(await caption.evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
-    await page.mouse.click(640, 700); // on the caption area: still closes
-    await expect(page.locator('#banner-lightbox')).not.toHaveAttribute('open', '');
+    await expect(info(page)).toBeVisible();
+    await expect(info(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(caption(page)).toBeHidden();
+    await info(page).click();
+    await expect(dialog(page)).toHaveAttribute('open', '');
+    await expect(info(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(caption(page).locator('strong')).toHaveText(CAPTIONS.de.philosophy[0]);
+    await expect(caption(page).locator('span')).toContainText('Platon');
+    expect(await caption(page).evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+    await info(page).click();
+    await expect(caption(page)).toBeHidden();
+    await expect(dialog(page)).toHaveAttribute('open', '');
+    await page.mouse.click(640, 360); // anywhere else still closes
+    await expect(dialog(page)).not.toHaveAttribute('open', '');
   });
 
-  test('on a phone in landscape the full-screen view keeps the picture and shows only the title', async ({ page }) => {
-    await page.setViewportSize({ width: 844, height: 390 });
-    await open(page, LANGS.en, { mode: 'art', introSeen: true });
-    await item(page).click();
-    await expect(page.locator('.lightbox-caption strong')).toBeVisible();
-    await expect(page.locator('.lightbox-caption span')).toBeHidden();
-  });
-
-  test('the caption of the next picture replaces the previous one in the full-screen view', async ({ page }) => {
+  test('every time it opens the description is hidden again, and the next picture brings its own text', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'tech', introSeen: true });
     await item(page).click();
-    await expect(page.locator('.lightbox-caption strong')).toHaveText(CAPTIONS.en.tech[0]);
+    await info(page).click();
+    await expect(caption(page).locator('strong')).toHaveText(CAPTIONS.en.tech[0]);
     await page.keyboard.press('Escape');
     await page.evaluate(() => switchMode('art'));
     await item(page).click();
-    await expect(page.locator('.lightbox-caption strong')).toHaveText(CAPTIONS.en.art[0]);
+    await expect(caption(page)).toBeHidden();
+    await info(page).click();
+    await expect(caption(page).locator('strong')).toHaveText(CAPTIONS.en.art[0]);
+  });
+
+  test('keyboard: the "i" is focusable and Escape closes the view', async ({ page }) => {
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
+    await item(page).click();
+    await info(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(caption(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog(page)).not.toHaveAttribute('open', '');
+  });
+
+  test('on a phone in landscape the "i" and the close button do not overlap, and only the title shows', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page, LANGS.en, { mode: 'art', introSeen: true });
+    await item(page).click();
+    await info(page).click();
+    await expect(page.locator('.lightbox-caption strong')).toBeVisible();
+    await expect(page.locator('.lightbox-caption span')).toBeHidden();
+    const a = await info(page).boundingBox();
+    const b = await page.locator('.lightbox-close').boundingBox();
+    expect(a && b && (a.x + a.width <= b.x || b.x + b.width <= a.x)).toBe(true);
   });
 });
 
@@ -280,10 +349,16 @@ test.describe('Lightbox fits the screen', () => {
     await expect.poll(() => requested.filter(u => u.endsWith(full.split('/').pop() || '')).length).toBe(1);
   });
 
-  test('the picture keeps its colours in the lightbox', async ({ page }) => {
-    await openLightbox(page, 'art');
-    expect(await shown(page).evaluate(i => getComputedStyle(i).filter)).toBe('none');
-  });
+  for (const mode of Object.keys(BANNERS)) {
+    test(`${mode}: the picture stays black and white in the lightbox, also in dark mode`, async ({ page }) => {
+      await openLightbox(page, mode);
+      expect(await shown(page).evaluate(i => getComputedStyle(i).filter)).toContain('grayscale(1)');
+      await page.keyboard.press('Escape');
+      await page.evaluate(() => document.body.classList.add('dark'));
+      await item(page).click();
+      expect(await shown(page).evaluate(i => getComputedStyle(i).filter)).toContain('grayscale(1)');
+    });
+  }
 
   test('a click anywhere closes it: on the picture, on the edge, on the close button, or Escape', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });

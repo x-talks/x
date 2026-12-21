@@ -63,9 +63,9 @@ function selectMode(mode) {
 function openRubric(rubric) {
   setView('rubric');
   switchMode(rubric);
-  const banner = document.getElementById('rubric-banner');
-  const target = banner && !banner.hidden ? banner : Array.from(document.querySelectorAll('.category')).find(s => s.style.display !== 'none');
-  if (target) target.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+  document.body.classList.add('view-entering'); // content slides in; the tiles are gone
+  setTimeout(() => document.body.classList.remove('view-entering'), 600);
+  window.scrollTo({ top: 0, behavior: 'auto' }); // header with the rubric bar, then the content
 }
 
 function switchMode(mode) {

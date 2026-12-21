@@ -19,13 +19,14 @@ async function expectStartPage(page, label = 'start page') {
   for (const keep of ['.brand-logo', 'header h1 a', '#lang-button', '#style-button', '#dark-btn']) await expect(page.locator(keep), `${label}: ${keep}`).toBeVisible();
 }
 
-/** A rubric is open: the bar and links in the header, banner and sections below, tiles still there. */
+/** A rubric is open: the bar and links in the header, banner and sections below, no tiles (they would only repeat the bar). */
 async function expectRubricOpen(page, rubric, label = rubric) {
   await expect(page.locator('#mode-toggle'), label).toBeVisible();
   await expect(page.locator(`#mode-${rubric}`), label).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#nav-list'), label).toBeVisible();
   await expect(page.locator('.category:visible').first(), label).toBeVisible();
-  await expect(page.locator('.tile'), label).toHaveCount(4);
+  await expect(page.locator('.tile:visible'), label).toHaveCount(0);
+  await expect(page.locator('.welcome-tagline'), label).toBeHidden();
 }
 
 test.describe('Opening the website', () => {
@@ -85,10 +86,10 @@ test.describe('Opening a rubric with a tile', () => {
     });
   }
 
-  test('the other tiles still work afterwards: switching rubric stays in the rubric view', async ({ page }) => {
+  test('afterwards the rubric bar switches rubric and stays in the rubric view', async ({ page }) => {
     await open(page, LANGS.en, { view: 'landing' });
     await tile(page, 'tech').click();
-    await tile(page, 'art').click();
+    await page.locator('#mode-art').click();
     await expectRubricOpen(page, 'art');
     await expect(page.locator('#blog-section')).toBeHidden();
   });
