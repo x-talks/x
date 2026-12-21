@@ -803,6 +803,16 @@ body.dark #rubric-banner img { filter: grayscale(1) brightness(0.75); }
 #latest { margin-bottom: 2rem; font-family: monospace; }
 #latest[hidden] { display: none; }
 #latest h2 { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: normal; color: #888; margin: 0 0 0.5rem; padding: 0; border: 0; cursor: default; }
+#latest summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; padding: 0.5rem 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; cursor: pointer; list-style: none; }
+#latest summary::-webkit-details-marker { display: none; }
+#latest summary::after { content: "+"; margin-left: auto; font-size: 0.9rem; }
+#latest[open] summary::after { content: "–"; }
+#latest[open] summary { border-bottom: 0; }
+#latest summary h2 { margin: 0; }
+.latest-hint { font-size: 0.7rem; color: #444; min-width: 0; overflow-wrap: anywhere; }
+body.dark .latest-hint { color: #bbb; }
+#latest summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+body.dark #latest summary { border-color: #333; }
 #latest ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd; }
 #latest a { display: grid; grid-template-columns: 7rem 1fr auto; gap: 0.2rem 1rem; padding: 0.55rem 0; border-bottom: 1px solid #ddd; color: inherit; text-decoration: none; font-size: 0.78rem; }
 #latest a:hover .latest-name, #latest a:focus-visible .latest-name { text-decoration: underline; }
@@ -879,7 +889,7 @@ body.view-landing #rubric-banner, body.view-landing .category { display: none !i
 .brand-logo:focus-visible { outline-offset: 6px; }
 /* ── Click feedback: pressing is visible, and every click gives a short ring so you notice it happened ── */
 .brand-link, .tile, .menu-button, .menu-list a, .menu-list button, .mode-label, #nav-list a, #dark-btn, .banner-item,
-.lyrics-time, .lyrics-toggle, #latest a, .entry-title a, .entry-link, section h2 button, .lightbox-close, .info-toggle, #skip-intro {
+.lyrics-time, .lyrics-toggle, #latest summary, #latest a, .entry-title a, .entry-link, section h2 button, .lightbox-close, .info-toggle, #skip-intro {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.18);
   transition: transform 0.09s ease, opacity 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -887,7 +897,7 @@ body.view-landing #rubric-banner, body.view-landing .category { display: none !i
 .brand-link:hover .logo-placeholder { opacity: 0.6; }
 .brand-link:active .logo-placeholder { opacity: 0.3; }
 .brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
-#nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: scale(0.95); }
+#nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest summary:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: scale(0.95); }
 .tile:active { background: #e6e6e6; }
 body.dark .tile:active { background: #222; }
 .menu-button:active, #dark-btn:active, .menu-list a:active, .menu-list button:active { background: #ddd; }
@@ -898,7 +908,7 @@ body.dark .menu-button:active, body.dark #dark-btn:active, body.dark .menu-list 
 body.dark .clicked { animation-name: click-flash-dark; }
 @media (prefers-reduced-motion: reduce) {
   .brand-link:active, .tile:active, .menu-button:active, .menu-list a:active, .menu-list button:active, .mode-label:active,
-  #nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: none; }
+  #nav-list a:active, #dark-btn:active, .banner-item:active, .info-toggle:active, .lyrics-time:active, .lyrics-toggle:active, #latest summary:active, #latest a:active, .lightbox-close:active, #skip-intro:active { transform: none; }
   .clicked { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } /* no motion: a steady outline instead of the ring */
 }
 header h1 a { padding: 0.25rem 0; } /* a comfortable tap target: at least 24px high */

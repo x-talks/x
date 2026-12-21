@@ -4,7 +4,7 @@
  * (Bug report: "where did the intro go? it does not appear when I reload the page")
  */
 const { test, expect } = require('@playwright/test');
-const { BASE, LANGS, LYRICS, skipIntro, switchLanguage } = require('./helpers');
+const { openLatest, BASE, LANGS, LYRICS, skipIntro, switchLanguage } = require('./helpers');
 
 const introVisible = page => expect(page.locator('#intro-container')).toBeVisible();
 const introGone = page => expect(page.locator('#intro-container')).toBeHidden();
@@ -58,6 +58,7 @@ test.describe('The intro does not get in the way while moving around', () => {
     await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
     await skipIntro(page);
     await page.locator('.tile[data-rubric="art"]').click();
+    await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('.entry')).toBeVisible();
     await introGone(page);
@@ -69,6 +70,7 @@ test.describe('The intro does not get in the way while moving around', () => {
     await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
     await skipIntro(page);
     await page.locator('.tile[data-rubric="art"]').click();
+    await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
     await page.locator('#mode-philosophy').click();
     await page.waitForURL(LANGS.de);

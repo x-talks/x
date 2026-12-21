@@ -48,4 +48,9 @@ function watchErrors(page) {
   return errors;
 }
 
-module.exports = { BASE, ORIGIN, LANGS, LYRICS, skipIntro, open, switchLanguage, watchErrors };
+/** The Latest list is collapsed at first: open it (if it is not open already). */
+async function openLatest(page) {
+  if (!(await page.locator('#latest').evaluate(el => /** @type {HTMLDetailsElement} */ (el).open))) await page.locator('#latest summary').click();
+}
+
+module.exports = { openLatest, BASE, ORIGIN, LANGS, LYRICS, skipIntro, open, switchLanguage, watchErrors };

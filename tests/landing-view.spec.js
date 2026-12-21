@@ -3,7 +3,7 @@
  * The start page shows only the heading and the tiles. A rubric (bar, links, sections) appears after a tile is clicked.
  */
 const { test, expect } = require('@playwright/test');
-const { BASE, LANGS, LYRICS, open, skipIntro, switchLanguage } = require('./helpers');
+const { openLatest, BASE, LANGS, LYRICS, open, skipIntro, switchLanguage } = require('./helpers');
 
 const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 const tile = (page, r) => page.locator(`.tile[data-rubric="${r}"]`);
@@ -146,6 +146,7 @@ test.describe('Moving around keeps the view', () => {
 
   test('the back button from an entry returns to the open rubric', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art' });
+    await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('.entry')).toBeVisible();
     await page.goBack({ waitUntil: 'domcontentloaded' });

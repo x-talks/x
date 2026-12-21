@@ -8,7 +8,7 @@ const { LANGS, open } = require('./helpers');
 const THINGS = {
   'logo': '.brand-logo', 'name': 'header h1 a', 'tile': '.tile[data-rubric="art"]', 'language menu': '#lang-button',
   'style menu': '#style-button', 'dark mode button': '#dark-btn', 'rubric button': '#mode-art',
-  'section link': '#nav-list li:visible a >> nth=0', 'banner picture': '.banner-item:visible', 'info button': '.info-toggle:visible', 'Latest entry': '#latest a >> nth=0',
+  'section link': '#nav-list li:visible a >> nth=0', 'banner picture': '.banner-item:visible', 'info button': '.info-toggle:visible', 'Latest entry': '#latest summary',
 };
 
 test.describe('Pressing looks pressed', () => {

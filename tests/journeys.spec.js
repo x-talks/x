@@ -4,7 +4,7 @@
  * (Bug found by the author: Latest -> music video still showed TECH and the TECH links.)
  */
 const { test, expect } = require('@playwright/test');
-const { BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
+const { openLatest, BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
 
 const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 // what the section links of each rubric are (German site)
@@ -41,6 +41,7 @@ test.describe('Coming from the "Latest" list', () => {
       for (let i = 0; i < count; i++) {
         await page.goto(LANGS.de, { waitUntil: 'domcontentloaded' });
         await page.evaluate(m => switchMode(m), start);
+        await openLatest(page);
         const link = page.locator('#latest li').nth(i).locator('a');
         const expected = (await page.locator('#latest li .latest-rubric').nth(i).textContent())?.trim();
         await link.click();
@@ -54,6 +55,7 @@ test.describe('Coming from the "Latest" list', () => {
 
   test('the author\'s case: TECH -> Latest -> music video shows ART and the ART links', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'tech', introSeen: true });
+    await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('.entry-title')).toHaveText('Affettim seni');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
@@ -63,6 +65,7 @@ test.describe('Coming from the "Latest" list', () => {
 
   test('going back to the home page keeps the rubric of the entry you just read', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'tech', introSeen: true });
+    await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
     await page.goBack({ waitUntil: 'domcontentloaded' });

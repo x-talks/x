@@ -3,7 +3,7 @@
  * Can a visitor find things? (Bug report: "where is the video? I can not find it in ART -> YouTube")
  */
 const { test, expect } = require('@playwright/test');
-const { BASE, LANGS, open } = require('./helpers');
+const { openLatest, BASE, LANGS, open } = require('./helpers');
 
 const SIZES = [['desktop', 1280, 720], ['phone', 390, 844]];
 
@@ -77,6 +77,8 @@ test.describe('Choosing a section brings it into view', () => {
 
   test('the Latest list is the quick way: the video is one click from the top of the home page', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
+    await expect(page.locator('#latest .latest-hint')).toContainText('Affettim seni'); // visible without opening
+    await openLatest(page);
     await expect(page.locator('#latest li').first()).toContainText('Affettim seni');
     await expect(page.locator('#latest li').first()).toBeVisible();
   });
