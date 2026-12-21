@@ -62,8 +62,17 @@ if (storedTheme ? storedTheme === 'dark' : matchMedia('(prefers-color-scheme: da
   document.getElementById('dark-btn').textContent = '☀';
 }
 
-/* ── Intro video (shown once per browser session) ── */
-if (sessionStorage.getItem('intro-seen')) {
+/* ── Intro video: plays on every arrival and reload, not when moving around inside the site ── */
+function shouldSkipIntro() {
+  if (sessionStorage.getItem('intro-seen')) return true; // explicit opt-out (used by the tests)
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation && navigation.type === 'reload') return false;
+  if (navigation && navigation.type === 'back_forward') return true; // coming back with the back button is not a new visit
+  // coming from another page of this site (a link, the language menu, the back button): do not replay it
+  return document.referrer.startsWith(location.origin + '/');
+}
+
+if (shouldSkipIntro()) {
   document.getElementById('intro-container').style.display = 'none';
   document.body.classList.remove('intro-active');
 }
@@ -85,7 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
       video = null;
     }
     loading = false;
-    sessionStorage.setItem("intro-seen", "1");
     container.classList.add("hide-animation");
     document.body.classList.remove("intro-active");
     setTimeout(() => { container.style.display = "none"; }, 600);

@@ -27,10 +27,10 @@
 </div>
 
 <header>
-  <img src="/x/resource/image/logo.png" alt="Master Logo" class="logo-placeholder">
+  <a href="{{ .Site.Home.RelPermalink }}" class="brand-link brand-logo" aria-label="{{ i18n "home" }}"><img src="/x/resource/image/logo.png" alt="" class="logo-placeholder"></a>
 
   <div class="header-main">
-    <h1>mr.sgsz</h1>
+    <h1><a href="{{ .Site.Home.RelPermalink }}" class="brand-link">mr.sgsz</a></h1>
     <div id="mode-toggle" aria-label="{{ i18n "aria_mode_toggle" }}">
       {{ range $i, $r := hugo.Data.structure.rubrics }}{{ if $i }}<span class="mode-slash">/</span>{{ end }}<button type="button" id="mode-{{ $r }}" onclick="selectMode('{{ $r }}')" class="mode-label" aria-pressed="false">{{ i18n (printf "rubric_%s" $r) }}</button>{{ end }}
     </div>

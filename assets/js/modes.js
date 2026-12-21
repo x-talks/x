@@ -82,6 +82,15 @@ function switchMode(mode) {
   showCategory('all');
 }
 
+// The logo and the name lead to the home page; already there they reset the view instead of reloading
+document.querySelectorAll('.brand-link').forEach(link => link.addEventListener('click', event => {
+  if (!isHome()) return;
+  event.preventDefault();
+  showCategory('all');
+  history.replaceState(null, '', location.pathname);
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+
 // An entry page belongs to one rubric: show that rubric (and remember it), whatever was selected before
 const pageEntries = document.querySelectorAll('.entry[data-mode]');
 const entryMode = !isHome() && pageEntries.length === 1 ? pageEntries[0].dataset.mode : null;

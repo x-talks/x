@@ -95,7 +95,7 @@ test.describe('Language menu', () => {
     await expect(page.locator('#lang-button')).toBeFocused();
 
     await page.locator('#lang-button').click();
-    await page.locator('header h1').click(); // outside the menu (not the banner picture, which opens the lightbox)
+    await page.locator('header').click({ position: { x: 640, y: 4 } }); // outside the menu (not the banner picture, which opens the lightbox)
     await expect(page.locator('#lang-list')).toBeHidden();
 
     await page.locator('#lang-button').click();

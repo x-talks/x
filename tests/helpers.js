@@ -20,7 +20,7 @@ async function open(page, url, { mode = 'tech', dark = false, introSeen = false 
   await page.addInitScript(([m, d, seen]) => {
     if (!localStorage.getItem('mode')) localStorage.setItem('mode', m);
     if (d && !localStorage.getItem('theme')) localStorage.setItem('theme', 'dark');
-    if (seen) sessionStorage.setItem('intro-seen', '1'); // as if the visitor already skipped the intro
+    if (seen) sessionStorage.setItem('intro-seen', '1'); // opt-out hook: no intro, so the test can click the page
   }, [mode, dark, introSeen]);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 }
