@@ -168,7 +168,8 @@ test.describe('On every screen', () => {
       await expect(page.locator('.tile').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     }
-    expect(await page.locator('.tile').first().evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
+    // tiles fade their background for 0.15 s, so wait for it to settle
+    await expect.poll(() => page.locator('.tile').first().evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgb(255, 255, 255)');
   });
 });
 
