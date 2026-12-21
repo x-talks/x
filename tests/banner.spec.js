@@ -5,6 +5,10 @@
 const { test, expect } = require('@playwright/test');
 const { LANGS, LYRICS, open } = require('./helpers');
 
+// pictures are fetched over a real network when the suite runs against the live site
+test.describe.configure({ timeout: 45_000 });
+const PICTURE_WAIT = { timeout: 20_000 };
+
 const BANNERS = {
   tech:       { title: 'Solvay Conference, 1927',       natural: [3178, 2249] },
   philosophy: { title: 'Raphael, The School of Athens', natural: [3697, 2414] },
@@ -27,7 +31,7 @@ test.describe('Rubric banner', () => {
       await expect(item(page)).toHaveCount(1);
       await expect(item(page)).toHaveAttribute('aria-label', `Click to enlarge: ${info.title}`);
       await expect(page.locator('.banner-item:visible img')).toHaveAttribute('alt', '');
-      await expect.poll(() => item(page).locator('img').evaluate(i => /** @type {HTMLImageElement} */ (i).complete && /** @type {HTMLImageElement} */ (i).naturalWidth)).toBeGreaterThan(0);
+      await expect.poll(() => item(page).locator('img').evaluate(i => /** @type {HTMLImageElement} */ (i).complete && /** @type {HTMLImageElement} */ (i).naturalWidth), PICTURE_WAIT).toBeGreaterThan(0);
     });
   }
 
@@ -112,7 +116,7 @@ test.describe('Full-size lightbox', () => {
       await item(page).click();
       await expect(dialog(page)).toHaveAttribute('open', '');
       await expect(shown(page)).toHaveAttribute('alt', info.title);
-      await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth), mode).toBe(info.natural[0]);
+      await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth), { message: mode, ...PICTURE_WAIT }).toBe(info.natural[0]);
       const box = await shown(page).boundingBox();
       expect(box && Math.round(box.width), `${mode} width`).toBe(info.natural[0]);
       expect(box && Math.round(box.height), `${mode} height`).toBe(info.natural[1]);
@@ -141,14 +145,14 @@ test.describe('Full-size lightbox', () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await open(page, LANGS.en, { mode: 'philosophy', introSeen: true });
     await item(page).click();
-    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete)).toBe(true);
+    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete), PICTURE_WAIT).toBe(true);
     await shown(page).click();
     await expect(dialog(page)).toHaveClass(/fit/);
     const fit = await shown(page).boundingBox();
     expect(fit && fit.width <= 1280 && fit.height <= 720).toBe(true);
     await shown(page).click();
     await expect(dialog(page)).not.toHaveClass(/fit/);
-    await expect.poll(async () => (await shown(page).boundingBox())?.width).toBeGreaterThan(3000); // layout follows the class change
+    await expect.poll(async () => (await shown(page).boundingBox())?.width, PICTURE_WAIT).toBeGreaterThan(3000); // layout follows the class change
   });
 
   test('can be clicked away: Escape, the close button, and the empty area around the picture', async ({ page }) => {
@@ -190,7 +194,7 @@ test.describe('Full-size lightbox', () => {
     const page = await ctx.newPage();
     await open(page, LANGS.de, { mode: 'philosophy', introSeen: true });
     await item(page).click();
-    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete)).toBe(true);
+    await expect.poll(() => shown(page).evaluate(i => /** @type {HTMLImageElement} */ (i).complete), PICTURE_WAIT).toBe(true);
     expect(await page.locator('.lightbox-scroll').evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
     await expect(page.locator('.lightbox-close')).toBeInViewport();
     await page.locator('.lightbox-close').click();

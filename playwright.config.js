@@ -3,8 +3,10 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 15000,
-  retries: 0,
+  // tests that visit several pages need more time over the real internet than on localhost
+  timeout: process.env.BASE_URL ? 45000 : 15000,
+  // against the live site a slow network response must not fail the run; flaky tests are still reported
+  retries: process.env.BASE_URL ? 1 : 0,
   reporter: 'list',
   use: {
     headless: true,
