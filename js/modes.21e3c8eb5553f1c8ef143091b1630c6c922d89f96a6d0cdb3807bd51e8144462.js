@@ -76,6 +76,9 @@ function switchMode(mode) {
   showCategory('all');
 }
 
-switchMode(currentMode());
+// An entry page belongs to one rubric: show that rubric (and remember it), whatever was selected before
+const pageEntries = document.querySelectorAll('.entry[data-mode]');
+const entryMode = !isHome() && pageEntries.length === 1 ? pageEntries[0].dataset.mode : null;
+switchMode(entryMode || currentMode());
 const initialSection = location.hash.slice(1);
 if (initialSection && document.getElementById(initialSection + '-section')) showCategory(initialSection);

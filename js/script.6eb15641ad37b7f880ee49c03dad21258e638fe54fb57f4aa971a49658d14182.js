@@ -1,20 +1,45 @@
-/* ── Hamburger nav ── */
-const navToggle = document.getElementById('nav-toggle');
-const navList   = document.getElementById('nav-list');
+/* ── Header menus (language, style): one open at a time, Esc / outside click closes ── */
+(function () {
+  const menus = Array.from(document.querySelectorAll('.menu'));
+  const parts = menu => ({ button: menu.querySelector('.menu-button'), list: menu.querySelector('.menu-list') });
 
-navToggle.addEventListener('click', () => {
-  const open = navList.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', open);
-});
+  function setOpen(menu, open) {
+    const { button, list } = parts(menu);
+    list.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
 
-function closeNav() {
-  navList.classList.remove('open');
-  navToggle.setAttribute('aria-expanded', 'false');
+  menus.forEach(menu => {
+    parts(menu).button.addEventListener('click', () => {
+      const willOpen = parts(menu).list.hidden;
+      menus.forEach(other => setOpen(other, false));
+      setOpen(menu, willOpen);
+    });
+    parts(menu).list.addEventListener('click', event => { if (event.target.closest('button')) setOpen(menu, false); });
+  });
+
+  document.addEventListener('click', event => menus.forEach(menu => { if (!menu.contains(event.target)) setOpen(menu, false); }));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    menus.filter(menu => !parts(menu).list.hidden).forEach(menu => { setOpen(menu, false); parts(menu).button.focus(); });
+  });
+})();
+
+/* ── Style: Editorial / Swiss / Magazine ── */
+function setTheme(style) {
+  const option = document.querySelector(`#style-list [data-style="${style}"]`) || document.querySelector('#style-list [data-style="editorial"]');
+  style = option.dataset.style;
+  document.body.classList.remove('theme-swiss', 'theme-magazine');
+  if (style !== 'editorial') document.body.classList.add('theme-' + style);
+  localStorage.setItem('theme-style', style);
+  document.querySelectorAll('#style-list button').forEach(button => {
+    button.classList.toggle('active', button === option);
+    button.setAttribute('aria-pressed', String(button === option));
+  });
+  document.getElementById('style-button').textContent = option.textContent + ' ▾';
+  if (style === 'magazine') applyMagazineTitles();
 }
-
-document.addEventListener('click', e => {
-  if (!navToggle.contains(e.target) && !navList.contains(e.target)) closeNav();
-});
+setTheme(localStorage.getItem('theme-style') || 'editorial');
 
 /* ── Lyrics: show the original next to the translation ── */
 function toggleOriginal(btn) {
@@ -64,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
     container.classList.add("hide-animation");
     document.body.classList.remove("intro-active");
     setTimeout(() => { container.style.display = "none"; }, 600);
-    closeNav();
   }
 
   function loadAndPlay() {

@@ -23,7 +23,7 @@
   body.dark nav a { color: #e8e8e8; }
   body.dark .format-badge { border-color: #555; color: #aaa; }
 
-  /* ── Header ── */
+  /* ── Header: logo | name + rubric + section links (stacked, left-aligned) | language + dark mode ── */
   header {
     border-bottom: 3px solid #000;
     padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 5vw, 2rem);
@@ -31,6 +31,7 @@
     align-items: center;
     gap: clamp(0.75rem, 2vw, 1.5rem);
     flex-wrap: wrap;
+    position: relative;
   }
 
   .logo-placeholder {
@@ -40,6 +41,20 @@
     transition: filter 0.3s ease;
   }
 
+  /* name and rubric on one line, the section links directly under the rubric */
+  .header-main {
+    flex: 1 1 22rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    row-gap: 0.55rem;
+    min-width: 0;
+  }
+  .header-main h1 { grid-column: 1; grid-row: 1; }
+  .header-main #mode-toggle { grid-column: 2; grid-row: 1; }
+  .header-main nav { grid-column: 2; grid-row: 2; }
+
   header h1 {
     font-family: monospace;
     font-size: clamp(1.4rem, 4vw, 2.2rem);
@@ -48,9 +63,7 @@
     line-height: 1;
   }
 
-  /* ── Nav ── */
-  nav { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
-
+  /* ── Section links ── */
   nav a {
     font-family: monospace;
     font-size: clamp(0.7rem, 1.8vw, 0.8rem);
@@ -65,41 +78,18 @@
   nav a:hover { border-color: #000; }
   body.dark nav a:hover { border-color: #e8e8e8; }
 
-  /* Hamburger */
-  #nav-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.4rem;
-    font-family: monospace;
-    line-height: 1;
-    color: inherit;
-    padding: 0.25rem;
-  }
+  #nav-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; list-style: none; margin: 0; padding: 0; }
 
-  #nav-list { display: flex; }
+  .header-tools { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; align-self: flex-start; }
 
-  @media (max-width: 540px) {
-    #nav-toggle { display: block; }
-    #nav-list {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-      position: absolute;
-      top: calc(100% + 0.5rem);
-      right: 1rem;
-      background: #fff;
-      border: 1px solid #ccc;
-      padding: 1rem 2rem;
-      z-index: 100;
-      white-space: nowrap;
-    }
-    body.dark #nav-list { background: #0d0d0d; border-color: #333; }
-    #nav-list.open { display: flex; }
-    #nav-list a { margin-left: 0; }
-    nav { position: relative; }
+  /* phone: logo and tools share the first row, name / rubric / section links stack below, all left-aligned */
+  @media (max-width: 640px) {
+    .logo-placeholder { order: 1; }
+    .header-tools { order: 2; align-self: center; }
+    .header-main { order: 3; flex-basis: 100%; grid-template-columns: 1fr; }
+    .header-main h1, .header-main #mode-toggle, .header-main nav { grid-column: 1; }
+    .header-main #mode-toggle { grid-row: 2; }
+    .header-main nav { grid-row: 3; }
   }
 
   /* Dark mode toggle button */
@@ -112,7 +102,6 @@
     padding: 0.2rem 0.5rem;
     color: #000;
     letter-spacing: 0.08em;
-    margin-left: 0.5rem;
     transition: background 0.15s;
   }
   #dark-btn:hover { background: #f0f0f0; }
@@ -423,31 +412,6 @@ body.dark .mode-slash { color: #333; }
 
   #skip-intro.visible { opacity: 1; pointer-events: auto; }
   #skip-intro:hover   { background: #fff; }
-
-  /* ── Theme bar ── */
-  #theme-bar {
-    background: #111;
-    display: flex;
-    gap: 0;
-    padding: 0 clamp(1rem, 5vw, 2rem);
-    font-family: monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-  }
-  #theme-bar button {
-    background: none;
-    border: none;
-    color: #777;
-    cursor: pointer;
-    padding: 0.45rem 0.9rem;
-    font-family: monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: color 0.15s, background 0.15s;
-  }
-  #theme-bar button:hover { color: #fff; }
-  #theme-bar button.active { color: #fff; background: #333; }
 
   /* ═══════════════════════════════════════════
      E — SWISS THEME
@@ -802,14 +766,26 @@ body.dark .empty-note { color: #555; }
 body.dark .sub-title { color: #666; }
 .category.collapsed > .block { display: none; }
 #mode-toggle { flex-wrap: wrap; }
-#lang-switcher { font-family: monospace; font-size: 0.62rem; letter-spacing: 0.12em; display: flex; gap: 0.4rem; align-items: center; }
-#lang-switcher a { color: #aaa; text-decoration: none; text-transform: uppercase; border-bottom: 2px solid transparent; padding-bottom: 1px; }
-#lang-switcher a.active { color: #000; border-bottom-color: #000; }
-body.dark #lang-switcher a.active { color: #e8e8e8; border-bottom-color: #e8e8e8; }
+/* ── Header menus (language, style) ── */
+.menu { position: relative; font-family: monospace; }
+.menu-button { background: none; border: 1px solid #ccc; font-family: monospace; font-size: 0.7rem; letter-spacing: 0.08em; cursor: pointer; padding: 0.2rem 0.5rem; color: inherit; white-space: nowrap; }
+.menu-button:hover { background: #f0f0f0; }
+body.dark .menu-button { border-color: #555; }
+body.dark .menu-button:hover { background: #1a1a1a; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 60; min-width: 9rem; margin: 0; padding: 0.3rem 0; list-style: none; background: #fff; border: 1px solid #ccc; }
+.menu-list[hidden] { display: none; }
+body.dark .menu-list { background: #0d0d0d; border-color: #333; }
+.menu-list a, .menu-list button { display: block; box-sizing: border-box; width: 100%; padding: 0.45rem 0.9rem; background: none; border: 0; font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; text-align: left; color: #666; text-decoration: none; cursor: pointer; }
+.menu-list a:hover, .menu-list button:hover { background: #f0f0f0; color: #000; }
+.menu-list .active { color: #000; font-weight: bold; }
+.menu-list .active::before { content: "✓ "; }
+body.dark .menu-list a, body.dark .menu-list button { color: #aaa; }
+body.dark .menu-list a:hover, body.dark .menu-list button:hover { background: #1a1a1a; color: #fff; }
+body.dark .menu-list .active { color: #e8e8e8; }
 /* ── Accessibility: real buttons that look like the old spans/headings ── */
 .mode-label { background: none; border-top: 0; border-left: 0; border-right: 0; font: inherit; letter-spacing: inherit; padding: 0 0 2px; }
 section h2 button { all: unset; display: block; width: 100%; cursor: pointer; box-sizing: border-box; }
-.mode-label:focus-visible, section h2 button:focus-visible, #lang-switcher a:focus-visible, #nav-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.mode-label:focus-visible, section h2 button:focus-visible, .menu-button:focus-visible, .menu-list a:focus-visible, .menu-list button:focus-visible, #nav-list a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 /* ── Lyrics: translation + original ── */
 .lyrics-row { display: grid; grid-template-columns: 1fr; gap: 0 2.5rem; }
 .lyrics-original { display: none; color: #555; font-style: italic; }
@@ -850,18 +826,18 @@ body.dark .lyrics-player { background: #0d0d0d; }
 .entry-lyrics.is-playing .lyrics-stanza { opacity: 0.45; }
 .entry-lyrics.is-playing .lyrics-stanza.is-current { opacity: 1; border-left-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { .lyrics-stanza { transition: none; } }
-/* ── Banner: bigger, clickable, with a full-size lightbox ── */
+/* ── Banner: bigger, clickable, opens fitted to the screen ── */
 #rubric-banner { height: clamp(180px, 33vw, 420px); max-height: 52vh; }
 .banner-item { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .banner-item[hidden] { display: none; }
 #rubric-banner img { display: block; }
 .banner-hint { position: absolute; right: 0.6rem; bottom: 0.6rem; font-family: monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: rgba(0, 0, 0, 0.6); padding: 0.25rem 0.5rem; }
 .banner-item:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
-#banner-lightbox { padding: 0; border: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; background: rgba(0, 0, 0, 0.94); }
-#banner-lightbox::backdrop { background: rgba(0, 0, 0, 0.94); }
-.lightbox-scroll { width: 100%; height: 100%; overflow: auto; display: flex; }
-.lightbox-scroll img { margin: auto; max-width: none; cursor: zoom-out; }
-#banner-lightbox.fit .lightbox-scroll img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
-.lightbox-close { position: fixed; top: 0.6rem; right: 0.8rem; z-index: 2; font-size: 1.4rem; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.6); border: 1px solid #888; padding: 0.3rem 0.6rem; cursor: pointer; }
+#banner-lightbox { padding: 0; border: 0; overflow: hidden; background: #000; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; }
+@supports (height: 100dvh) { #banner-lightbox { width: 100dvw; height: 100dvh; max-width: 100dvw; max-height: 100dvh; } } /* phones: ignore the browser's collapsing address bar */
+#banner-lightbox::backdrop { background: #000; }
+.lightbox-scroll { box-sizing: border-box; width: 100%; height: 100%; cursor: zoom-out; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.lightbox-scroll img { display: block; width: 100%; height: 100%; object-fit: contain; } /* always fits the whole screen, any size or orientation */
+.lightbox-close { position: fixed; top: max(0.6rem, env(safe-area-inset-top)); right: max(0.8rem, env(safe-area-inset-right)); z-index: 2; font-size: 1.4rem; line-height: 1; color: #fff; background: rgba(0, 0, 0, 0.6); border: 1px solid #888; padding: 0.3rem 0.6rem; cursor: pointer; }
 .lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 body:has(#banner-lightbox[open]) { overflow: hidden; }
