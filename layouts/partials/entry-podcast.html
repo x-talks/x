@@ -1,6 +1,6 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
   <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · {{ i18n "episode" }} {{ .Params.episode }}{{ end }}</div>
-  <div class="entry-title">{{ .Title }}</div>
+  <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ if .Params.duration }} · {{ .Params.duration }}{{ end }}</div>
   {{ if .Params.audio_url }}
   <audio class="entry-audio" controls><source src="{{ .Params.audio_url }}" type="audio/mpeg"/></audio>

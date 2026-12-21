@@ -1,6 +1,6 @@
 <div class="entry" data-mode="{{ .Params.mode }}"{{ if .Params.video_teaser }} data-video-slug="{{ .Slug }}"{{ end }}>
   <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · {{ i18n "episode" }} {{ .Params.episode }}{{ end }}</div>
-  <div class="entry-title">{{ .Title }}</div>
+  <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ if .Params.readtime }} · {{ i18n "read_time" (dict "Time" .Params.readtime) }}{{ end }}</div>
 
   {{/* Top images */}}

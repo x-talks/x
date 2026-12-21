@@ -1,0 +1,2 @@
+{{- /* in lists the title opens the entry's own page; on that page it is plain text */ -}}
+{{- if eq page.RelPermalink .RelPermalink }}{{ .Title }}{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end -}}

@@ -27,6 +27,12 @@ function showCategory(category) {
   });
   const latest = document.getElementById('latest');
   if (latest) latest.hidden = category !== 'all' || mode === 'about';
+
+  const chosen = document.getElementById(category + '-section');
+  if (chosen) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chosen.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  }
 }
 
 function toggleSection(h) {

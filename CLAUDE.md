@@ -41,6 +41,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Authoring: `/article`, `/lyrics`, `/video` (project skills in `.claude/skills/`, helpers in `scripts/`, tested in `tests/scripts.spec.js`).
 - Header: logo | name + rubric toggle with the section links directly underneath (left-aligned) | tools top-right (language menu, style menu, dark mode). Language and style are `.menu` dropdowns (one open at a time, Esc/outside click closes, focus returns); styles are Editorial / Swiss / Magazine. No hamburger: section links wrap under the rubric on phones.
 - An entry page shows the rubric of its entry (`modes.js` syncs and remembers it), so arriving from another rubric (e.g. Latest) never shows the wrong rubric or links. Tests: `tests/journeys.spec.js` — add a journey test whenever a new way of arriving on a page is added.
+- Findability: entry titles in lists link to the entry's own page (`entry-title.html`; plain text on the page itself); choosing a section scrolls it into view (the banner and Latest list push content down). Tests: `tests/findability.spec.js`.
 - Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 

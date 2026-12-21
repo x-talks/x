@@ -1,6 +1,6 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
   <div class="entry-tag">{{ .Params.series }}</div>
-  <div class="entry-title">{{ .Title }}</div>
+  <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ with .Params.artist }} · {{ . }}{{ end }}{{ with .Params.duration }} · {{ . }}{{ end }}</div>
   {{ with .Params.audio_url }}
   <audio class="entry-audio" controls preload="none"><source src="{{ . }}"/></audio>
