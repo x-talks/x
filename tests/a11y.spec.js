@@ -21,21 +21,21 @@ test.describe('Keyboard access', () => {
     await expect(page.locator('#mode-art')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#lyrics-section')).toBeVisible();
+    await expect(page.locator('#music-lyrics')).toBeVisible();
     await expect(page.locator('#blog-section')).toBeHidden();
   });
 
   test('section headings are buttons that collapse with Enter and Space', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art' });
-    const heading = page.locator('#lyrics-section h2 button');
+    const heading = page.locator('#music-section h2 button');
     await heading.focus();
     await expect(heading).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Enter');
     await expect(heading).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#lyrics-section .entry-lyrics')).toBeHidden();
+    await expect(page.locator('#music-lyrics .entry-lyrics')).toBeHidden();
     await page.keyboard.press('Space');
     await expect(heading).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#lyrics-section .entry-lyrics')).toBeVisible();
+    await expect(page.locator('#music-lyrics .entry-lyrics')).toBeVisible();
   });
 
   test('focused controls show a visible outline', async ({ page }) => {

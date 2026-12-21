@@ -36,7 +36,7 @@
     </div>
     <nav aria-label="{{ i18n "aria_main_nav" }}">
       <ul id="nav-list">
-        {{ range hugo.Data.structure.sections }}
+        {{ range where hugo.Data.structure.sections "parent" "eq" nil }}
         <li data-rubrics="{{ delimit .rubrics " " }}"><a href="#" onclick="showCategory('{{ .id }}');return false;">{{ i18n (printf "sec_%s" .id) }}</a></li>
         {{ end }}
         <li><a href="#" onclick="showCategory('all');return false;">{{ i18n "nav_all" }}</a></li>

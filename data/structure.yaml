@@ -20,10 +20,11 @@ sections:
   - id: music
     partial: entry-music.html
     rubrics: [art]
-    subs: [instrumental, beats, acapella]
-  - id: lyrics
+    subs: [instrumental, beats, acapella, lyrics]  # "lyrics" is filled from the content section lyrics (see parent below)
+  - id: lyrics        # a content type, shown as the sub-section "lyrics" of its parent section, not as a section of its own
     partial: entry-lyrics.html
     rubrics: [art]
+    parent: music
     subs: []
   - id: dance
     partial: entry-dance.html

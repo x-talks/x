@@ -53,7 +53,7 @@ test.describe('Original next to translation', () => {
   test('the toggle also works on the home page list', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'art', introSeen: true });
     await page.locator(TOGGLE).click();
-    await expect(page.locator('#lyrics-section .lyrics-original').first()).toBeVisible();
+    await expect(page.locator('#music-lyrics .lyrics-original').first()).toBeVisible();
   });
 
   test('on a phone the original stacks below its stanza without overflow', async ({ browser }) => {

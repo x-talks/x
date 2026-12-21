@@ -30,7 +30,7 @@ test.describe('Navigating from an entry page', () => {
     await page.waitForURL(LANGS.en);
     await expect(page.locator('#mode-philosophy')).toHaveClass(/active/);
     await expect(page.locator('#blog-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
   });
 
   test('clicking a nav section goes home and shows only that section', async ({ page }) => {
@@ -38,7 +38,7 @@ test.describe('Navigating from an entry page', () => {
     await page.evaluate(() => showCategory('music'));
     await page.waitForURL(url => url.toString().startsWith(LANGS.tr) && url.hash === '#music');
     await expect(page.locator('#music-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#youtube-section')).toBeHidden();
     await expect(page.locator('#dance-section')).toBeHidden();
   });
 
@@ -46,7 +46,7 @@ test.describe('Navigating from an entry page', () => {
     await open(page, LYRICS.de, { mode: 'art' });
     await page.evaluate(() => showCategory('all'));
     await page.waitForURL(LANGS.de);
-    for (const id of ['youtube', 'music', 'lyrics', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
+    for (const id of ['youtube', 'music', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
   });
 });
 
@@ -115,7 +115,7 @@ test.describe('Mobile', () => {
     await expect(page.locator('#nav-list')).toBeVisible();
     await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
     await expect(page.locator('#dance-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
     await ctx.close();
   });
 });

@@ -77,7 +77,7 @@ The header toggle has four rubrics. Every entry belongs to exactly one, set via 
 | Rubric (`mode:`) | Sections |
 |---|---|
 | `tech`, `philosophy` (same structure) | Blog, Podcast, YouTube, Sources |
-| `art` | YouTube, Music, Lyrics, Dance |
+| `art` | YouTube, Music (with Instrumental, Beats, Acapella, **Lyrics**), Dance |
 | `about` | About Me (the CV page) |
 
 Sections with sub-sections need a matching `subsection:` in the front matter. The build fails with a clear error if it is missing or unknown.
@@ -89,7 +89,8 @@ Sections with sub-sections need a matching `subsection:` in the front matter. Th
 | youtube | `shorts`, `videos` |
 | sources | `internet`, `papers`, `books` |
 | music | `instrumental`, `beats`, `acapella` |
-| lyrics, dance | none |
+| lyrics | none (stays `content/<lang>/lyrics/`; shown as the last sub-section of Music, see `parent: music` in `data/structure.yaml`) |
+| dance | none |
 
 The structure (rubrics, sections, sub-sections) lives in `data/structure.yaml`; the labels per language in `i18n/{de,en,tr}.yaml`. Every rubric also has an "All" nav item that lists all of its sections.
 

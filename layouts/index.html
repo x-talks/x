@@ -37,8 +37,9 @@
 
 {{ define "main" }}
 
-{{ range hugo.Data.structure.sections }}
+{{ range where hugo.Data.structure.sections "parent" "eq" nil }}
 {{ $section := . }}
+{{ $children := where hugo.Data.structure.sections "parent" $section.id }}
 {{ $pages := where site.RegularPages "Section" $section.id }}
 <section id="{{ $section.id }}-section" class="category" data-rubrics="{{ delimit $section.rubrics " " }}">
   <h2 onclick="toggleSection(this)"><button type="button" aria-expanded="true">{{ i18n (printf "sec_%s" $section.id) }}</button></h2>
@@ -51,7 +52,11 @@
     {{ range $sub := $section.subs }}
     <div class="block" id="{{ $section.id }}-{{ $sub }}">
       <h3 class="sub-title">{{ i18n (printf "sub_%s" $sub) }}</h3>
-      {{ range where $pages "Params.subsection" $sub }}{{ partial $section.partial . }}{{ end }}
+      {{ with index (where $children "id" $sub) 0 }}
+        {{ $child := . }}{{ range where site.RegularPages "Section" $child.id }}{{ partial $child.partial . }}{{ end }}
+      {{ else }}
+        {{ range where $pages "Params.subsection" $sub }}{{ partial $section.partial . }}{{ end }}
+      {{ end }}
       <p class="empty-note">{{ i18n "coming_soon" }}</p>
     </div>
     {{ end }}

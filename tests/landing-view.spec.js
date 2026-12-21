@@ -81,7 +81,7 @@ test.describe('Opening a rubric with a tile', () => {
       await expectStartPage(page, 'before');
       await tile(page, rubric).click();
       await expectRubricOpen(page, rubric);
-      const expectedLinks = { tech: 5, philosophy: 5, art: 5, about: 1 }[rubric];
+      const expectedLinks = { tech: 5, philosophy: 5, art: 4, about: 1 }[rubric];
       await expect(page.locator('#nav-list li:visible')).toHaveCount(expectedLinks);
     });
   }
@@ -169,7 +169,7 @@ test.describe('Moving around keeps the view', () => {
     await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
     await expectRubricOpen(page, 'art');
     await expect(page.locator('#youtube-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
   });
 
   test('entry pages and list pages keep their rubric bar (they belong to a rubric)', async ({ page }) => {

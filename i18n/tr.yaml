@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Kaynaklar
 sec_music: Müzik
-sec_lyrics: Şarkı Sözleri
 sec_dance: Dans
 sec_about: Hakkımda
 sub_observations: Gözlemler
@@ -23,6 +22,7 @@ sub_papers: Makaleler
 sub_books: Kitaplar
 sub_instrumental: Instrumental
 sub_beats: Beats
+sub_lyrics: Şarkı Sözleri
 sub_acapella: Acapella
 skip: Geç
 about_heading: Ben kimim

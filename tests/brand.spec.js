@@ -52,7 +52,7 @@ test.describe('Going home', () => {
       await page.waitForURL(LANGS.de);
       await expect(page.locator('.tile')).toHaveCount(4);
       await expect(page.locator('#mode-toggle')).toBeHidden(); // the start page shows only heading and tiles
-      await expect(page.locator('#lyrics-section')).toBeHidden();
+      await expect(page.locator('#music-lyrics')).toBeHidden();
       await expect(page.locator('#intro-container')).toBeHidden();
       await expect(page.locator('.tile[data-rubric="art"]')).toHaveClass(/active/); // the rubric of the entry
     });
@@ -73,13 +73,13 @@ test.describe('Going home', () => {
       await page.setViewportSize({ width: 1280, height: 720 });
       await open(page, LANGS.de, { mode: 'art' });
       await page.evaluate(() => { /** @type {any} */ (window).__sameDocument = true; });
-      await expect(page.locator('#lyrics-section')).toBeVisible(); // a rubric is open
+      await expect(page.locator('#music-lyrics')).toBeVisible(); // a rubric is open
       await page.evaluate(() => showCategory('dance'));
       await page.evaluate(() => scrollTo(0, 400));
       await page.locator(selector).click();
       await expect(page.locator('.welcome-tagline')).toBeVisible();
       await expect(page.locator('.tile')).toHaveCount(4);
-      for (const hidden of ['#mode-toggle', '#nav-list', '#latest', '#rubric-banner', '#youtube-section', '#lyrics-section', '#dance-section']) {
+      for (const hidden of ['#mode-toggle', '#nav-list', '#latest', '#rubric-banner', '#youtube-section', '#music-section', '#dance-section']) {
         await expect(page.locator(hidden), hidden).toBeHidden();
       }
       await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
@@ -92,7 +92,7 @@ test.describe('Going home', () => {
     await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); });
     await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
     await expect(page.locator('#youtube-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
     await page.locator('header h1 a').click();
     await expect(page.locator('.tile').first()).toBeVisible();
     await expect(page.locator('#youtube-section')).toBeHidden();

@@ -12,17 +12,17 @@ const LYRICS_URL = BASE + 'tr/lyrics/affettim-seni/';
 const SECTIONS = {
   tech:       ['blog', 'podcast', 'youtube', 'sources'],
   philosophy: ['blog', 'podcast', 'youtube', 'sources'],
-  art:        ['youtube', 'music', 'lyrics', 'dance'],
+  art:        ['youtube', 'music', 'dance'],
   about:      ['about'],
 };
-const ALL_SECTIONS = ['blog', 'podcast', 'youtube', 'sources', 'music', 'lyrics', 'dance', 'about'];
+const ALL_SECTIONS = ['blog', 'podcast', 'youtube', 'sources', 'music', 'dance', 'about'];
 
 const SUBS = {
   blog: ['observations', 'findings'],
   podcast: ['sessions', 'sources'],
   youtube: ['shorts', 'videos'],
   sources: ['internet', 'papers', 'books'],
-  music: ['instrumental', 'beats', 'acapella'],
+  music: ['instrumental', 'beats', 'acapella', 'lyrics'],
 };
 
 /** @param {import('@playwright/test').Page} page @param {string} url @param {string} mode */
@@ -82,12 +82,28 @@ test.describe('Sub-sections', () => {
     });
   }
 
-  test('lyrics and dance have no sub-sections', async ({ page }) => {
+  test('dance has no sub-sections', async ({ page }) => {
     await page.goto(URLS.en, { waitUntil: 'domcontentloaded' });
-    for (const id of ['lyrics', 'dance']) {
-      await expect(page.locator(`#${id}-section .block`)).toHaveCount(1);
-      await expect(page.locator(`#${id}-section .sub-title`)).toHaveCount(0);
+    await expect(page.locator('#dance-section .block')).toHaveCount(1);
+    await expect(page.locator('#dance-section .sub-title')).toHaveCount(0);
+  });
+
+  test('lyrics are a sub-section of music (last one), not a section of their own', async ({ page }) => {
+    for (const [url, title] of [[URLS.de, 'Songtexte'], [URLS.en, 'Lyrics'], [URLS.tr, 'Şarkı Sözleri']]) {
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#lyrics-section')).toHaveCount(0);
+      const subs = page.locator('#music-section .sub-title');
+      expect((await subs.last().textContent())?.trim(), url).toBe(title);
+      await expect(page.locator('#music-lyrics .entry-lyrics')).toHaveCount(1);
+      await expect(page.locator('#music-instrumental .entry-lyrics')).toHaveCount(0);
     }
+  });
+
+  test('the lyrics sub-section is indented like the other sub-sections, and a section link to Lyrics does not exist', async ({ page }) => {
+    await page.goto(URLS.en, { waitUntil: 'domcontentloaded' });
+    const xs = await page.locator('#music-section .block').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().x)));
+    expect(new Set(xs).size).toBe(1);
+    expect(await page.locator('#nav-list li a').allTextContents()).not.toContain('Lyrics');
   });
 
   test('empty sub-sections show a coming-soon note, filled ones do not', async ({ page }) => {
@@ -99,7 +115,7 @@ test.describe('Sub-sections', () => {
   test('entries only appear in their own rubric', async ({ page }) => {
     await openInMode(page, URLS.de, 'art');
     await expect(page.locator('#blog-section .entry:visible')).toHaveCount(0);
-    await expect(page.locator('#lyrics-section .entry:visible')).toHaveCount(1);
+    await expect(page.locator('#music-lyrics .entry:visible')).toHaveCount(1);
   });
 });
 
@@ -136,7 +152,7 @@ test.describe('Nav and "All"', () => {
   });
 
   test('ART nav: YouTube, Music, Lyrics, Dance, All', async ({ page }) => {
-    expect(await visibleNav(page, 'art')).toEqual(['YouTube', 'Music', 'Lyrics', 'Dance', 'All']);
+    expect(await visibleNav(page, 'art')).toEqual(['YouTube', 'Music', 'Dance', 'All']);
   });
 
   test('ABOUT ME nav: only All', async ({ page }) => {
@@ -146,7 +162,7 @@ test.describe('Nav and "All"', () => {
   test('a single section can be picked, and "All" restores the rubric only', async ({ page }) => {
     await openInMode(page, URLS.de, 'art');
     await page.evaluate(() => showCategory('dance'));
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
     await expect(page.locator('#dance-section')).toBeVisible();
     await page.evaluate(() => showCategory('all'));
     for (const id of SECTIONS.art) await expect(page.locator(`#${id}-section`)).toBeVisible();
@@ -155,10 +171,10 @@ test.describe('Nav and "All"', () => {
 
   test('collapsing a section hides its content without leaking other rubrics', async ({ page }) => {
     await openInMode(page, URLS.de, 'art');
-    await page.evaluate(() => toggleSection(document.querySelector('#lyrics-section h2')));
-    await expect(page.locator('#lyrics-section .entry-lyrics')).toBeHidden();
-    await page.evaluate(() => toggleSection(document.querySelector('#lyrics-section h2')));
-    await expect(page.locator('#lyrics-section .entry-lyrics')).toBeVisible();
+    await page.evaluate(() => toggleSection(document.querySelector('#music-section h2')));
+    await expect(page.locator('#music-lyrics .entry-lyrics')).toBeHidden();
+    await page.evaluate(() => toggleSection(document.querySelector('#music-section h2')));
+    await expect(page.locator('#music-lyrics .entry-lyrics')).toBeVisible();
     await expect(page.locator('#blog-section .entry:visible')).toHaveCount(0);
   });
 });
@@ -193,7 +209,7 @@ test.describe('Lyrics entry', () => {
   for (const [lang, title] of [['de', 'Ich habe dir verziehen'], ['en', 'I have forgiven you'], ['tr', 'Affettim seni']]) {
     test(`${lang}: lyrics listed with title and artist credit`, async ({ page }) => {
       await openInMode(page, URLS[lang], 'art');
-      const entry = page.locator('#lyrics-section .entry-lyrics');
+      const entry = page.locator('#music-lyrics .entry-lyrics');
       await expect(entry.locator('.entry-title')).toHaveText(title);
       await expect(entry.locator('.entry-meta')).toContainText('mr.sgsz');
     });

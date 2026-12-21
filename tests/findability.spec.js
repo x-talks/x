@@ -28,7 +28,7 @@ test.describe('Entry titles in lists lead to the entry', () => {
   });
 
   test('titles of lyrics, blog and podcast entries link too, and the home page lists have no dead links', async ({ page }) => {
-    for (const [mode, selector] of [['art', '#lyrics-section'], ['philosophy', '#blog-section'], ['tech', '#podcast-section']]) {
+    for (const [mode, selector] of [['art', '#music-lyrics'], ['philosophy', '#blog-section'], ['tech', '#podcast-section']]) {
       await open(page, LANGS.de, { mode, introSeen: true });
       await page.evaluate(m => switchMode(m), mode);
       await expect(page.locator(`${selector} .entry-title a`).first()).toHaveAttribute('href', /\/x\/[a-z]+\/[a-z0-9-]+\/$/);
@@ -50,7 +50,7 @@ test.describe('Choosing a section brings it into view', () => {
   test('every section link of every rubric brings its section and its first content into view', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await open(page, LANGS.de, { mode: 'tech', introSeen: true });
-    for (const [mode, ids] of [['tech', ['blog', 'podcast', 'youtube', 'sources']], ['art', ['youtube', 'music', 'lyrics', 'dance']]]) {
+    for (const [mode, ids] of [['tech', ['blog', 'podcast', 'youtube', 'sources']], ['art', ['youtube', 'music', 'dance']]]) {
       await page.evaluate(m => switchMode(m), mode);
       for (const id of ids) {
         await page.evaluate(i => showCategory(i), id);
@@ -64,14 +64,14 @@ test.describe('Choosing a section brings it into view', () => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
     await page.evaluate(() => showCategory('dance'));
     await page.evaluate(() => showCategory('all'));
-    for (const id of ['youtube', 'music', 'lyrics', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
+    for (const id of ['youtube', 'music', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
   });
 
   test('a link with a section in the address (/#youtube) opens that section', async ({ page }) => {
     await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
     await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
     await expect(page.locator('#youtube-section')).toBeVisible();
-    await expect(page.locator('#lyrics-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics')).toBeHidden();
     await expect(page.locator('#youtube-videos .entry-title')).toBeInViewport();
   });
 

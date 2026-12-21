@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Sources
 sec_music: Music
-sec_lyrics: Lyrics
 sec_dance: Dance
 sec_about: About Me
 sub_observations: Observations
@@ -23,6 +22,7 @@ sub_papers: Papers
 sub_books: Books
 sub_instrumental: Instrumental
 sub_beats: Beats
+sub_lyrics: Lyrics
 sub_acapella: Acapella
 skip: Skip
 about_heading: Who I am

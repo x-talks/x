@@ -114,7 +114,7 @@ test.describe('Using the tiles', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#welcome')).toBeHidden();
-    await expect(page.locator('#lyrics-section')).toBeVisible();
+    await expect(page.locator('#music-lyrics')).toBeVisible();
   });
 
   test('the logo returns to the welcome section at the top', async ({ page }) => {

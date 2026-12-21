@@ -1,6 +1,6 @@
 ---
 name: lyrics
-description: Use when the user types /lyrics or pastes song lyrics to publish. Restores line/stanza breaks, creates the lyrics entry in DE/EN/TR (original + two translations) under ART → Lyrics, and optionally links it to a music video.
+description: Use when the user types /lyrics or pastes song lyrics to publish. Restores line/stanza breaks, creates the lyrics entry in DE/EN/TR (original + two translations) under ART → Music → Lyrics, and optionally links it to a music video.
 ---
 
 # /lyrics — publish song lyrics in three languages

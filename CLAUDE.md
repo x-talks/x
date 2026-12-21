@@ -27,6 +27,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 ## Rubrics, sections and sub-sections
 - Header toggle (four rubrics): TECH / PHILOSOPHY / ART / ABOUT ME. Entry front matter: `mode: tech|philosophy|art|about`.
 - Structure is data: `data/structure.yaml` (rubrics, sections, which rubrics show them, sub-sections). `layouts/index.html` and the nav are generated from it. Labels live in `i18n/{de,en,tr}.yaml` (translated; international words like Blog, Podcast, YouTube, Beats, Acapella stay as is). Add a key to all three files when adding a label.
+- Lyrics are a sub-section of Music (last one), not a section of their own: in `data/structure.yaml` the content type `lyrics` has `parent: music` and `music.subs` lists `lyrics`; `index.html` fills that block from the `lyrics` content (URLs stay `/lyrics/<slug>/`), nav and section loops skip entries with a `parent`. Another content type can be nested the same way.
 - Sections with sub-sections need `subsection:` in front matter; the build errors otherwise (guard in `layouts/index.html`). Each section names its partial in `data/structure.yaml`; `single.html`/`list.html` look it up there, so a new section only needs data + i18n + partial.
 - Every block (sub-section, or section without sub-sections) shows a "Coming soon" note when it has no entry in the active rubric. Every rubric nav ends with "All".
 - Rubric logic lives in `assets/js/modes.js` (`switchMode`, `showCategory`, `toggleSection`); `script.js` holds the rest.

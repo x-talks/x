@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Quellen
 sec_music: Musik
-sec_lyrics: Songtexte
 sec_dance: Tanz
 sec_about: Über mich
 sub_observations: Beobachtungen
@@ -23,6 +22,7 @@ sub_papers: Fachartikel
 sub_books: Bücher
 sub_instrumental: Instrumental
 sub_beats: Beats
+sub_lyrics: Songtexte
 sub_acapella: Acapella
 skip: Überspringen
 about_heading: Wer ich bin

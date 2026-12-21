@@ -58,7 +58,7 @@ test.describe('State survives a language switch', () => {
     for (const lang of ['en', 'tr', 'de']) {
       await switchLanguage(page, lang);
       await expect(page.locator('#mode-art')).toHaveClass(/active/);
-      await expect(page.locator('#lyrics-section')).toBeVisible();
+      await expect(page.locator('#music-lyrics')).toBeVisible();
       await expect(page.locator('#blog-section')).toBeHidden();
       await expect(page.locator('body')).toHaveClass(/dark/);
       await expect(page.locator('body')).toHaveClass(/theme-swiss/);
@@ -126,7 +126,7 @@ test.describe('Language switch keeps you on the same page', () => {
 
 test.describe('Translations are complete', () => {
   const ENGLISH_UI = ['Skip', 'Who I am', 'Coming soon', 'External link', 'Read the original', 'Observations',
-    'Findings', 'Music', 'Lyrics', 'Dance', 'Papers', 'Books', 'Sources', 'About Me', 'Episode', ' read'];
+    'Findings', 'Music', 'Dance', 'Papers', 'Books', 'Sources', 'About Me', 'Episode', ' read'];
   const UI = '#mode-toggle, #nav-list, .category > h2, .sub-title, .empty-note, .entry-meta, .entry-tag, .format-badge, .entry-link';
 
   for (const lang of ['de', 'tr']) {
@@ -152,7 +152,7 @@ test.describe('Translations are complete', () => {
   test('dates use the page language', async ({ page }) => {
     for (const [lang, date] of [['de', '29. November 2026'], ['en', 'November 29, 2026'], ['tr', '29 Kasım 2026']]) {
       await open(page, LANGS[lang], { mode: 'art' });
-      await expect(page.locator('#lyrics-section .entry-meta')).toContainText(date);
+      await expect(page.locator('#music-lyrics .entry-meta')).toContainText(date);
     }
   });
 

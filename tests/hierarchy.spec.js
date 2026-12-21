@@ -62,8 +62,8 @@ test.describe('Content is indented under its section', () => {
 
   test('sections without sub-sections are indented the same way', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
-    const h2 = await metrics(page.locator('#lyrics-section h2'));
-    const entry = await metrics(page.locator('#lyrics-section .entry:visible').first());
+    const h2 = await metrics(page.locator('#music-section h2'));
+    const entry = await metrics(page.locator('#music-lyrics .entry:visible').first());
     expect(entry.x - h2.x).toBeGreaterThanOrEqual(10);
   });
 
