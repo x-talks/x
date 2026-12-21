@@ -15,11 +15,16 @@ test.describe('Header layout', () => {
       for (const mode of ['tech', 'art', 'about']) {
         await open(page, LANGS.de, { mode, introSeen: true });
         await page.evaluate(m => switchMode(m), mode);
-        const toggle = await box(page.locator('#mode-toggle'));
-        const list = await box(page.locator('#nav-list'));
-        expect(Math.abs(list.x - toggle.x), `${mode} left edge`).toBeLessThanOrEqual(2);
-        expect(list.y, `${mode} below the rubric`).toBeGreaterThanOrEqual(toggle.y + toggle.height - 1);
-        expect(list.y - (toggle.y + toggle.height), `${mode} directly below`).toBeLessThan(40);
+        // fonts and images can still shift the layout a moment after load, so wait for it to settle
+        await expect.poll(async () => {
+          const toggle = await box(page.locator('#mode-toggle'));
+          const list = await box(page.locator('#nav-list'));
+          return {
+            sameLeftEdge: Math.abs(list.x - toggle.x) <= 2,
+            belowRubric: list.y >= toggle.y + toggle.height - 1,
+            directlyBelow: list.y - (toggle.y + toggle.height) < 40,
+          };
+        }, { message: `${name}/${mode}` }).toEqual({ sameLeftEdge: true, belowRubric: true, directlyBelow: true });
       }
     });
   }
