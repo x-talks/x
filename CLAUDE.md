@@ -49,6 +49,7 @@ docs/superpowers/         # Specs and plans (history, not a live to-do list)
 - Findability: entry titles in lists link to the entry's own page (`entry-title.html`; plain text on the page itself); choosing a section scrolls it into view (the banner and Latest list push content down). Tests: `tests/findability.spec.js`.
 - Hierarchy: section title (h2, biggest, bold) > sub-section label (`.sub-title`, bold, full colour) > entry title (serif) > entry series tag (`.entry-tag`, small grey). Content blocks (`.block`) are indented with a 2px left rule. Tests: `tests/hierarchy.spec.js`.
 - Accessibility: rubric toggle and section headings are real `<button>`s; follows `prefers-color-scheme` until the visitor chooses.
+- No repetition: `entry-tag.html` leaves the series line out on the home page when the sub-section heading above says the same (e.g. series "Songtexte" under "Songtexte", "Video" under "Videos"; the episode number stays); entry pages keep it. The Latest hint hides while the list is open. Tests: `tests/redundancy.spec.js`.
 - Lyrics: one stanza per Markdown paragraph, one line per source line (CSS `white-space: pre-line`); translate `series` per language.
 
 ## Commands

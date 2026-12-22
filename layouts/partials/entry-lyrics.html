@@ -14,7 +14,7 @@
 {{- $single := eq page.RelPermalink .RelPermalink -}}
 {{- $synced := and $single $videoPage (eq (len $times) (len $stanzas)) -}}
 <div class="entry entry-lyrics" data-mode="{{ .Params.mode }}">
-  <div class="entry-tag">{{ .Params.series }}</div>
+  {{ partial "entry-tag.html" (dict "page" . "suffix" "") }}
   <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ with .Params.artist }} · {{ . }}{{ end }}
   {{- with $videoPage }} · <a class="entry-link" href="{{ .RelPermalink }}">▶ {{ i18n "listen" }}</a>{{ end }}</div>

@@ -1,5 +1,5 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
-  <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · #{{ .Params.episode }}{{ end }}</div>
+  {{ partial "entry-tag.html" (dict "page" . "suffix" (cond (not (not .Params.episode)) (printf "#%v" .Params.episode) "")) }}
   <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }}{{ if .Params.duration }} · {{ .Params.duration }}{{ end }}
   {{- with .Params.lyrics }}{{ with site.GetPage (printf "lyrics/%s" .) }} · <a class="entry-link" href="{{ .RelPermalink }}">{{ i18n "read_lyrics" }}</a>{{ end }}{{ end }}</div>

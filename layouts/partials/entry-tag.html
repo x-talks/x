@@ -1,0 +1,14 @@
+{{- /* Small grey line above an entry: its series (and episode). On the home page the series is left out when the
+       sub-section heading right above already says it (Songtexte / Shorts / Video in "Videos" ...). */ -}}
+{{- $p := .page -}}
+{{- $series := $p.Params.series | default "" -}}
+{{- $sub := $p.Params.subsection | default "" -}}
+{{- if eq $p.Section "lyrics" }}{{ $sub = "lyrics" }}{{ end -}}
+{{- $redundant := false -}}
+{{- if and page.IsHome $series $sub -}}
+  {{- if hasPrefix (lower (i18n (printf "sub_%s" $sub))) (lower $series) }}{{ $redundant = true }}{{ end -}}
+{{- end -}}
+{{- $parts := slice -}}
+{{- if and $series (not $redundant) }}{{ $parts = $parts | append $series }}{{ end -}}
+{{- if .suffix }}{{ $parts = $parts | append .suffix }}{{ end -}}
+{{- if $parts }}<div class="entry-tag">{{ delimit $parts " · " }}</div>{{ end -}}

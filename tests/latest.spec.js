@@ -109,4 +109,13 @@ test.describe('Latest strip', () => {
     expect(await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     await ctx.close();
   });
+
+  test('the hint is not repeated while the list is open', async ({ page }) => {
+    await open(page, LANGS.de);
+    await expect(page.locator('#latest .latest-hint')).toBeVisible();
+    await openLatest(page);
+    await expect(page.locator('#latest .latest-hint')).toBeHidden();
+    await page.locator('#latest summary').click();
+    await expect(page.locator('#latest .latest-hint')).toBeVisible();
+  });
 });

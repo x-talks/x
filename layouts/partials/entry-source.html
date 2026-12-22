@@ -1,5 +1,5 @@
 <div class="entry" data-mode="{{ .Params.mode }}">
-  <div class="entry-tag">{{ .Params.series }}{{ if .Params.episode }} · #{{ .Params.episode }}{{ end }}</div>
+  {{ partial "entry-tag.html" (dict "page" . "suffix" (cond (not (not .Params.episode)) (printf "#%v" .Params.episode) "")) }}
   <div class="entry-title">{{ partial "entry-title.html" . }}</div>
   <div class="entry-meta">{{ .Date | time.Format ":date_long" }} · {{ i18n "external_link" }}</div>
   <div class="entry-body">{{ .Content }}</div>
