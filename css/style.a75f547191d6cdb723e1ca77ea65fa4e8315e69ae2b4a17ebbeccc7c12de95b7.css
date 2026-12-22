@@ -811,6 +811,7 @@ body.dark #rubric-banner img { filter: grayscale(1) brightness(0.75); }
 #latest summary h2 { margin: 0; }
 .latest-hint { font-size: 0.7rem; color: #444; min-width: 0; overflow-wrap: anywhere; }
 body.dark .latest-hint { color: #bbb; }
+#latest[open] .latest-hint { display: none; } /* the list below says it already */
 #latest summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 body.dark #latest summary { border-color: #333; }
 #latest ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd; }
