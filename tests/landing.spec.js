@@ -74,7 +74,7 @@ test.describe('Where it sits on the page', () => {
   });
 
   test('it exists only on the home page', async ({ page }) => {
-    for (const url of [LYRICS.de, BASE + 'youtube/ah-be-gulum/', BASE + 'blog/']) {
+    for (const url of [LYRICS.de, BASE + 'youtube/60-seconds-on-stillness/', BASE + 'blog/']) {
       await open(page, url, { introSeen: true, view: 'landing' });
       await expect(page.locator('#welcome')).toHaveCount(0);
     }

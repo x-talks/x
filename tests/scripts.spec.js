@@ -56,11 +56,10 @@ test.describe('new-video', () => {
     expect(slugify('Çok güzel ışık')).toBe('cok-guzel-isik');
   });
 
-  test('front matter matches the entry already on the site', async () => {
-    const generated = frontMatter({ title: 'Affettim seni', date: '2026-12-02', mode: 'art', subsection: 'videos', id, slug: 'ah-be-gulum', lyrics: 'affettim-seni' });
-    const existing = fs.readFileSync('content/de/youtube/ah-be-gulum.de.md', 'utf8');
-    // credits, tags and description are added by hand after the script ran
-    const norm = text => text.split('\n').filter(l => /^(title|date|mode|lyrics|subsection|series|youtube_id|slug):/.test(l)).sort().join('\n');
-    expect(norm(generated)).toBe(norm(existing));
+  test('front matter has the expected fields', async () => {
+    const generated = frontMatter({ title: 'Affettim seni', date: '2026-12-02', mode: 'art', subsection: 'videos', id, slug: 'affettim-seni-video', lyrics: 'affettim-seni' });
+    for (const line of ['title: "Affettim seni"', 'date: 2026-12-02', 'mode: art', 'lyrics: affettim-seni', 'subsection: videos', 'series: "Video"', `youtube_id: "${id}"`, 'slug: "affettim-seni-video"']) {
+      expect(generated.split('\n'), line).toContain(line);
+    }
   });
 });

@@ -46,7 +46,7 @@ for (const theme of ['editorial', 'swiss', 'magazine']) {
         }
         // Latest: collapsed with a hint, opens and closes
         expect(await page.locator('#latest').evaluate(el => /** @type {HTMLDetailsElement} */ (el).open)).toBe(false);
-        await expect(page.locator('#latest .latest-hint')).toContainText('Affettim seni');
+        await expect(page.locator('#latest .latest-hint')).toContainText('Ich habe dir verziehen');
         await openLatest(page);
         await expect(page.locator('#latest li').first()).toBeVisible();
         await page.locator('#latest summary').click();

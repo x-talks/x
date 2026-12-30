@@ -47,7 +47,7 @@ test.describe('Logo and name are links to the home page', () => {
 test.describe('Going home', () => {
   for (const selector of LINKS) {
     test(`from an entry page, ${selector} opens the start page (no intro replay) and remembers the entry's rubric`, async ({ page }) => {
-      await open(page, BASE + 'youtube/ah-be-gulum/', { mode: 'tech' });
+      await open(page, LYRICS.de, { mode: 'tech' });
       await page.locator(selector).click();
       await page.waitForURL(LANGS.de);
       await expect(page.locator('.tile')).toHaveCount(4);

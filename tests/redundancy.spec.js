@@ -31,8 +31,8 @@ test('the episode number stays even when the series is left out', async ({ page 
 test('on the entry page itself the series line stays: there is no heading above it', async ({ page }) => {
   await open(page, LYRICS.de);
   await expect(page.locator('.entry-tag')).toHaveText('Songtexte');
-  await open(page, LANGS.de + 'youtube/ah-be-gulum/');
-  await expect(page.locator('.entry-tag')).toHaveText('Video');
+  await open(page, LANGS.de + 'youtube/60-seconds-on-stillness/');
+  await expect(page.locator('.entry-tag')).toHaveText('Shorts · #1');
 });
 
 test('no entry line repeats the heading above it, in any language and rubric', async ({ page }) => {

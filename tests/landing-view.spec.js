@@ -68,7 +68,7 @@ test.describe('Opening the website', () => {
       const html = await (await request.get(url)).text();
       expect(html, url).toMatch(/<body[^>]*view-landing/);
     }
-    for (const url of [LYRICS.de, BASE + 'youtube/ah-be-gulum/', BASE + 'blog/']) {
+    for (const url of [LYRICS.de, BASE + 'youtube/60-seconds-on-stillness/', BASE + 'blog/']) {
       expect(await (await request.get(url)).text(), url).not.toMatch(/<body[^>]*view-landing/);
     }
   });
@@ -105,7 +105,7 @@ test.describe('The logo and the name lead back to the start page', () => {
     });
 
     test(`${selector}: from an entry page`, async ({ page }) => {
-      await open(page, BASE + 'youtube/ah-be-gulum/');
+      await open(page, BASE + 'youtube/60-seconds-on-stillness/');
       await page.locator(selector).click();
       await page.waitForURL(LANGS.de);
       await expectStartPage(page, 'from entry');
@@ -154,11 +154,11 @@ test.describe('Moving around keeps the view', () => {
   });
 
   test('a rubric or a section chosen on an entry page opens it on the home page', async ({ page }) => {
-    await open(page, BASE + 'youtube/ah-be-gulum/', { mode: 'tech' });
+    await open(page, BASE + 'youtube/60-seconds-on-stillness/', { mode: 'tech' });
     await page.locator('#mode-philosophy').click();
     await page.waitForURL(LANGS.de);
     await expectRubricOpen(page, 'philosophy', 'rubric button');
-    await open(page, BASE + 'youtube/ah-be-gulum/');
+    await open(page, LYRICS.de);
     await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
     await page.waitForURL(url => url.hash === '#dance');
     await expect(page.locator('#dance-section')).toBeVisible();

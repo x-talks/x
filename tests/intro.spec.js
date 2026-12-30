@@ -11,7 +11,7 @@ const introGone = page => expect(page.locator('#intro-container')).toBeHidden();
 
 test.describe('The intro comes back', () => {
   test('a visit by typing the address shows the intro on home and entry pages, in every language', async ({ page }) => {
-    for (const url of [LANGS.de, LANGS.en, LANGS.tr, LYRICS.de, BASE + 'youtube/ah-be-gulum/']) {
+    for (const url of [LANGS.de, LANGS.en, LANGS.tr, LYRICS.de, BASE + 'youtube/60-seconds-on-stillness/']) {
       await page.goto(url, { waitUntil: 'domcontentloaded' });
       await introVisible(page);
       await expect(page.locator('body')).toHaveClass(/intro-active/);

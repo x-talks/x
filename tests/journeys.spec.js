@@ -15,7 +15,7 @@ const NAV_DE = {
   about: ['Alle'],
 };
 const ENTRIES = {
-  video:   { url: BASE + 'youtube/ah-be-gulum/', rubric: 'art' },
+  video:   { url: BASE + 'youtube/60-seconds-on-stillness/', rubric: 'philosophy' },
   lyrics:  { url: LYRICS.de, rubric: 'art' },
   blog:    { url: BASE + 'blog/on-the-nature-of-daily-phenomena/', rubric: 'philosophy' },
   podcast: { url: BASE + 'podcast/escaping-the-productivity-trap/', rubric: 'tech' },
@@ -53,11 +53,11 @@ test.describe('Coming from the "Latest" list', () => {
     });
   }
 
-  test('the author\'s case: TECH -> Latest -> music video shows ART and the ART links', async ({ page }) => {
+  test('the author\'s case: TECH -> Latest -> lyrics shows ART and the ART links', async ({ page }) => {
     await open(page, LANGS.en, { mode: 'tech', introSeen: true });
     await openLatest(page);
     await page.locator('#latest li').first().locator('a').click();
-    await expect(page.locator('.entry-title')).toHaveText('Affettim seni');
+    await expect(page.locator('.entry-title')).toHaveText('I have forgiven you');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#mode-tech')).toHaveAttribute('aria-pressed', 'false');
     expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Music', 'Dance', 'All']);
@@ -87,21 +87,12 @@ test.describe('Opening an entry directly (link, bookmark, search result)', () =>
 
   test('a first visit without any remembered rubric also gets the entry\'s rubric', async ({ page }) => {
     await page.addInitScript(() => { sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
-    await page.goto(ENTRIES.video.url, { waitUntil: 'domcontentloaded' });
+    await page.goto(ENTRIES.lyrics.url, { waitUntil: 'domcontentloaded' });
     await expectRubric(page, 'art');
   });
 });
 
 test.describe('Moving between entries and pages', () => {
-  test('lyrics <-> video links keep ART', async ({ page }) => {
-    await open(page, LYRICS.de, { mode: 'tech', introSeen: true });
-    await expectRubric(page, 'art', 'lyrics');
-    await page.locator('.entry-link').click();
-    await expectRubric(page, 'art', 'video');
-    await page.locator('.entry-link').click();
-    await expectRubric(page, 'art', 'lyrics again');
-  });
-
   test('switching the language on an entry page keeps the entry\'s rubric and links', async ({ page }) => {
     await open(page, ENTRIES.blog.url, { mode: 'art', introSeen: true });
     await expectRubric(page, 'philosophy', 'blog');
@@ -124,7 +115,7 @@ test.describe('Moving between entries and pages', () => {
   });
 
   test('a section link on an entry page goes home showing that section of the entry\'s rubric', async ({ page }) => {
-    await open(page, ENTRIES.video.url, { mode: 'tech', introSeen: true });
+    await open(page, ENTRIES.lyrics.url, { mode: 'tech', introSeen: true });
     await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
     await page.waitForURL(url => url.toString().startsWith(LANGS.de) && url.hash === '#dance');
     await expect(page.locator('#dance-section')).toBeVisible();
@@ -140,7 +131,7 @@ test.describe('Moving between entries and pages', () => {
 
 test.describe('The rubric of a visit survives everything else', () => {
   test('reload on an entry page, style change and dark mode do not change the rubric', async ({ page }) => {
-    await open(page, ENTRIES.video.url, { mode: 'tech', introSeen: true });
+    await open(page, ENTRIES.lyrics.url, { mode: 'tech', introSeen: true });
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expectRubric(page, 'art', 'reload');
     await page.locator('#style-button').click();

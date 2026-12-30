@@ -3,7 +3,6 @@ title: "I have forgiven you"
 date: 2026-11-29
 mode: art
 original_lang: tr
-video: ah-be-gulum
 series: "Lyrics"
 artist: "mr.sgsz"
 tags: [lyrics, translation]

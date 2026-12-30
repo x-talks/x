@@ -12,26 +12,26 @@ test.describe('Latest strip', () => {
     const dates = await page.locator('#latest time').evaluateAll(ts => ts.map(t => t.getAttribute('datetime') || ''));
     expect(dates.length).toBe(3);
     expect([...dates].sort().reverse()).toEqual(dates);
-    // the newest items are the ART video and lyrics, even though the visitor is in TECH
-    await expect(page.locator('#latest li').first()).toContainText('Affettim seni');
-    await expect(page.locator('#latest li').nth(1)).toContainText('Ich habe dir verziehen');
+    // the newest items are the ART lyrics and the blog post, even though the visitor is in TECH
+    await expect(page.locator('#latest li').first()).toContainText('Ich habe dir verziehen');
+    await expect(page.locator('#latest li').nth(1)).toContainText('Über die Natur alltäglicher Phänomene');
   });
 
   test('EN and TR show their own (fewer) entries in their own language', async ({ page }) => {
     await open(page, LANGS.en);
     await expect(page.locator('#latest h2')).toHaveText('Latest');
-    await expect(page.locator('#latest li')).toHaveCount(2);
+    await expect(page.locator('#latest li')).toHaveCount(1);
     await open(page, LANGS.tr);
     await expect(page.locator('#latest h2')).toHaveText('Son eklenenler');
     await openLatest(page);
-    await expect(page.locator('#latest li').nth(1)).toContainText('Affettim seni');
+    await expect(page.locator('#latest li').first()).toContainText('Affettim seni');
   });
 
   test('each item names its rubric in the page language and its date is localized', async ({ page }) => {
     await open(page, LANGS.de);
     await openLatest(page);
     await expect(page.locator('#latest li').first().locator('.latest-rubric')).toHaveText('KUNST');
-    await expect(page.locator('#latest li').first().locator('time')).toHaveText('02.12.2026');
+    await expect(page.locator('#latest li').first().locator('time')).toHaveText('29.11.2026');
   });
 
   test('items link to the entry page and it opens', async ({ page }) => {
@@ -39,7 +39,7 @@ test.describe('Latest strip', () => {
     await skipIntro(page);
     await page.locator('.tile[data-rubric="art"]').click();
     await openLatest(page);
-    await page.locator('#latest li').nth(1).locator('a').click();
+    await page.locator('#latest li').first().locator('a').click();
     await expect(page.locator('.entry-title')).toHaveText('I have forgiven you');
   });
 
@@ -77,9 +77,9 @@ test.describe('Latest strip', () => {
 
   test('the hint names the newest entry, in the page language, and follows the language', async ({ page }) => {
     await open(page, LANGS.de);
-    await expect(page.locator('#latest .latest-hint')).toHaveText('Neu: Affettim seni · 02.12.2026');
+    await expect(page.locator('#latest .latest-hint')).toHaveText('Neu: Ich habe dir verziehen · 29.11.2026');
     await open(page, LANGS.en);
-    await expect(page.locator('#latest .latest-hint')).toContainText('New: Affettim seni');
+    await expect(page.locator('#latest .latest-hint')).toContainText('New: I have forgiven you');
     await open(page, LANGS.tr);
     await expect(page.locator('#latest .latest-hint')).toContainText('Yeni: Affettim seni');
   });

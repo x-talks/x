@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Lyrics: original next to translation, links between lyrics and music video
+ * Lyrics: original next to translation
  */
 const { test, expect } = require('@playwright/test');
 const { BASE, LANGS, LYRICS, open } = require('./helpers');
@@ -66,38 +66,5 @@ test.describe('Original next to translation', () => {
     expect(a && b && b.y > a.y && Math.abs(b.x - a.x) < 2).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     await ctx.close();
-  });
-});
-
-test.describe('Lyrics and music video are linked', () => {
-  for (const lang of ['de', 'en', 'tr']) {
-    test(`${lang}: lyrics → video → lyrics`, async ({ page, request }) => {
-      await open(page, LYRICS[lang], { mode: 'art', introSeen: true });
-      const listen = page.locator('.entry-lyrics .entry-link');
-      await expect(listen).toHaveCount(1);
-      const href = String(await listen.getAttribute('href'));
-      expect(href).toContain('/youtube/ah-be-gulum/');
-      expect((await request.get(new URL(href, page.url()).toString())).status()).toBe(200);
-
-      await listen.click();
-      await expect(page.locator('.entry-embed')).toHaveAttribute('src', /E9IxaEFtZH0/);
-      const back = page.locator('.entry .entry-link');
-      await expect(back).toHaveCount(1);
-      await back.click();
-      expect(page.url()).toBe(LYRICS[lang]);
-    });
-  }
-
-  test('link labels are translated', async ({ page }) => {
-    for (const [lang, label] of [['de', 'Anhören'], ['en', 'Listen'], ['tr', 'Dinle']]) {
-      await open(page, LYRICS[lang]);
-      await expect(page.locator('.entry-lyrics .entry-link')).toContainText(label);
-    }
-  });
-
-  test('music video entry exists in all languages under the same slug', async ({ request }) => {
-    for (const path of ['youtube/ah-be-gulum/', 'en/youtube/ah-be-gulum/', 'tr/youtube/ah-be-gulum/']) {
-      expect((await request.get(BASE + path)).status(), path).toBe(200);
-    }
   });
 });

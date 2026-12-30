@@ -3,7 +3,7 @@
  * Can a visitor find things? (Bug report: "where is the video? I can not find it in ART -> YouTube")
  */
 const { test, expect } = require('@playwright/test');
-const { openLatest, BASE, LANGS, open } = require('./helpers');
+const { openLatest, BASE, LANGS, LYRICS, open } = require('./helpers');
 
 const SIZES = [['desktop', 1280, 720], ['phone', 390, 844]];
 
@@ -18,11 +18,11 @@ test.describe('Entry titles in lists lead to the entry', () => {
     }
   });
 
-  test('clicking the title of the music video in ART -> YouTube -> Videos opens its page, still in ART', async ({ page }) => {
+  test('clicking the title of the lyrics in ART -> Music -> Lyrics opens its page, still in ART', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
-    await page.locator('#youtube-videos .entry-title a').click();
-    await page.waitForURL(BASE + 'youtube/ah-be-gulum/');
-    await expect(page.locator('.entry-title')).toHaveText('Affettim seni');
+    await page.locator('#music-lyrics .entry-title a').click();
+    await page.waitForURL(LYRICS.de);
+    await expect(page.locator('.entry-title')).toHaveText('Ich habe dir verziehen');
     await expect(page.locator('.entry-title a')).toHaveCount(0); // on its own page the title is plain text
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
   });
@@ -38,12 +38,12 @@ test.describe('Entry titles in lists lead to the entry', () => {
 
 test.describe('Choosing a section brings it into view', () => {
   for (const [name, width, height] of SIZES) {
-    test(`${name}: ART -> "YouTube" shows the music video title without any scrolling by hand`, async ({ page }) => {
+    test(`${name}: ART -> "Musik" shows the lyrics title without any scrolling by hand`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, LANGS.de, { mode: 'art', introSeen: true });
-      await page.locator('#nav-list a', { hasText: 'YouTube' }).click();
-      await expect(page.locator('#youtube-videos .entry-title')).toBeInViewport();
-      await expect(page.locator('#youtube-section h2')).toBeInViewport();
+      await page.locator('#nav-list a', { hasText: 'Musik' }).click();
+      await expect(page.locator('#music-lyrics .entry-title')).toBeInViewport();
+      await expect(page.locator('#music-section h2')).toBeInViewport();
     });
   }
 
@@ -67,19 +67,19 @@ test.describe('Choosing a section brings it into view', () => {
     for (const id of ['youtube', 'music', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
   });
 
-  test('a link with a section in the address (/#youtube) opens that section', async ({ page }) => {
+  test('a link with a section in the address (/#music) opens that section', async ({ page }) => {
     await page.addInitScript(() => { localStorage.setItem('mode', 'art'); sessionStorage.setItem('intro-seen', '1'); sessionStorage.setItem('view', 'rubric'); });
-    await page.goto(LANGS.de + '#youtube', { waitUntil: 'load' });
-    await expect(page.locator('#youtube-section')).toBeVisible();
-    await expect(page.locator('#music-lyrics')).toBeHidden();
-    await expect(page.locator('#youtube-videos .entry-title')).toBeInViewport();
+    await page.goto(LANGS.de + '#music', { waitUntil: 'load' });
+    await expect(page.locator('#music-section')).toBeVisible();
+    await expect(page.locator('#youtube-section')).toBeHidden();
+    await expect(page.locator('#music-lyrics .entry-title')).toBeInViewport();
   });
 
-  test('the Latest list is the quick way: the video is one click from the top of the home page', async ({ page }) => {
+  test('the Latest list is the quick way: the lyrics are one click from the top of the home page', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
-    await expect(page.locator('#latest .latest-hint')).toContainText('Affettim seni'); // visible without opening
+    await expect(page.locator('#latest .latest-hint')).toContainText('Ich habe dir verziehen'); // visible without opening
     await openLatest(page);
-    await expect(page.locator('#latest li').first()).toContainText('Affettim seni');
+    await expect(page.locator('#latest li').first()).toContainText('Ich habe dir verziehen');
     await expect(page.locator('#latest li').first()).toBeVisible();
   });
 });
