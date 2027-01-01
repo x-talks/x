@@ -71,3 +71,6 @@ tile_art: Müzik ve şarkı sözleri.
 tile_about: mr.sgsz'nin arkasındaki kişi.
 info: Açıklamayı göster veya gizle
 latest_new: "Yeni:"
+gate_label: Şifre
+gate_submit: Gir
+gate_wrong: "Yanlış şifre."

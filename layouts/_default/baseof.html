@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
+<html lang="{{ .Site.Language.Lang }}" data-gate="{{ site.Params.gateHash }}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,9 +8,17 @@
 {{ partial "head-meta.html" . }}
 {{ $css := resources.Get "css/style.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $gate := resources.Get "js/gate.js" | fingerprint }}<script src="{{ $gate.RelPermalink }}" integrity="{{ $gate.Data.Integrity }}"></script>
 </head>
 
 <body class="intro-active{{ if .IsHome }} view-landing{{ end }}" data-home="{{ .Site.Home.RelPermalink }}" data-base="{{ "" | relURL }}">
+
+<form id="gate" autocomplete="off">
+  <label for="gate-input">{{ i18n "gate_label" }}</label>
+  <input id="gate-input" type="password" autocomplete="current-password" required>
+  <button type="submit">{{ i18n "gate_submit" }}</button>
+  <p id="gate-error" role="alert" hidden>{{ i18n "gate_wrong" }}</p>
+</form>
 
 <!-- INTRO -->
 <div id="intro-container">

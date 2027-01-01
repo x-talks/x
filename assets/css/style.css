@@ -927,3 +927,12 @@ body:not(.view-landing) #welcome { display: none; }
 @keyframes view-rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 body.view-entering #latest, body.view-entering #rubric-banner, body.view-entering .category { animation: view-rise 0.45s ease-out; }
 @media (prefers-reduced-motion: reduce) { body.view-entering #latest, body.view-entering #rubric-banner, body.view-entering .category { animation: none; } }
+
+/* ── Password gate: while locked nothing but the form exists on screen ── */
+#gate { display: none; }
+html.locked body > *:not(#gate) { display: none !important; }
+html.locked #gate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; background: #000; color: #fff; font-family: monospace; }
+#gate label { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
+#gate input { width: min(16rem, 80vw); padding: 0.6rem; font: inherit; font-size: 1rem; color: #fff; background: transparent; border: 1px solid #ccc; text-align: center; }
+#gate button { padding: 0.5rem 1.6rem; font: inherit; letter-spacing: 0.15em; text-transform: uppercase; color: #000; background: #fff; border: 1px solid #fff; cursor: pointer; }
+#gate-error { margin: 0; font-size: 0.8rem; color: #ccc; }

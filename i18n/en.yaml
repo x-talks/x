@@ -71,3 +71,6 @@ tile_art: Music and lyrics.
 tile_about: Who is behind mr.sgsz.
 info: Show or hide description
 latest_new: "New:"
+gate_label: Password
+gate_submit: Enter
+gate_wrong: "Wrong password."

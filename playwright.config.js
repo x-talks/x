@@ -1,6 +1,10 @@
 // @ts-check
 const { defineConfig } = require('@playwright/test');
 
+// the site password is 1234; the page carries only this hash. Every test starts already unlocked (gate.spec.js overrides this).
+const ACCESS = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+const ORIGIN = new URL(process.env.BASE_URL || 'http://localhost:1313/x/').origin;
+
 module.exports = defineConfig({
   testDir: './tests',
   // tests that visit several pages need more time over the real internet than on localhost
@@ -10,6 +14,7 @@ module.exports = defineConfig({
   reporter: 'list',
   use: {
     headless: true,
+    storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'access', value: ACCESS }] }] },
   },
   webServer: process.env.BASE_URL ? undefined : {
     command: 'hugo server -p 1313 --renderToMemory --disableLiveReload --appendPort=false --baseURL http://localhost:1313/x/',
