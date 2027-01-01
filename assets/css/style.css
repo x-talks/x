@@ -931,7 +931,7 @@ body.view-entering #latest, body.view-entering #rubric-banner, body.view-enterin
 /* ── Password gate: comes after the intro (below it, z-index), the page stays visible but out of reach behind it ── */
 #gate { display: none; }
 html.locked #gate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: #000; color: #fff; font-family: monospace; }
-html.locked[data-home] #gate { align-items: flex-end; padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.5); } /* start page: the tiles show through */
+html.locked[data-home] #gate { align-items: flex-end; padding-bottom: calc(16vh + env(safe-area-inset-bottom)); background: rgba(0, 0, 0, 0.5); } /* start page: the tiles show through; well above the bottom edge, where phone browser toolbars can cover a fixed box */
 .gate-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.9rem 1rem; background: #000; border: 1px solid #ccc; }
 #gate label { flex-basis: 100%; text-align: center; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
 #gate input { width: min(12rem, 45vw); padding: 0.5rem; font: inherit; font-size: 1rem; color: #fff; background: transparent; border: 1px solid #ccc; text-align: center; }
