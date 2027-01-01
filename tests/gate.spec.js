@@ -48,7 +48,7 @@ test.describe('Password gate', () => {
 
   test('the page carries only the hash of the password', async ({ request }) => {
     const html = await (await request.get(BASE)).text();
-    expect(html).toMatch(/data-gate="[0-9a-f]{64}"/);
+    expect(html).toMatch(/data-gate="?[0-9a-f]{64}"?[ >]/);
     expect(html).not.toContain(`"${PASSWORD}"`);
   });
 });
