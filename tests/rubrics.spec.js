@@ -12,10 +12,10 @@ const LYRICS_URL = BASE + 'tr/lyrics/affettim-seni/';
 const SECTIONS = {
   tech:       ['blog', 'podcast', 'youtube', 'sources'],
   philosophy: ['blog', 'podcast', 'youtube', 'sources'],
-  art:        ['youtube', 'music', 'dance'],
+  art:        ['youtube', 'music'],
   about:      ['about'],
 };
-const ALL_SECTIONS = ['blog', 'podcast', 'youtube', 'sources', 'music', 'dance', 'about'];
+const ALL_SECTIONS = ['blog', 'podcast', 'youtube', 'sources', 'music', 'about'];
 
 const SUBS = {
   blog: ['observations', 'findings'],
@@ -82,12 +82,6 @@ test.describe('Sub-sections', () => {
     });
   }
 
-  test('dance has no sub-sections', async ({ page }) => {
-    await page.goto(URLS.en, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#dance-section .block')).toHaveCount(1);
-    await expect(page.locator('#dance-section .sub-title')).toHaveCount(0);
-  });
-
   test('lyrics are a sub-section of music (last one), not a section of their own', async ({ page }) => {
     for (const [url, title] of [[URLS.de, 'Songtexte'], [URLS.en, 'Lyrics'], [URLS.tr, 'Şarkı Sözleri']]) {
       await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -141,8 +135,8 @@ test.describe('Nav and "All"', () => {
     expect(await visibleNav(page, 'tech')).toEqual(['Blog', 'Podcast', 'YouTube', 'Sources', 'All']);
   });
 
-  test('ART nav: YouTube, Music, Lyrics, Dance, All', async ({ page }) => {
-    expect(await visibleNav(page, 'art')).toEqual(['YouTube', 'Music', 'Dance', 'All']);
+  test('ART nav: YouTube, Music, All', async ({ page }) => {
+    expect(await visibleNav(page, 'art')).toEqual(['YouTube', 'Music', 'All']);
   });
 
   test('ABOUT ME nav: only All', async ({ page }) => {
@@ -151,9 +145,9 @@ test.describe('Nav and "All"', () => {
 
   test('a single section can be picked, and "All" restores the rubric only', async ({ page }) => {
     await openInMode(page, URLS.de, 'art');
-    await page.evaluate(() => showCategory('dance'));
+    await page.evaluate(() => showCategory('youtube'));
     await expect(page.locator('#music-lyrics')).toBeHidden();
-    await expect(page.locator('#dance-section')).toBeVisible();
+    await expect(page.locator('#youtube-section')).toBeVisible();
     await page.evaluate(() => showCategory('all'));
     for (const id of SECTIONS.art) await expect(page.locator(`#${id}-section`)).toBeVisible();
     await expect(page.locator('#blog-section')).toBeHidden();

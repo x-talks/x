@@ -74,12 +74,12 @@ test.describe('Going home', () => {
       await open(page, LANGS.de, { mode: 'art' });
       await page.evaluate(() => { /** @type {any} */ (window).__sameDocument = true; });
       await expect(page.locator('#music-lyrics')).toBeVisible(); // a rubric is open
-      await page.evaluate(() => showCategory('dance'));
+      await page.evaluate(() => showCategory('youtube'));
       await page.evaluate(() => scrollTo(0, 400));
       await page.locator(selector).click();
       await expect(page.locator('.welcome-tagline')).toBeVisible();
       await expect(page.locator('.tile')).toHaveCount(4);
-      for (const hidden of ['#mode-toggle', '#nav-list', '#latest', '#rubric-banner', '#youtube-section', '#music-section', '#dance-section']) {
+      for (const hidden of ['#mode-toggle', '#nav-list', '#latest', '#rubric-banner', '#youtube-section', '#music-section']) {
         await expect(page.locator(hidden), hidden).toBeHidden();
       }
       await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);

@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Quellen
 sec_music: Musik
-sec_dance: Tanz
 sec_about: Über mich
 sub_observations: Beobachtungen
 sub_findings: Erkenntnisse
@@ -68,7 +67,7 @@ welcome: Rubrik wählen
 tagline: "Ich beschäftige mich mit Technik, Philosophie und Kunst und mit der Frage, wie Systeme, Menschen und Ideen zusammenhängen. Hier sammle ich meine Gedanken, Gespräche und Musik."
 tile_tech: Technik, Systeme und das Handwerk, Dinge zu bauen.
 tile_philosophy: Beobachtungen und Fragen zu Denken, Aufmerksamkeit und Alltag.
-tile_art: Musik, Songtexte und Tanz.
+tile_art: Musik und Songtexte.
 tile_about: Wer hinter mr.sgsz steckt.
 info: Beschreibung ein- oder ausblenden
 latest_new: "Neu:"

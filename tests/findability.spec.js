@@ -50,7 +50,7 @@ test.describe('Choosing a section brings it into view', () => {
   test('every section link of every rubric brings its section and its first content into view', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await open(page, LANGS.de, { mode: 'tech', introSeen: true });
-    for (const [mode, ids] of [['tech', ['blog', 'podcast', 'youtube', 'sources']], ['art', ['youtube', 'music', 'dance']]]) {
+    for (const [mode, ids] of [['tech', ['blog', 'podcast', 'youtube', 'sources']], ['art', ['youtube', 'music']]]) {
       await page.evaluate(m => switchMode(m), mode);
       for (const id of ids) {
         await page.evaluate(i => showCategory(i), id);
@@ -62,9 +62,9 @@ test.describe('Choosing a section brings it into view', () => {
 
   test('"All" shows the whole rubric again (no section is left hidden)', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
-    await page.evaluate(() => showCategory('dance'));
+    await page.evaluate(() => showCategory('youtube'));
     await page.evaluate(() => showCategory('all'));
-    for (const id of ['youtube', 'music', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
+    for (const id of ['youtube', 'music']) await expect(page.locator(`#${id}-section`)).toBeVisible();
   });
 
   test('a link with a section in the address (/#music) opens that section', async ({ page }) => {

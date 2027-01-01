@@ -11,7 +11,7 @@ const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 const NAV_DE = {
   tech: ['Blog', 'Podcast', 'YouTube', 'Quellen', 'Alle'],
   philosophy: ['Blog', 'Podcast', 'YouTube', 'Quellen', 'Alle'],
-  art: ['YouTube', 'Musik', 'Tanz', 'Alle'],
+  art: ['YouTube', 'Musik', 'Alle'],
   about: ['Alle'],
 };
 const ENTRIES = {
@@ -60,7 +60,7 @@ test.describe('Coming from the "Latest" list', () => {
     await expect(page.locator('.entry-title')).toHaveText('I have forgiven you');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#mode-tech')).toHaveAttribute('aria-pressed', 'false');
-    expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Music', 'Dance', 'All']);
+    expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Music', 'All']);
   });
 
   test('going back to the home page keeps the rubric of the entry you just read', async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe('Moving between entries and pages', () => {
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
     await switchLanguage(page, 'tr');
     await expect(page.locator('#mode-art')).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Müzik', 'Dans', 'Tümü']);
+    expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Müzik', 'Tümü']);
   });
 
   test('choosing another rubric on an entry page goes home in that rubric', async ({ page }) => {
@@ -116,11 +116,11 @@ test.describe('Moving between entries and pages', () => {
 
   test('a section link on an entry page goes home showing that section of the entry\'s rubric', async ({ page }) => {
     await open(page, ENTRIES.lyrics.url, { mode: 'tech', introSeen: true });
-    await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
-    await page.waitForURL(url => url.toString().startsWith(LANGS.de) && url.hash === '#dance');
-    await expect(page.locator('#dance-section')).toBeVisible();
+    await page.locator('#nav-list a', { hasText: 'YouTube' }).click();
+    await page.waitForURL(url => url.toString().startsWith(LANGS.de) && url.hash === '#youtube');
+    await expect(page.locator('#youtube-section')).toBeVisible();
     await expect(page.locator('#music-lyrics')).toBeHidden();
-    await expectRubric(page, 'art', 'after Tanz');
+    await expectRubric(page, 'art', 'after YouTube');
   });
 
   test('list pages keep the remembered rubric (they mix rubrics)', async ({ page }) => {

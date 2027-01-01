@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Kaynaklar
 sec_music: Müzik
-sec_dance: Dans
 sec_about: Hakkımda
 sub_observations: Gözlemler
 sub_findings: Bulgular
@@ -68,7 +67,7 @@ welcome: Rubrik seç
 tagline: "Teknoloji, felsefe ve sanatla ilgileniyorum; sistemlerin, insanların ve fikirlerin birbirine nasıl bağlandığını merak ediyorum. Düşüncelerimi, sohbetlerimi ve müziğimi burada topluyorum."
 tile_tech: Teknoloji, sistemler ve bir şeyler inşa etme zanaatı.
 tile_philosophy: Düşünme, dikkat ve gündelik hayat üzerine gözlemler ve sorular.
-tile_art: Müzik, şarkı sözleri ve dans.
+tile_art: Müzik ve şarkı sözleri.
 tile_about: mr.sgsz'nin arkasındaki kişi.
 info: Açıklamayı göster veya gizle
 latest_new: "Yeni:"

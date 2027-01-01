@@ -81,7 +81,7 @@ test.describe('Opening a rubric with a tile', () => {
       await expectStartPage(page, 'before');
       await tile(page, rubric).click();
       await expectRubricOpen(page, rubric);
-      const expectedLinks = { tech: 5, philosophy: 5, art: 4, about: 1 }[rubric];
+      const expectedLinks = { tech: 5, philosophy: 5, art: 3, about: 1 }[rubric];
       await expect(page.locator('#nav-list li:visible')).toHaveCount(expectedLinks);
     });
   }
@@ -159,9 +159,9 @@ test.describe('Moving around keeps the view', () => {
     await page.waitForURL(LANGS.de);
     await expectRubricOpen(page, 'philosophy', 'rubric button');
     await open(page, LYRICS.de);
-    await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
-    await page.waitForURL(url => url.hash === '#dance');
-    await expect(page.locator('#dance-section')).toBeVisible();
+    await page.locator('#nav-list a', { hasText: 'YouTube' }).click();
+    await page.waitForURL(url => url.hash === '#youtube');
+    await expect(page.locator('#youtube-section')).toBeVisible();
   });
 
   test('an address with a section (/#youtube) opens that section in its rubric', async ({ page }) => {

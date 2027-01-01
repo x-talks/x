@@ -39,14 +39,13 @@ test.describe('Navigating from an entry page', () => {
     await page.waitForURL(url => url.toString().startsWith(LANGS.tr) && url.hash === '#music');
     await expect(page.locator('#music-section')).toBeVisible();
     await expect(page.locator('#youtube-section')).toBeHidden();
-    await expect(page.locator('#dance-section')).toBeHidden();
   });
 
   test('"All" from an entry page restores the full rubric', async ({ page }) => {
     await open(page, LYRICS.de, { mode: 'art' });
     await page.evaluate(() => showCategory('all'));
     await page.waitForURL(LANGS.de);
-    for (const id of ['youtube', 'music', 'dance']) await expect(page.locator(`#${id}-section`)).toBeVisible();
+    for (const id of ['youtube', 'music']) await expect(page.locator(`#${id}-section`)).toBeVisible();
   });
 });
 
@@ -113,8 +112,8 @@ test.describe('Mobile', () => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
     await expect(page.locator('#nav-toggle')).toHaveCount(0);
     await expect(page.locator('#nav-list')).toBeVisible();
-    await page.locator('#nav-list a', { hasText: 'Tanz' }).click();
-    await expect(page.locator('#dance-section')).toBeVisible();
+    await page.locator('#nav-list a', { hasText: 'YouTube' }).click();
+    await expect(page.locator('#youtube-section')).toBeVisible();
     await expect(page.locator('#music-lyrics')).toBeHidden();
     await ctx.close();
   });

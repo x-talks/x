@@ -79,7 +79,7 @@ for (const theme of ['editorial', 'swiss', 'magazine']) {
         const xs = await page.locator('#music-section .block').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().x)));
         expect(new Set(xs).size).toBe(1);
         await expect(page.locator('#music-lyrics .entry-lyrics')).toBeVisible();
-        expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Musik', 'Tanz', 'Alle']);
+        expect(await page.locator('#nav-list li:visible').allTextContents()).toEqual(['YouTube', 'Musik', 'Alle']);
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       });
     }

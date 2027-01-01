@@ -13,7 +13,7 @@ Four rubrics in the header toggle. Every entry belongs to one (`mode:` in front 
 | Rubric | Sections (sub-sections) |
 |---|---|
 | **TECH** and **PHILOSOPHY** (same structure) | Blog (observations, findings) · Podcast (sessions, sources) · YouTube (shorts, videos) · Sources (internet, papers, books) |
-| **ART** | YouTube (shorts, videos) · Music (instrumental, beats, acapella) · Lyrics · Dance |
+| **ART** | YouTube (shorts, videos) · Music (instrumental, beats, acapella) · Lyrics |
 | **ABOUT ME** | CV page |
 
 Every rubric also has an **All** nav item that shows all of its sections. Empty blocks show "Coming soon". The home page opens with a tagline and one tile per rubric, then the three newest entries ("Latest"), then the chosen rubric with its banner picture (click it to see it full screen).

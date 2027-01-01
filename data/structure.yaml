@@ -26,10 +26,6 @@ sections:
     rubrics: [art]
     parent: music
     subs: []
-  - id: dance
-    partial: entry-dance.html
-    rubrics: [art]
-    subs: []
 
 # rubric banner pictures (public domain / art), resized at build time from assets/images.
 # focus = which part stays visible in the cropped banner. Title and caption text are the i18n keys banner_<rubric>_title / _text.

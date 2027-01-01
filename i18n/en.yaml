@@ -9,7 +9,6 @@ sec_podcast: Podcast
 sec_youtube: YouTube
 sec_sources: Sources
 sec_music: Music
-sec_dance: Dance
 sec_about: About Me
 sub_observations: Observations
 sub_findings: Findings
@@ -68,7 +67,7 @@ welcome: Choose a rubric
 tagline: "I work on technology, philosophy and art, and on how systems, people and ideas connect. This is where I collect my thoughts, conversations and music."
 tile_tech: Technology, systems and the craft of building things.
 tile_philosophy: Observations and questions about thinking, attention and everyday life.
-tile_art: Music, lyrics and dance.
+tile_art: Music and lyrics.
 tile_about: Who is behind mr.sgsz.
 info: Show or hide description
 latest_new: "New:"

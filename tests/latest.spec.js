@@ -46,7 +46,7 @@ test.describe('Latest strip', () => {
   test('strip is hidden in ABOUT ME and when a single section is chosen, and returns with All', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art' });
     await expect(page.locator('#latest')).toBeVisible();
-    await page.evaluate(() => showCategory('dance'));
+    await page.evaluate(() => showCategory('youtube'));
     await expect(page.locator('#latest')).toBeHidden();
     await page.evaluate(() => showCategory('all'));
     await expect(page.locator('#latest')).toBeVisible();

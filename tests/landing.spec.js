@@ -7,9 +7,9 @@ const { BASE, LANGS, LYRICS, open, switchLanguage } = require('./helpers');
 
 const RUBRICS = ['tech', 'philosophy', 'art', 'about'];
 const TEXT = {
-  de: { tagline: 'Ich beschäftige mich mit Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik, Songtexte und Tanz', 'Wer hinter mr.sgsz steckt'] },
-  en: { tagline: 'I work on technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music, lyrics and dance', 'Who is behind mr.sgsz'] },
-  tr: { tagline: 'Teknoloji, felsefe ve sanatla ilgileniyorum', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik, şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
+  de: { tagline: 'Ich beschäftige mich mit Technik, Philosophie und Kunst', titles: ['TECH', 'PHILOSOPHIE', 'KUNST', 'ÜBER MICH'], tile: ['Technik, Systeme', 'Beobachtungen und Fragen', 'Musik und Songtexte', 'Wer hinter mr.sgsz steckt'] },
+  en: { tagline: 'I work on technology, philosophy and art', titles: ['TECH', 'PHILOSOPHY', 'ART', 'ABOUT ME'], tile: ['Technology, systems', 'Observations and questions', 'Music and lyrics', 'Who is behind mr.sgsz'] },
+  tr: { tagline: 'Teknoloji, felsefe ve sanatla ilgileniyorum', titles: ['TECH', 'FELSEFE', 'SANAT', 'HAKKIMDA'], tile: ['Teknoloji, sistemler', 'Düşünme, dikkat', 'Müzik ve şarkı sözleri', 'mr.sgsz\'nin arkasındaki'] },
 };
 const tile = (page, rubric) => page.locator(`.tile[data-rubric="${rubric}"]`);
 const top = async locator => /** @type {number} */ ((await locator.boundingBox())?.y);
@@ -127,7 +127,7 @@ test.describe('Using the tiles', () => {
 
   test('it never shows in the rubric view: not with "All", not with a single section, not for ABOUT ME', async ({ page }) => {
     await open(page, LANGS.de, { mode: 'art', introSeen: true });
-    for (const category of ['all', 'dance']) {
+    for (const category of ['all', 'youtube']) {
       await page.evaluate(c => showCategory(c), category);
       await expect(page.locator('#welcome')).toBeHidden();
     }
